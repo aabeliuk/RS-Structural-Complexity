@@ -20,13 +20,22 @@ and reports
        values vs the rest, since the first-order rule degrades with small gaps)
     2. d_spec (approximate) vs its exact counterpart mean|sigma(M) - sigma(M^P)|
     3. RMSE on perturbed entries using sigma_tilde vs using the exact sigma(M)
-    4. subspace angle between the top-k right singular subspaces of M^P and M
+    4. the fixed-singular-vector assumption (Delta U ~ 0, Delta V ~ 0):
+         a. principal angles between the top-k singular subspaces of M^P and M,
+            for the right (V) and the left (U) vectors
+         b. per-vector alignment |v_i(M) . v_i(M^P)| and |u_i(M) . u_i(M^P)|,
+            matched by rank, split into leading vs remaining components
+         c. off-diagonal share of B = U^T M V (M written in the basis of M^P);
+            B is diagonal exactly when the assumption holds
     5. wall-clock cost of the correction vs recomputing the SVD of M
 
 Outputs (all regenerated deterministically from the fixed seeds):
     results/approximation_check.csv              one row per run
     results/approximation_check_summary.csv      mean over seeds
+    results/approximation_check_components.csv   per-component values (default config)
     results/approximation_check_table.tex        LaTeX table (default config)
+    plots/approximation_fixed_vectors_sweeps.{pdf,png}  sin(theta) and off-diagonal share vs p, alpha, k
+    plots/approximation_alignment_by_rank.{pdf,png}     per-vector alignment by component rank
     plots/approximation_error_sweeps.{pdf,png}   error vs p, alpha, k
     plots/approximation_dspec_vs_exact.{pdf,png} d_spec vs exact shift
     plots/approximation_cost.{pdf,png}           correction vs SVD time
@@ -127,6 +136,7 @@ CONFIG = {
 # and line style so the figures survive greyscale printing).
 COLOR_CORRECTED = '#257de0'
 COLOR_UNCORRECTED = '#f47230'
+COLOR_THIRD = '#00b894'
 COLOR_NEUTRAL = '#6b6b6b'
 
 
@@ -311,9 +321,30 @@ def single_run(train_df, M, user_map, item_map, exact_cache, p, alpha, k, seed):
     rmse_exact_sigma = entry_rmse(M, U, s_exact_matched, Vt, perturbed)
     rmse_svd = entry_rmse(M, U_M, s_M, Vt_M, perturbed)
 
-    sin_theta = np.sin(subspace_angles(Vt.T, Vt_M.T))
+    # --- fixed-singular-vector assumption (Delta U ~ 0, Delta V ~ 0) ---------
+    # (a) principal angles between the top-k subspaces of M^P and M
+    sin_theta = np.sin(subspace_angles(Vt.T, Vt_M.T))        # right vectors
+    sin_theta_u = np.sin(subspace_angles(U, U_M))            # left vectors
+    # (b) per-vector alignment, components matched by rank (largest first)
+    oP, oM = np.argsort(-s_P), np.argsort(-s_M)
+    align_v = np.abs(np.einsum('ij,ij->i', Vt[oP], Vt_M[oM]))
+    align_u = np.abs(np.einsum('ij,ij->j', U[:, oP], U_M[:, oM]))
+    # (c) M in the basis of M^P: B = U^T M V is diagonal iff the assumption holds
+    B = U.T @ (M @ Vt.T)
+    offdiag_share = np.linalg.norm(B - np.diag(np.diag(B))) / np.linalg.norm(B)
+
+    components = pd.DataFrame({
+        'rank': np.arange(1, k + 1), 'sigma_M': s_M[oM], 'sigma_MP': s_P[oP],
+        'sigma_tilde': s_tilde[oP], 'align_v': align_v, 'align_u': align_u,
+    })
 
     return {
+        'sin_theta_u_mean': sin_theta_u.mean(), 'sin_theta_u_max': sin_theta_u.max(),
+        'align_v_mean': align_v.mean(), 'align_u_mean': align_u.mean(),
+        'align_v_top': align_v[:top].mean(), 'align_u_top': align_u[:top].mean(),
+        'align_v_rest': align_v[top:].mean() if k > top else np.nan,
+        'align_u_rest': align_u[top:].mean() if k > top else np.nan,
+        'offdiag_share': offdiag_share,
         'p': p, 'alpha': alpha, 'alpha_effective': alpha_eff, 'k': k, 'seed': seed,
         'rel_err_uncorrected_mean': rel_unc.mean(), 'rel_err_uncorrected_max': rel_unc.max(),
         'rel_err_corrected_mean': rel_cor.mean(), 'rel_err_corrected_max': rel_cor.max(),
@@ -327,7 +358,7 @@ def single_run(train_df, M, user_map, item_map, exact_cache, p, alpha, k, seed):
         'rmse_sc': rmse_tilde / rmse_svd, 'rmse_sc_exact_sigma': rmse_exact_sigma / rmse_svd,
         'sin_theta_mean': sin_theta.mean(), 'sin_theta_max': sin_theta.max(),
         'time_method_total_s': t_total, 'time_correction_s': t_corr, 'time_svd_M_s': t_svd_M,
-    }
+    }, components
 
 
 def configurations(quick=False):
@@ -347,18 +378,23 @@ def run_dataset(name, kind, df, seeds, quick):
     M = M.astype('float32')
     n, m = M.shape
     print(f"  {name}: {n:,} users x {m:,} items, {M.nnz:,} interactions")
-    exact_cache, rows = {}, []
+    exact_cache, rows, comps = {}, [], []
     for sweep, p, alpha, k in configurations(quick):
         for seed in seeds:
-            r = single_run(df, M, user_map, item_map, exact_cache, p, alpha, k, seed)
+            r, c = single_run(df, M, user_map, item_map, exact_cache, p, alpha, k, seed)
             r.update({'dataset': name, 'kind': kind, 'sweep': sweep,
                       'n_users': n, 'n_items': m, 'nnz': M.nnz})
             rows.append(r)
+            if sweep == 'default':
+                c.insert(0, 'seed', seed); c.insert(0, 'kind', kind); c.insert(0, 'dataset', name)
+                comps.append(c)
         last = pd.DataFrame(rows[-len(seeds):])
         print(f"    [{sweep:7s}] p={p:<5} alpha={alpha:<4} k={k:<4} "
               f"err uncorrected {100 * last.rel_err_uncorrected_mean.mean():6.3f}%  "
-              f"corrected {100 * last.rel_err_corrected_mean.mean():6.3f}%", flush=True)
-    return rows
+              f"corrected {100 * last.rel_err_corrected_mean.mean():6.3f}%  | "
+              f"sin(theta) V {last.sin_theta_mean.mean():.3f} U {last.sin_theta_u_mean.mean():.3f}  "
+              f"off-diag {100 * last.offdiag_share.mean():.2f}%", flush=True)
+    return rows, comps
 
 
 # =============================================================================
@@ -385,16 +421,17 @@ def tex_escape(s):
 
 
 def write_table(summary, path):
+    """Per-dataset test of the fixed-singular-vector assumption (default configuration)."""
     d = summary[summary.sweep == 'default'].sort_values(['kind', 'dataset'])
     lines = [
         r'% Generated by approximation_check.py -- do not edit by hand',
         r'\begin{tabular}{lrrrrrrrrr}',
         r'\toprule',
-        r' & & & \multicolumn{3}{c}{Rel.\ error vs.\ $\sigma(M)$ (\%)} & '
-        r'\multicolumn{2}{c}{Spectral shift} & & \\',
-        r'\cmidrule(lr){4-6}\cmidrule(lr){7-8}',
-        r'Dataset & $n$ & $m$ & $\sigma(M^P)$ & $\tilde\sigma$ & $\tilde\sigma$ max & '
-        r'$d_{\text{spec}}$ & exact & $\overline{\sin\theta}$ & Time ratio \\',
+        r' & & & \multicolumn{2}{c}{$\overline{\sin\theta}$} & '
+        r'\multicolumn{2}{c}{Alignment $|v_i^\top v_i^P|$} & & & \\',
+        r'\cmidrule(lr){4-5}\cmidrule(lr){6-7}',
+        r'Dataset & $n$ & $m$ & $V$ & $U$ & leading & rest & Off-diag.\ (\%) & '
+        r'$d_{\text{spec}}$ & Time ratio \\',
         r'\midrule',
     ]
     for kind, block in d.groupby('kind', sort=False):
@@ -402,9 +439,9 @@ def write_table(summary, path):
             ratio = r.time_correction_s / r.time_svd_M_s
             lines.append(
                 f"{tex_escape(r.dataset)} & {int(r.n_users):,} & {int(r.n_items):,} & "
-                f"{100 * r.rel_err_uncorrected_mean:.2f} & {100 * r.rel_err_corrected_mean:.3f} & "
-                f"{100 * r.rel_err_corrected_max:.3f} & {r.d_spec:.3f} & {r.d_spec_exact:.3f} & "
-                f"{r.sin_theta_mean:.3f} & {ratio:.3f} \\\\".replace(',', '{,}'))
+                f"{r.sin_theta_mean:.3f} & {r.sin_theta_u_mean:.3f} & "
+                f"{r.align_v_top:.3f} & {r.align_v_rest:.3f} & {100 * r.offdiag_share:.2f} & "
+                f"{r.d_spec:.3f} & {ratio:.3f} \\\\".replace(',', '{,}'))
         lines.append(r'\midrule')
     lines[-1] = r'\bottomrule'
     lines.append(r'\end{tabular}')
@@ -464,6 +501,58 @@ def plot_sweeps(summary, plots_dir):
     plt.close(fig)
 
 
+def plot_fixed_vector_sweeps(summary, plots_dir):
+    """Fixed-vector assumption vs p, alpha and k: thin line per dataset, bold median."""
+    plt = setup_style()
+    s = expand_sweeps(summary)
+    panels = [('p', 'p', 'Perturbation fraction $p$'),
+              ('alpha', 'alpha', r'Value-perturbation ratio $\alpha$'),
+              ('k', 'k', 'Rank $k$')]
+    series = [('sin_theta_mean', COLOR_CORRECTED, 'o', '-', r'$\overline{\sin\theta}$, right vectors $V$'),
+              ('sin_theta_u_mean', COLOR_UNCORRECTED, 's', '--', r'$\overline{\sin\theta}$, left vectors $U$'),
+              ('offdiag_share', COLOR_THIRD, '^', '-.', r'Off-diagonal share of $U^\top M V$')]
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.4), sharey=True)
+    for ax, (sweep, xcol, xlabel) in zip(axes, panels):
+        d = s[s.sweep == sweep]
+        for col, color, marker, ls, label in series:
+            for _, g in d.groupby('dataset'):
+                g = g.sort_values(xcol)
+                ax.plot(g[xcol], g[col], color=color, lw=0.6, alpha=0.3, ls=ls)
+            med = d.groupby(xcol)[col].median()
+            ax.plot(med.index, med.values, color=color, lw=2, ls=ls, marker=marker, ms=5,
+                    label=f'{label} (median)')
+        ax.set_xlabel(xlabel)
+        ax.set_ylim(0, 1)
+        if sweep == 'k':
+            ax.set_xticks(sorted(d[xcol].unique()))
+    axes[0].set_ylabel('0 = assumption holds exactly')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, 1.08))
+    fig.tight_layout()
+    save(fig, plots_dir, 'approximation_fixed_vectors_sweeps')
+    plt.close(fig)
+
+
+def plot_alignment(components, plots_dir):
+    """Per-vector alignment between M and M^P by component rank (default configuration)."""
+    plt = setup_style()
+    c = components.groupby(['dataset', 'rank'], as_index=False)[['align_v', 'align_u']].mean()
+    fig, ax = plt.subplots(figsize=(3.3, 2.6))
+    for col, color, ls, label in [('align_v', COLOR_CORRECTED, '-', 'Right vectors $V$'),
+                                  ('align_u', COLOR_UNCORRECTED, '--', 'Left vectors $U$')]:
+        for _, g in c.groupby('dataset'):
+            ax.plot(g['rank'], g[col], color=color, lw=0.6, alpha=0.3, ls=ls)
+        med = c.groupby('rank')[col].median()
+        ax.plot(med.index, med.values, color=color, lw=2, ls=ls, label=f'{label} (median)')
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel('Component rank $i$ (1 = largest singular value)')
+    ax.set_ylabel(r'Alignment $|v_i(M)^\top v_i(M^P)|$')
+    ax.legend(frameon=False, loc='upper right')
+    fig.tight_layout()
+    save(fig, plots_dir, 'approximation_alignment_by_rank')
+    plt.close(fig)
+
+
 def plot_dspec(summary, plots_dir):
     """d_spec (approximate) against the exact spectral shift, default configuration."""
     plt = setup_style()
@@ -511,13 +600,16 @@ def plot_cost(summary, plots_dir):
     plt.close(fig)
 
 
-def report(df):
+def report(df, components=None):
     """Write summary CSV, LaTeX table, figures; print headline numbers."""
     res, plots = CONFIG['results_dir'], CONFIG['plots_dir']
     summary = summarise(df)
     summary.to_csv(os.path.join(res, 'approximation_check_summary.csv'), index=False)
     write_table(summary, os.path.join(res, 'approximation_check_table.tex'))
     print(f"  wrote {res}approximation_check_summary.csv and approximation_check_table.tex")
+    plot_fixed_vector_sweeps(summary, plots)
+    if components is not None and len(components):
+        plot_alignment(components, plots)
     plot_sweeps(summary, plots)
     plot_dspec(summary, plots)
     plot_cost(summary, plots)
@@ -525,11 +617,19 @@ def report(df):
     d = summary[summary.sweep == 'default']
     print("\nHeadline (default configuration, mean over seeds):")
     print(f"  datasets: {len(d)} ({(d.kind == 'real').sum()} real, {(d.kind == 'synthetic').sum()} synthetic)")
+    print(f"  sin(theta): V median {d.sin_theta_mean.median():.3f} (max {d.sin_theta_mean.max():.3f}), "
+          f"U median {d.sin_theta_u_mean.median():.3f} (max {d.sin_theta_u_mean.max():.3f})")
+    print(f"  alignment |v_i.v_i^P|: leading median {d.align_v_top.median():.3f}, "
+          f"rest median {d.align_v_rest.median():.3f}")
+    print(f"  off-diagonal share of U^T M V: median {100 * d.offdiag_share.median():.2f}%, "
+          f"max {100 * d.offdiag_share.max():.2f}%")
     print(f"  relative error, uncorrected: median {100 * d.rel_err_uncorrected_mean.median():.3f}%, "
           f"max {100 * d.rel_err_uncorrected_mean.max():.3f}%")
     print(f"  relative error, corrected:   median {100 * d.rel_err_corrected_mean.median():.3f}%, "
           f"max {100 * d.rel_err_corrected_mean.max():.3f}%")
     if len(d) >= 3:
+        print(f"  Spearman sin(theta) V vs RMSE_SC: {spearmanr(d.sin_theta_mean, d.rmse_sc)[0]:.3f}; "
+              f"vs d_spec: {spearmanr(d.sin_theta_mean, d.d_spec)[0]:.3f}")
         print(f"  Spearman d_spec vs exact shift: {spearmanr(d.d_spec, d.d_spec_exact)[0]:.3f}")
         print(f"  Spearman RMSE_SC (sigma_tilde) vs RMSE_SC (exact sigma): "
               f"{spearmanr(d.rmse_sc, d.rmse_sc_exact_sigma)[0]:.3f}")
@@ -554,12 +654,19 @@ def main():
         os.makedirs(d, exist_ok=True)
     csv_path = os.path.join(CONFIG['results_dir'], 'approximation_check.csv')
 
+    comp_path = os.path.join(CONFIG['results_dir'], 'approximation_check_components.csv')
+
     if args.plot_only:
-        report(pd.read_csv(csv_path))
+        report(pd.read_csv(csv_path), pd.read_csv(comp_path) if os.path.exists(comp_path) else None)
         return
 
     seeds = args.seeds[:1] if args.quick else args.seeds
-    rows = []
+    rows, comps = [], []
+
+    def add(result):
+        rows.extend(result[0]); comps.extend(result[1])
+        pd.DataFrame(rows).to_csv(csv_path, index=False)          # checkpoint after every dataset
+        pd.concat(comps, ignore_index=True).to_csv(comp_path, index=False)
 
     for name in (args.datasets if args.datasets is not None else CONFIG['datasets']):
         try:
@@ -568,21 +675,19 @@ def main():
             print(f"  skipping {name}: file not found ({e})")
             continue
         df = preprocess(df, args.preprocess)
-        rows += run_dataset(name, 'real', df, seeds, args.quick)
-        pd.DataFrame(rows).to_csv(csv_path, index=False)   # checkpoint after every dataset
+        add(run_dataset(name, 'real', df, seeds, args.quick))
 
     if not args.no_synthetic:
         for noise in CONFIG['synthetic']['noise_levels']:
             name = 'synthetic_random' if noise is None else f'synthetic_noise_{noise}'
-            rows += run_dataset(name, 'synthetic', make_synthetic(noise), seeds, args.quick)
-            pd.DataFrame(rows).to_csv(csv_path, index=False)
+            add(run_dataset(name, 'synthetic', make_synthetic(noise), seeds, args.quick))
 
     if not rows:
         raise SystemExit('No dataset could be loaded.')
     df = pd.DataFrame(rows)
     df.to_csv(csv_path, index=False)
     print(f"\n  wrote {csv_path} ({len(df)} runs)")
-    report(df)
+    report(df, pd.concat(comps, ignore_index=True))
 
 
 if __name__ == '__main__':
