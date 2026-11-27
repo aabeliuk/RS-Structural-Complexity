@@ -92,6 +92,7 @@ CONFIG = {
     'max_users': 100000,     # Maximum users to keep
     'max_items': 100000,     # Maximum items to keep
     'target_interactions': 100000, # Target interactions for balanced sampling
+    'min_items': 500,             # Minimum items to keep (prevents degenerate dense matrices)
     'n_partitions': 10,      # Partitions for perturbation analysis
     'n_components': 50,     # SVD components for perturbation
     'eval_k': 10,            # Top-K for evaluation metrics
@@ -176,7 +177,8 @@ def preprocess_data(df, min_r=10, max_n=100000, min_total_ratings=3):
     return df_filtered
 
 
-def preprocess_data_balanced(df, target_interactions=100000, min_r=10, min_total_ratings=10):
+def preprocess_data_balanced(df, target_interactions=100000, min_r=10, min_total_ratings=10,
+                             min_items=500):
     """
     Preprocess dataset using balanced sampling that preserves statistical properties.
 
@@ -202,6 +204,10 @@ def preprocess_data_balanced(df, target_interactions=100000, min_r=10, min_total
         Minimum number of ratings per user/item to be eligible
     min_total_ratings : int
         Minimum total interactions per user (for stratified per-user sampling)
+    min_items : int
+        Minimum number of items to keep regardless of the density-based target.
+        Prevents degenerate near-dense matrices on datasets with very high
+        interactions-per-item (e.g. yahoo-music). Default: 500.
 
     Returns:
     --------
@@ -265,6 +271,14 @@ def preprocess_data_balanced(df, target_interactions=100000, min_r=10, min_total
   
     target_n_users = int(target_interactions / avg_interactions_per_user)
     target_n_items = int(target_interactions / avg_interactions_per_item)
+
+    # Enforce minimum item count to avoid degenerate near-dense matrices
+    # (datasets with very high avg interactions/item would otherwise yield
+    #  only a handful of items)
+    if target_n_items < min_items:
+        print(f"  WARNING: density-based target_n_items={target_n_items} is below "
+              f"min_items={min_items}. Overriding to {min_items}.")
+        target_n_items = min_items
 
     # Verify density constraint
     estimated_density = target_interactions / (target_n_users * target_n_items)
@@ -1755,10 +1769,11 @@ def main():
         # )
 
         df = preprocess_data_balanced(
-            df, 
-            target_interactions= CONFIG['target_interactions'], 
-            min_r=CONFIG['min_ratings'], 
-            min_total_ratings=CONFIG['min_total_ratings_per_user']
+            df,
+            target_interactions=CONFIG['target_interactions'],
+            min_r=CONFIG['min_ratings'],
+            min_total_ratings=CONFIG['min_total_ratings_per_user'],
+            min_items=CONFIG['min_items'],
         )
 
 

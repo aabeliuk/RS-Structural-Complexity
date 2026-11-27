@@ -320,11 +320,18 @@ def analytical_structural_perturbation_v2(train_df, p=0.1, n_iterations=1,
                                                                                       timing_flag=False)
 
         # Combine all perturbed indices
-        if R_M_nonzero.size == 0:
-            permuted_indices = original_permuted_indices
+        # Convert list-of-tuples to a (n, 2) array so shapes are compatible
+        if len(original_permuted_indices) > 0:
+            original_permuted_arr = np.array(original_permuted_indices, dtype=np.int64)
         else:
-            permuted_indices = np.concatenate((original_permuted_indices,
-                                              R_M_zero, R_M_nonzero), axis=0)
+            original_permuted_arr = np.empty((0, 2), dtype=np.int64)
+
+        if R_M_nonzero.size == 0:
+            permuted_indices = original_permuted_arr
+        else:
+            permuted_indices = np.concatenate(
+                (original_permuted_arr, R_M_zero, R_M_nonzero), axis=0
+            )
 
         # Calculate RMSE for analytical approach
         # Compute predictions on-demand instead of materializing full M_tilde

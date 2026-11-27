@@ -98,6 +98,10 @@ CONFIG = {
         'GoodReads',
         'douban',
         'netflix',
+        # present under dataset/ and in RS_Benchmark (27 datasets in total)
+        'Amazon_Digital_Music',
+        'DianPing',
+        'jester',
     ],
 
     # Same preprocessing budget as run_experiments.py
@@ -675,6 +679,11 @@ def main():
             print(f"  skipping {name}: file not found ({e})")
             continue
         df = preprocess(df, args.preprocess)
+        n_u, n_i = df['user_id'].nunique(), df['item_id'].nunique()
+        if int(min(n_u, n_i) / 4) < 1:     # single_run caps k at min(shape)/4
+            print(f"  skipping {name}: too small after preprocessing "
+                  f"({n_u} users x {n_i} items, {len(df)} interactions; rank cap k = 0)")
+            continue
         add(run_dataset(name, 'real', df, seeds, args.quick))
 
     if not args.no_synthetic:
