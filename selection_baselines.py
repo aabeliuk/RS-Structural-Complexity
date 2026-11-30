@@ -11,8 +11,16 @@ the best-scored interactions. No test interaction is ever used.
     svd_residual      per user, keep interactions with the lowest squared error of a
                       plain rank-k SVD of the training matrix (no perturbation)
     loss_pruning      per user, keep interactions with the lowest BPR loss under a
-                      matrix-factorisation scorer trained on the full training set
-                      (model-dependent denoising in the spirit of truncated-loss methods)
+                      matrix-factorisation scorer trained on the full training set.
+                      This is the selection-time form of truncated loss (T-CE; Wang
+                      et al., "Denoising implicit feedback for recommendation", WSDM
+                      2021): T-CE drops the highest-loss interactions inside each
+                      training step, here the same loss criterion is applied once to
+                      choose the subset before training.
+
+Scores from an external method (for example Shapley values from SVV; Zhang et al.,
+KDD 2025) can be plugged in with `load_external_scores` and are used per user in
+the same way.
 
 All per-user baselines keep the same number of interactions per user as the
 SC-Low / SC-High / Random / Temporal strategies in run_experiments.py, so every
@@ -123,6 +131,30 @@ def compute_baseline_scores(train_df, n_components=50, seed=42, baselines=None):
     if 'loss_pruning' in baselines:
         out['loss_pruning'] = loss_pruning_scores(train_df, seed=seed)
     return out
+
+
+def load_external_scores(train_df, path):
+    """
+    Per-interaction scores produced by an external method, aligned to train_df.
+
+    `path` is a CSV with columns user_id, item_id, score (higher = kept first).
+    Ids are matched as strings. Duplicated (user, item) pairs are averaged.
+    Training interactions without a score get the lowest score (kept last);
+    the share of such interactions is printed.
+    """
+    ext = pd.read_csv(path)
+    missing = {'user_id', 'item_id', 'score'} - set(ext.columns)
+    if missing:
+        raise ValueError(f'{path}: missing columns {sorted(missing)}')
+    ext = (ext.assign(user_id=ext['user_id'].astype(str), item_id=ext['item_id'].astype(str))
+           .groupby(['user_id', 'item_id'])['score'].mean())
+    keys = pd.MultiIndex.from_arrays([train_df['user_id'].astype(str), train_df['item_id'].astype(str)])
+    scores = pd.Series(ext.reindex(keys).to_numpy(), index=train_df.index)
+    share = scores.isna().mean()
+    print(f"  external scores {path}: {100 * (1 - share):.1f}% of training interactions matched")
+    if share == 1.0:
+        raise ValueError(f'{path}: no training interaction matched; check the id format')
+    return scores.fillna(scores.min() - 1.0)
 
 
 # =============================================================================

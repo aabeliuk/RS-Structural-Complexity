@@ -34,7 +34,13 @@ in full by this run (`--include-core`). Leave the old files in place.
   - `svd_residual`: per user, lowest squared error of a plain rank-k SVD of the
     training matrix (no perturbation).
   - `loss_pruning`: per user, lowest BPR loss under a numpy BPR-MF scorer
-    trained on the full training set (model-dependent denoising baseline).
+    trained on the full training set. This is the selection-time form of truncated
+    loss (T-CE; Wang et al., "Denoising implicit feedback for recommendation",
+    WSDM 2021, code at github.com/WenjieWWJ/DenoisingRec).
+  - External scores: `run_baselines.py --external NAME` reads
+    `cache/external_scores/<NAME>_<dataset>.csv` (columns `user_id, item_id, score`,
+    higher = kept first) and uses them per user like the other baselines. This is
+    how SVV is added (see "SVV baseline" below).
 - `run_baselines.py`: imports `run_experiments.py` (does not modify it), reuses
   its split, per-user budgets, training and evaluation, runs the baselines, and
   writes comparison tables and a figure. Read its module docstring first.
@@ -87,11 +93,49 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
    only this experiment's outputs (not the cache):
 
    ```
-   git add BASELINES_RESULTS.md run_baselines.py selection_baselines.py
+   git add BASELINES_RESULTS.md run_baselines.py selection_baselines.py svv_scores.py
    git add -f results/baselines plots/baselines_rpa.pdf plots/baselines_rpa.png
    git commit -m "Experiment 2 with baselines: results"
    git push origin main
    ```
+
+## SVV baseline (after the main run has started)
+
+SVV = "Shapley Value-driven Data Pruning for Recommender Systems" (Zhang, Zhang,
+Cui, Ma; KDD 2025; arXiv 2505.22057). It assigns each user-item interaction a
+Shapley value from a trained model and prunes the low-valued ones. It is the
+closest published method to SC-guided selection, and it is model-dependent. The
+authors' code is at https://doi.org/10.5281/zenodo.15487805. Nobody on our side
+has opened that code yet, so start with an assessment.
+
+A. Assess (report before spending compute):
+   - download and read the code and README; list dependencies and whether they
+     install in a separate venv (do not change the RS venv);
+   - what input format it needs, which base model it trains, whether it handles
+     explicit ratings or implicit feedback only;
+   - whether it outputs a value per training interaction, or how to obtain one;
+   - time and memory for one of our 100k-interaction datasets.
+   Write this as a short section in `BASELINES_RESULTS.md` and stop for
+   confirmation if it needs more than about one GPU-hour per dataset or changes
+   to their method.
+B. Produce scores. For each dataset, export the training split actually used
+   (`global_train_df` from `cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl`;
+   never the test interactions), run the authors' code with their default
+   hyperparameters, and write `cache/external_scores/svv_<dataset>.csv` with
+   columns `user_id, item_id, score`, using the original ids and score = Shapley
+   value (higher = more valuable = kept first). Keep a script
+   `svv_scores.py` in the repo that does this, so it is reproducible. Record any
+   deviation from their defaults.
+C. Run it through the same pipeline; only the missing strategy is trained:
+   `python run_baselines.py --external svv --baselines`
+   `run_baselines.py` prints the share of training interactions matched to a
+   score; it should be close to 100%. Datasets without a score file are skipped.
+D. In `BASELINES_RESULTS.md`, report SVV in the same tables as the other
+   strategies, the datasets it covers, and its scoring time per dataset next to
+   the time of the SC score.
+
+Not planned as baselines (reweighting inside a specific model, no subset
+produced): BOD, AutoDenoise, RGCF.
 
 ## Things to check and report (do not fix)
 

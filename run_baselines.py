@@ -6,6 +6,12 @@ run_experiments.py (same train/test split, same per-user budgets, same RecBole
 training and evaluation), then compares them with the SC-guided strategies.
 
 Baselines: popularity_head, popularity_tail, degree, svd_residual, loss_pruning.
+loss_pruning is the selection-time form of truncated loss (T-CE, Wang et al. 2021).
+
+External baselines (--external NAME): per-interaction scores computed by another
+method's own code, read from cache/external_scores/<NAME>_<dataset>.csv with
+columns user_id, item_id, score (higher = kept first). Used for SVV (Zhang et al.,
+KDD 2025): --external svv. Datasets without a score file skip that baseline.
 Core strategies (already in run_experiments.py): difficult_inverse (= SC-Low),
 difficult (= SC-High), random, temporal.
 
@@ -27,10 +33,13 @@ Usage:
     python run_baselines.py --include-core                # all nine strategies, all datasets and algorithms
     python run_baselines.py --include-core --datasets ml-1m --algorithms BPR --rates 10 50 100
     python run_baselines.py                               # baselines only
+    python run_baselines.py --external svv --baselines    # add SVV only, to runs already stored
     python run_baselines.py --analyze-only                # tables and figure from stored CSVs
 
 Outputs:
-    results/baselines/runs/<dataset>_<algorithm>.csv      raw results (resumable; --force to redo)
+    results/baselines/runs/<dataset>_<algorithm>.csv      raw results. Resumable per strategy and rate:
+                                                          only missing combinations are trained
+                                                          (--force redoes everything)
     results/baselines/all_strategies_rpa.csv              every strategy, RPA vs 100% of the data
     results/baselines/summary_by_rate.csv                 median RPA per strategy and rate, bootstrap CI
     results/baselines/sc_low_vs_baselines.csv             paired comparison of SC-Low with each strategy
@@ -58,8 +67,10 @@ LABELS = {
     'difficult_inverse': 'SC-Low (ours)', 'difficult': 'SC-High', 'random': 'Random',
     'temporal': 'Temporal', 'popularity_head': 'Popularity (head)',
     'popularity_tail': 'Popularity (tail)', 'degree': 'Degree core',
-    'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (BPR-MF)',
+    'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (T-CE style)',
+    'svv': 'SVV (Shapley)',
 }
+EXTERNAL_DIR = 'external_scores'
 METRICS = ['precision', 'ndcg', 'mrr', 'recall']
 N_BOOT = 5000
 
@@ -104,6 +115,18 @@ def baseline_scores(rx, dataset_name, train_df, baselines, force):
     return scores
 
 
+def external_scores(rx, dataset_name, train_df, names):
+    """Scores of external methods for this dataset; methods without a file are left out."""
+    out = {}
+    for name in names:
+        path = os.path.join(rx.CONFIG['cache_dir'], EXTERNAL_DIR, f'{name}_{dataset_name}.csv')
+        if os.path.exists(path):
+            out[name] = sb.load_external_scores(train_df, path)
+        else:
+            print(f"  no external scores for '{name}' on {dataset_name} ({path}): skipped")
+    return out
+
+
 def run(args):
     import run_experiments as rx
     from recbole.utils import init_seed
@@ -113,38 +136,52 @@ def run(args):
     datasets = args.datasets or cfg['datasets']
     algorithms = args.algorithms or cfg['algorithms']
     rates = args.rates or cfg['sampling_rates']
-    strategies = list(args.baselines) + (CORE if args.include_core else [])
+    wanted = list(args.baselines) + list(args.external) + (CORE if args.include_core else [])
 
     for dataset_name in datasets:
         print('=' * 80 + f"\nDataset: {dataset_name}\n" + '=' * 80)
-        todo = [a for a in algorithms
-                if args.force or not os.path.exists(os.path.join(RUNS_DIR, f'{dataset_name}_{a}.csv'))]
-        if not todo:
-            print('  all algorithms already done (use --force to redo)')
-            continue
         np.random.seed(cfg['random_seed'])
         init_seed(cfg['random_seed'], True)
-        try:
-            data, split_source = load_split(rx, dataset_name)
-        except FileNotFoundError as e:
-            print(f"  skipping: {e}")
-            continue
-        train_df, test_df = data['global_train_df'], data['global_test_df']
-        per_user = data['per_user_difficulty']
-        scores = baseline_scores(rx, dataset_name, train_df, args.baselines, args.force)
+        data = scores = None
 
-        for algorithm in todo:
+        for algorithm in algorithms:
+            path = os.path.join(RUNS_DIR, f'{dataset_name}_{algorithm}.csv')
+            old = pd.read_csv(path) if os.path.exists(path) and not args.force else pd.DataFrame()
+            done = set(zip(old['strategy'], old['sampling_rate'])) if len(old) else set()
+            if all((s, r) in done for s in wanted for r in rates):
+                print(f"  {algorithm}: nothing to do")
+                continue
+
+            if data is None:                                # load the dataset only when needed
+                try:
+                    data, split_source = load_split(rx, dataset_name)
+                except FileNotFoundError as e:
+                    print(f"  skipping: {e}")
+                    break
+                train_df, test_df = data['global_train_df'], data['global_test_df']
+                per_user = data['per_user_difficulty']
+                scores = baseline_scores(rx, dataset_name, train_df, args.baselines, args.force)
+                scores.update(external_scores(rx, dataset_name, train_df, args.external))
+            strategies = [s for s in wanted if s in CORE or s in scores]
+
             print(f"  Algorithm: {algorithm}")
             rows = []
             for rate in rates:
+                todo = [s for s in strategies if (s, rate) not in done]
+                if not todo:
+                    continue
                 if rate == 100:
                     # every strategy selects all the data: train once, record for all
-                    full = train_df.sample(frac=1, random_state=cfg['random_seed'])
-                    res = rx.run_single_experiment(full, test_df, algorithm, 'full', 100, len(full))
-                    print(f"    100%  all data  P@{cfg['eval_k']}={res['precision']:.4f}")
-                    rows += [dict(res, strategy=s) for s in strategies]
+                    prev = old[old['sampling_rate'] == 100] if len(old) else old
+                    if len(prev):
+                        res = prev.iloc[0].drop(['dataset', 'algorithm', 'split_source'], errors='ignore').to_dict()
+                    else:
+                        full = train_df.sample(frac=1, random_state=cfg['random_seed'])
+                        res = rx.run_single_experiment(full, test_df, algorithm, 'full', 100, len(full))
+                        print(f"    100%  all data  P@{cfg['eval_k']}={res['precision']:.4f}")
+                    rows += [dict(res, strategy=s) for s in todo]
                     continue
-                for s in strategies:
+                for s in todo:
                     if s in CORE:
                         sample = rx.stratified_per_user_sample(train_df, per_user, rate, strategy=s)
                     else:
@@ -152,11 +189,11 @@ def run(args):
                     res = rx.run_single_experiment(sample, test_df, algorithm, s, rate, len(sample))
                     print(f"    {rate:3d}%  {s:18s} n={len(sample):7,d}  P@{cfg['eval_k']}={res['precision']:.4f}")
                     rows.append(res)
-            out = pd.DataFrame(rows)
-            out['dataset'], out['algorithm'], out['split_source'] = dataset_name, algorithm, split_source
-            path = os.path.join(RUNS_DIR, f'{dataset_name}_{algorithm}.csv')
-            out.to_csv(path, index=False)
-            print(f"    saved {path}")
+            new = pd.DataFrame(rows)
+            if len(new):
+                new['dataset'], new['algorithm'], new['split_source'] = dataset_name, algorithm, split_source
+            pd.concat([old, new], ignore_index=True).to_csv(path, index=False)
+            print(f"    saved {path} (+{len(new)} rows)")
 
 
 # =============================================================================
@@ -331,6 +368,7 @@ def plot(summary, metric, plots_dir):
         'degree': ('#f2a600', 'D', '-', 1.4),
         'svd_residual': ('#6a4ce2', 'P', '-', 1.4),
         'loss_pruning': ('#ec4647', 'X', '-', 1.4),
+        'svv': ('#191919', '*', '-', 1.4),
         'difficult': ('#ee7fac', '<', ':', 1.2),
         'popularity_tail': ('#008a17', '>', ':', 1.2),
     }
@@ -360,6 +398,8 @@ def main():
     ap.add_argument('--algorithms', nargs='*', default=None)
     ap.add_argument('--rates', nargs='*', type=int, default=None)
     ap.add_argument('--baselines', nargs='*', default=sb.ALL_BASELINES, choices=sb.ALL_BASELINES)
+    ap.add_argument('--external', nargs='*', default=[],
+                    help='external score baselines, read from cache/external_scores/<NAME>_<dataset>.csv')
     ap.add_argument('--include-core', action='store_true', help='also re-run the four core strategies')
     ap.add_argument('--force', action='store_true', help='redo runs and scores that already exist')
     ap.add_argument('--analyze-only', action='store_true')
