@@ -137,6 +137,56 @@ D. In `BASELINES_RESULTS.md`, report SVV in the same tables as the other
 Not planned as baselines (reweighting inside a specific model, no subset
 produced): BOD, AutoDenoise, RGCF.
 
+## Denoisers as full-data competitors (second comparison)
+
+The baselines above use each method as a *selection rule*: its per-interaction
+score picks a fixed share of the data before training. Published denoisers are
+normally used differently: they see all the data and drop or down-weight
+interactions while training. The authors want both comparisons. Nothing for this
+part is implemented yet; implement it on the server, where RecBole is available,
+in a new script `run_denoising_competitors.py` that imports `run_experiments.py`
+and `run_baselines.py` and does not modify them.
+
+Question to answer: does SC-Low on a subset match or beat a denoiser that trains
+on all the data?
+
+Methods:
+1. T-CE (Wang et al., WSDM 2021; code github.com/WenjieWWJ/DenoisingRec). In each
+   training step the per-sample losses are computed and the largest ones are
+   dropped; the drop rate grows linearly from 0 to a maximum over the first
+   iterations. Use the authors' defaults for the maximum drop rate and the ramp
+   length (read them from their run script and logs; record the values).
+   Implement it inside RecBole so that training, negative sampling and evaluation
+   stay identical to our pipeline: subclass the RecBole model and override the
+   loss to work per sample. Do NeuMF (pointwise cross-entropy, as in the original)
+   and BPR (same truncation applied to the pairwise loss; call it T-BPR and state
+   that it is our adaptation). Other algorithms only if the change is equally small.
+2. SVV at its own operating point: prune with the authors' recommended pruning
+   ratio (from their paper/code) using the Shapley values from the SVV section,
+   then train with our pipeline. If the ratio is tuned per dataset in their code,
+   use their procedure on our validation data only, never the test set.
+
+Runs, per dataset and algorithm, same split and test set as `run_baselines.py`:
+   a. normal training on 100% of the data (already produced: the `full` run);
+   b. T-CE on 100% of the data;
+   c. SVV at its own pruning ratio;
+   d. SC-Low at each sampling rate (already produced);
+   e. T-CE trained on the SC-Low subset at 30% and 50% (do the two combine?).
+
+Report in `BASELINES_RESULTS.md`, with outputs under
+`results/baselines/competitors/`:
+   - RPA versus (a) for b, c and for d at 10/30/50%, median over datasets with a
+     bootstrap CI over datasets, per algorithm and pooled;
+   - win rate of SC-Low at each rate against b and against c;
+   - the SC-Low rate needed to match b (smallest rate whose median RPA is not
+     below T-CE's), per algorithm;
+   - training time of each option;
+   - the hyperparameters used for T-CE and SVV, and a sanity check that T-CE
+     reproduces a gain over normal training on at least one dataset from its
+     paper (or state that it does not on our data).
+Before the full run, test on one dataset and report the design back if anything
+in this section cannot be done as written.
+
 ## Things to check and report (do not fix)
 
 Reading `compute_difficult_ratings` in `run_experiments.py`:
