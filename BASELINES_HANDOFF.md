@@ -93,7 +93,7 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
    only this experiment's outputs (not the cache):
 
    ```
-   git add BASELINES_RESULTS.md run_baselines.py selection_baselines.py svv_scores.py
+   git add BASELINES_RESULTS.md run_baselines.py selection_baselines.py svv_scores.py .gitignore
    git add -f results/baselines plots/baselines_rpa.pdf plots/baselines_rpa.png
    git commit -m "Experiment 2 with baselines: results"
    git push origin main
@@ -104,35 +104,79 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
 SVV = "Shapley Value-driven Data Pruning for Recommender Systems" (Zhang, Zhang,
 Cui, Ma; KDD 2025; arXiv 2505.22057). It assigns each user-item interaction a
 Shapley value from a trained model and prunes the low-valued ones. It is the
-closest published method to SC-guided selection, and it is model-dependent. The
-authors' code is at https://doi.org/10.5281/zenodo.15487805. Nobody on our side
-has opened that code yet, so start with an assessment.
+closest published method to SC-guided selection, and it is model-dependent.
 
-A. Assess (report before spending compute):
-   - download and read the code and README; list dependencies and whether they
-     install in a separate venv (do not change the RS venv);
-   - what input format it needs, which base model it trains, whether it handles
-     explicit ratings or implicit feedback only;
-   - whether it outputs a value per training interaction, or how to obtain one;
-   - time and memory for one of our 100k-interaction datasets.
-   Write this as a short section in `BASELINES_RESULTS.md` and stop for
-   confirmation if it needs more than about one GPU-hour per dataset or changes
-   to their method.
-B. Produce scores. For each dataset, export the training split actually used
-   (`global_train_df` from `cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl`;
-   never the test interactions), run the authors' code with their default
-   hyperparameters, and write `cache/external_scores/svv_<dataset>.csv` with
-   columns `user_id, item_id, score`, using the original ids and score = Shapley
-   value (higher = more valuable = kept first). Keep a script
-   `svv_scores.py` in the repo that does this, so it is reproducible. Record any
-   deviation from their defaults.
-C. Run it through the same pipeline; only the missing strategy is trained:
+Code: https://github.com/Forrest-Stone/SVV, branch `code`, commit 43a55de
+(also archived at https://doi.org/10.5281/zenodo.15487805). The repository has no
+licence file: clone it into `external/SVV/` at run time, add `external/` to
+`.gitignore`, and do not copy its source files into this repo.
+
+What the code does (from reading it on 2026-11-30; it has not been run by us):
+- One example only, Amazon "CDs and Vinyl", under `CDs/`. About 1,800 lines.
+  Stated requirements: Python 3.9, PyTorch 1.13, CUDA 11. Also needs
+  scikit-learn, tqdm, tensorboardX.
+- Input: a text file with lines `user@item@rating@timestamp`. Ratings are
+  ignored: every interaction becomes 1 (implicit feedback only).
+- `scripts/preprocessing/amazon_dataset_preprocessing.py`: per-user random split
+  70/10/20 (train/val/test), then it ADDS simulated noise to the training matrix:
+  for each user, as many random non-interacted items as the user has test items.
+- `scripts/train_base_amazon.py`: base model is a one-hidden-layer autoencoder
+  (items -> 50 -> items) trained on the dense user x item matrix. Defaults: lr
+  1e-3, weight decay 1e-3, 200 epochs, batch 256, dropout 0.1,
+  weight_confidence 24, early stop 10, rec_k 20. The best epoch is chosen with
+  `rec_dataset.test_data`.
+- `scripts/svv_fastshap.py`: trains a FastSHAP explainer (items -> 256 -> 256 ->
+  items; lr 1e-1, eff_lambda 0, batch 256, num_samples 32, max_epochs 300,
+  validation_samples 32, additive normalisation) and saves
+  `fastshap_results/NDCG_fastshap_values_origin.npy`: a dense user x item matrix
+  of Shapley values, zero where there is no training interaction. This is the
+  per-interaction score we need.
+- `scripts/svv.py`: for each user sets to zero the n lowest-valued training
+  interactions, with n = number of that user's test items (so it removes exactly
+  as many interactions as noise items were injected), and retrains the
+  autoencoder for 5 seeds. There is no pruning-ratio hyperparameter.
+- Hard-coded: GPU id '4' (`--cuda`), GPU on by default, relative paths.
+
+Consequences for us:
+- Implicit only. On explicit datasets SVV sees binarised interactions; say so.
+- It materialises the dense user x item matrix on the GPU. Compute
+  users x items per dataset first; skip datasets where this does not fit and
+  list them.
+- The Shapley values come from their autoencoder, not from the RecBole models.
+
+Steps:
+A. Reproduce (credibility check). In a separate venv, run their three scripts
+   unchanged on the CDs example (only `--cuda` set to a free GPU). Report the
+   Recall/NDCG they print for the base model and after SVV, and the run time. If
+   SVV does not improve on the base model here, report that and continue.
+B. Write `svv_scores.py` in this repo. For one dataset it must:
+   - take `global_train_df` from
+     `cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl`; the test
+     interactions are never read;
+   - build the binarised training matrix; hold out 10% of each user's training
+     interactions at random as validation for the autoencoder's early stopping
+     and model selection (their code uses the test set for this; we must not);
+   - NOT inject their simulated noise;
+   - train their `BaseRecModel` and their FastSHAP explainer by importing from
+     `external/SVV/CDs` with their default hyperparameters listed above;
+   - write `cache/external_scores/svv_<dataset>.csv` with columns
+     `user_id, item_id, score` (original ids; score = Shapley value; higher =
+     kept first), plus the scoring time and peak GPU memory.
+   Record every deviation from their pipeline (the three above are intended).
+C. Sanity checks on two datasets (one implicit, one explicit) before the rest:
+   - `run_baselines.py` prints the share of training interactions matched to a
+     score; it must be close to 100%;
+   - planted noise: add to each user's training set 20% random non-interacted
+     items, recompute the SC score, `loss_pruning`, `svd_residual` and SVV, and
+     report for each the share of planted items among each user's lowest-scored
+     20% (random = 20%);
+   - Spearman correlation of the SVV score with the SC score, `loss_pruning`
+     and `svd_residual` over training interactions.
+D. Run it through the same pipeline; only the missing strategy is trained:
    `python run_baselines.py --external svv --baselines`
-   `run_baselines.py` prints the share of training interactions matched to a
-   score; it should be close to 100%. Datasets without a score file are skipped.
-D. In `BASELINES_RESULTS.md`, report SVV in the same tables as the other
-   strategies, the datasets it covers, and its scoring time per dataset next to
-   the time of the SC score.
+E. In `BASELINES_RESULTS.md`, report SVV in the same tables as the other
+   strategies, the datasets it covers and why others were skipped, the results
+   of A and C, and its scoring time per dataset next to the time of the SC score.
 
 Not planned as baselines (reweighting inside a specific model, no subset
 produced): BOD, AutoDenoise, RGCF.
@@ -161,10 +205,12 @@ Methods:
    loss to work per sample. Do NeuMF (pointwise cross-entropy, as in the original)
    and BPR (same truncation applied to the pairwise loss; call it T-BPR and state
    that it is our adaptation). Other algorithms only if the change is equally small.
-2. SVV at its own operating point: prune with the authors' recommended pruning
-   ratio (from their paper/code) using the Shapley values from the SVV section,
-   then train with our pipeline. If the ratio is tuned per dataset in their code,
-   use their procedure on our validation data only, never the test set.
+2. SVV at its own operating point. The released code has no pruning ratio: it
+   removes, per user, as many interactions as it injected noise items (the size of
+   the user's 20% test split, about 22% of that user's training interactions).
+   Without injected noise there is no such number, so use "prune each user's
+   lowest-valued 20%, keep 80%" and state that this is our reading of their
+   protocol. Train on the kept 80% with our pipeline.
 
 Runs, per dataset and algorithm, same split and test set as `run_baselines.py`:
    a. normal training on 100% of the data (already produced: the `full` run);
