@@ -16,7 +16,8 @@ for popularity-based, degree-based, loss-based pruning and denoising baselines.
 `compute_difficult_ratings` in `run_experiments.py` never reset `df_random` between
 the 10 partitions, so the shuffles accumulated (partition j was scored against a
 matrix with partitions 1..j shuffled). This is fixed: each partition now starts
-from the unperturbed training data. The cache name was bumped from `_v3_` to
+from the unperturbed training data. The same function now also applies structural
+relocation (`CONFIG['alpha']`, forced to 0 on implicit data). The cache name was bumped from `_v3_` to
 `_v4_`, so SC rankings are recomputed and old caches are ignored.
 
 Consequence: every stored `results/<dataset>_<algorithm>.csv` and the old RPA plots
@@ -96,11 +97,13 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
 
 Reading `compute_difficult_ratings` in `run_experiments.py`:
 
-1. The SC score used for selection permutes rating values only (10 partitions),
-   with no structural relocation. On implicit datasets all ratings are equal, so
-   the permutation changes nothing, M^P = M, and the score reduces to the squared
-   error of a plain rank-k SVD of M. If so, SC-Low and `svd_residual` select
-   (almost) the same interactions there. Report the correlation asked in step 7.
+1. `compute_difficult_ratings` now perturbs each partition as the paper describes:
+   a share `CONFIG['alpha']` (0.7) of the partition has its values shuffled and the
+   rest is relocated to empty cells; on binary/implicit data alpha is forced to 0
+   (relocation only). Before this change the function shuffled values only, which
+   did nothing on implicit data. Report, per dataset, whether it is implicit and
+   the alpha actually used (the function prints it), and the Spearman correlation
+   asked in step 6.
 2. `analytical_structural_perturbation_v2` in `structural_perturbation.py` has the
    same pattern across `n_iterations` (its `df_random` is created before the loop).
    It only matters when `n_iterations > 1`. Report which value the Experiment 1

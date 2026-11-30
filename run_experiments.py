@@ -30,6 +30,7 @@ from recbole.data.dataloader.general_dataloader import FullSortEvalDataLoader
 
 # Import structural perturbation functions
 from structural_perturbation import (
+    sample_zero_forever,
     convert_to_sparse_matrix,
     compute_perturbation_impact
 )
@@ -93,7 +94,10 @@ CONFIG = {
     'max_items': 100000,     # Maximum items to keep
     'target_interactions': 100000, # Target interactions for balanced sampling
     'min_items': 500,             # Minimum items to keep (prevents degenerate dense matrices)
-    'n_partitions': 10,      # Partitions for perturbation analysis
+    'n_partitions': 10,      # Partitions for perturbation analysis (p = 1 / n_partitions)
+    'alpha': 0.7,            # Share of each partition perturbed by value shuffling; the rest
+                             # (1 - alpha) is relocated to empty cells. Forced to 0 for
+                             # binary/implicit data, where shuffling equal values does nothing.
     'n_components': 50,     # SVD components for perturbation
     'eval_k': 10,            # Top-K for evaluation metrics
     'random_seed': 42,       # Random seed for reproducibility
@@ -752,18 +756,34 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
     # Compute perturbation impact
     squared_errors = {}
 
+    # Same perturbation as analytical_structural_perturbation_v2: a share alpha of the
+    # perturbed entries has its values shuffled, the remaining (1 - alpha) is relocated
+    # to empty cells. Binary/implicit data: alpha = 0 (relocation only).
+    alpha = CONFIG.get('alpha', 0.7)
+    unique_values = np.unique(M.data)
+    is_binary = len(unique_values) <= 2 and all(v in [0.0, 1.0] for v in unique_values)
+    if is_binary and alpha > 0:
+        print(f"    Binary/implicit feedback detected: alpha {alpha} -> 0.0 (relocation only)")
+        alpha = 0.0
+    print(f"    Perturbation per partition: value shuffling {alpha:.0%}, relocation {1 - alpha:.0%}")
+
     for partition_idx, indices in enumerate(index_partitions, 1):
         print(f"    Processing partition {partition_idx}/{CONFIG['n_partitions']}...", end=" ")
 
-        # Start from the unperturbed data so that only this partition is shuffled.
+        # Start from the unperturbed data so that only this partition is perturbed.
         # (Previously df_random was never reset and the shuffles accumulated:
         # partition j was scored against a matrix with partitions 1..j shuffled.)
         df_random = global_train_df.copy()
 
-        # Permute ratings in this partition
-        df_random.loc[indices, 'rating'] = np.random.permutation(
-            df_random.loc[indices, 'rating'].values
-        )
+        # Split the partition (already in random order) into value and structural parts
+        n_value = int(round(alpha * len(indices)))
+        value_indices, struct_indices = indices[:n_value], indices[n_value:]
+
+        # Value perturbation: permute the ratings of the value part
+        if n_value > 0:
+            df_random.loc[value_indices, 'rating'] = np.random.permutation(
+                df_random.loc[value_indices, 'rating'].values
+            )
 
         # Map dataframe indices to matrix coordinates
         mapped_indices = [
@@ -775,6 +795,17 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
         # Create perturbed matrix
         M_P, _, _ = convert_to_sparse_matrix(df_random)
         M_P = M_P.astype('float32')
+
+        # Structural perturbation: move each rating of the structural part to an empty cell
+        if len(struct_indices) > 0:
+            M_P = M_P.tolil()
+            zero_cells = sample_zero_forever(M)
+            for _, row, col in mapped_indices[n_value:]:
+                new_row, new_col = next(zero_cells)
+                M_P[new_row, new_col] = M[row, col]
+                M_P[row, col] = 0
+            M_P = M_P.tocsr()
+            M_P.eliminate_zeros()
 
         # Compute perturbation impact
         (U, sigma_tilde_diag, Vt), Sigma, Sigma_tilde = compute_perturbation_impact(
