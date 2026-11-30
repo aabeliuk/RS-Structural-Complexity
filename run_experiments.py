@@ -715,7 +715,7 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
         'item_map': mapping from item_id to matrix column index
     }
     """
-    cache_file = os.path.join(CONFIG['cache_dir'], f'difficult_ratings_{dataset_name}_v3_per_user_temporal.pkl')
+    cache_file = os.path.join(CONFIG['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
 
     # Check cache
     if not force_recompute and os.path.exists(cache_file):
@@ -742,7 +742,6 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
     index_partitions = np.array_split(shuffled_indices, CONFIG['n_partitions'])
 
     # Convert to sparse matrix
-    df_random = global_train_df.copy()
     M, user_map, item_map = convert_to_sparse_matrix(global_train_df)
     M = M.astype('float32')
 
@@ -755,6 +754,11 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
 
     for partition_idx, indices in enumerate(index_partitions, 1):
         print(f"    Processing partition {partition_idx}/{CONFIG['n_partitions']}...", end=" ")
+
+        # Start from the unperturbed data so that only this partition is shuffled.
+        # (Previously df_random was never reset and the shuffles accumulated:
+        # partition j was scored against a matrix with partitions 1..j shuffled.)
+        df_random = global_train_df.copy()
 
         # Permute ratings in this partition
         df_random.loc[indices, 'rating'] = np.random.permutation(

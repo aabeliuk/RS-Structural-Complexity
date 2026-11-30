@@ -12,16 +12,21 @@ difficult (= SC-High), random, temporal.
 run_experiments.py is imported, not modified. Existing files in results/ are never
 overwritten: everything from this script goes to results/baselines/ and plots/.
 
-Split consistency: if cache/difficult_ratings_<dataset>_v3_per_user_temporal.pkl
-exists, its train/test split is reused, so the baselines are trained and tested on
-exactly the data of the stored core results. Otherwise the dataset is loaded and
-preprocessed as in run_experiments.main(), and the core strategies should be re-run
-too (--include-core) so that all strategies share one split.
+Stored core results: the files results/<dataset>_<algorithm>.csv written before
+2026-11-30 used SC rankings computed with accumulating shuffles (a bug fixed in
+compute_difficult_ratings; cache version bumped from v3 to v4). They are stale and
+are ignored by default. Run with --include-core so that SC-Low, SC-High, Random and
+Temporal are regenerated with the fixed rankings, on the same split as the baselines.
+--use-stored-core brings the old files back into the comparison, for diagnosis only.
+
+Split consistency: if cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl
+exists, its train/test split and SC rankings are reused. Otherwise the dataset is
+loaded and preprocessed as in run_experiments.main() and the cache is written.
 
 Usage:
-    python run_baselines.py                               # all datasets and algorithms in CONFIG
-    python run_baselines.py --datasets ml-1m --algorithms BPR --rates 10 50 100
-    python run_baselines.py --include-core                # also re-run the four core strategies
+    python run_baselines.py --include-core                # all nine strategies, all datasets and algorithms
+    python run_baselines.py --include-core --datasets ml-1m --algorithms BPR --rates 10 50 100
+    python run_baselines.py                               # baselines only
     python run_baselines.py --analyze-only                # tables and figure from stored CSVs
 
 Outputs:
@@ -66,7 +71,7 @@ N_BOOT = 5000
 def load_split(rx, dataset_name):
     """Train/test split and SC rankings for a dataset, reusing the cache when present."""
     cfg = rx.CONFIG
-    cache_file = os.path.join(cfg['cache_dir'], f'difficult_ratings_{dataset_name}_v3_per_user_temporal.pkl')
+    cache_file = os.path.join(cfg['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
     if os.path.exists(cache_file):
         print(f"  Reusing cached split and SC rankings: {cache_file}")
         return rx.compute_difficult_ratings(None, dataset_name), 'cache'
@@ -158,10 +163,10 @@ def run(args):
 # ANALYSIS
 # =============================================================================
 
-def load_results(results_dir):
-    """Stored core results (results/<dataset>_<algo>.csv) and baseline results."""
+def load_results(results_dir, use_stored_core=False):
+    """Results of this script, plus the stored core results only when asked for."""
     frames = []
-    for path in glob.glob(os.path.join(results_dir, '*.csv')):
+    for path in (glob.glob(os.path.join(results_dir, '*.csv')) if use_stored_core else []):
         try:
             d = pd.read_csv(path)
         except Exception:
@@ -178,8 +183,10 @@ def load_results(results_dir):
     d = pd.concat(frames, ignore_index=True)
     if 'status' in d.columns:
         d = d[d['status'].fillna('success') == 'success']
-    # a strategy re-run here (--include-core) replaces the stored core result
-    d = d.sort_values('source').drop_duplicates(['dataset', 'algorithm', 'strategy', 'sampling_rate'], keep='first')
+    # a strategy re-run here (--include-core) replaces the stored core result, except at
+    # 100% of the data, where both are kept so the two runs can be compared
+    dup = d.sort_values('source').duplicated(['dataset', 'algorithm', 'strategy', 'sampling_rate'], keep='first')
+    d = d.sort_values('source')[~(dup & (d.sort_values('source').sampling_rate < 100)).values]
     return d
 
 
@@ -206,10 +213,10 @@ def boot_ci_median(values, groups, rng):
     return tuple(np.nanpercentile(draws, [2.5, 97.5]))
 
 
-def analyze(results_dir='results/', plots_dir='plots/'):
+def analyze(results_dir='results/', plots_dir='plots/', use_stored_core=False):
     os.makedirs(OUT_DIR, exist_ok=True)
     os.makedirs(plots_dir, exist_ok=True)
-    d = load_results(results_dir)
+    d = load_results(results_dir, use_stored_core)
     metrics = [m for m in METRICS if m in d.columns and d[m].notna().any()]
     d = add_rpa(d, metrics)
     rng = np.random.default_rng(42)
@@ -222,7 +229,8 @@ def analyze(results_dir='results/', plots_dir='plots/'):
                             for m in metrics}).dropna(how='all').reset_index()
         chk.to_csv(os.path.join(OUT_DIR, 'reference_check.csv'), index=False)
         col = f'{metrics[0]}_ratio_baselines_over_core'
-        print(f"Reference check ({metrics[0]} at 100%, this run / stored core run): "
+        if len(chk):
+          print(f"Reference check ({metrics[0]} at 100%, this run / stored core run): "
               f"median {chk[col].median():.3f}, range {chk[col].min():.3f} to {chk[col].max():.3f} "
               f"over {len(chk)} dataset-algorithm pairs. Values far from 1 mean the splits differ.")
 
@@ -355,10 +363,12 @@ def main():
     ap.add_argument('--include-core', action='store_true', help='also re-run the four core strategies')
     ap.add_argument('--force', action='store_true', help='redo runs and scores that already exist')
     ap.add_argument('--analyze-only', action='store_true')
+    ap.add_argument('--use-stored-core', action='store_true',
+                    help='include the stale results/<dataset>_<algorithm>.csv files in the analysis')
     args = ap.parse_args()
     if not args.analyze_only:
         run(args)
-    analyze()
+    analyze(use_stored_core=args.use_stored_core)
 
 
 if __name__ == '__main__':

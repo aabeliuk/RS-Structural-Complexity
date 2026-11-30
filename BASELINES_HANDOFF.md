@@ -11,6 +11,18 @@ Reviewers at KDD 2026 and ICDM 2026 said the data-selection experiment
 (Experiment 2: SC-Low vs SC-High, Random, Temporal) has weak baselines and asked
 for popularity-based, degree-based, loss-based pruning and denoising baselines.
 
+## Bug fix that invalidates the stored Experiment 2 results
+
+`compute_difficult_ratings` in `run_experiments.py` never reset `df_random` between
+the 10 partitions, so the shuffles accumulated (partition j was scored against a
+matrix with partitions 1..j shuffled). This is fixed: each partition now starts
+from the unperturbed training data. The cache name was bumped from `_v3_` to
+`_v4_`, so SC rankings are recomputed and old caches are ignored.
+
+Consequence: every stored `results/<dataset>_<algorithm>.csv` and the old RPA plots
+were produced with the buggy rankings and are stale. Experiment 2 is regenerated
+in full by this run (`--include-core`). Leave the old files in place.
+
 ## What was added
 
 - `selection_baselines.py`: scores and samplers for five baselines. Pure
@@ -30,7 +42,8 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
 
 ## Rules
 
-- Do not modify `run_experiments.py` or `structural_perturbation.py`.
+- Do not modify `run_experiments.py` or `structural_perturbation.py` beyond the
+  fix already committed.
 - Do not overwrite or delete anything in `results/`, `plots/` or `cache/`. All new
   outputs go to `results/baselines/`, `plots/baselines_rpa.*` and
   `cache/baseline_scores_*.pkl`.
@@ -38,45 +51,44 @@ Strategy names in the code: `difficult_inverse` = SC-Low (ours), `difficult` = S
 
 ## Steps
 
-1. `git pull --rebase origin main`, activate the RS venv.
-2. Inventory, before running anything:
-   - which `cache/difficult_ratings_<dataset>_v3_per_user_temporal.pkl` files exist;
-   - which stored core results `results/<dataset>_<algorithm>.csv` exist, their
-     dates, and which strategies, rates and metric columns they contain.
-   The cache holds the train/test split used for the stored core results. When it
-   exists, `run_baselines.py` reuses it, so baselines and core results share data.
-3. Smoke test on one small dataset that has a cache:
-   `python run_baselines.py --datasets <name> --algorithms BPR --rates 10 100`
-   Fix integration errors. Check the "Reference check" line it prints: the 100%
-   result of this run divided by the stored core 100% result should be close to 1.
+1. `git pull --rebase origin main`, activate the RS venv. Confirm with
+   `git log -3` and `grep -n "v4_per_user_temporal" run_experiments.py` that the
+   fix is present.
+2. Inventory, before running anything: which datasets in `CONFIG['datasets']` have
+   an `.inter` file, and which stored core results exist with their dates.
+3. Smoke test on one small dataset:
+   `python run_baselines.py --include-core --datasets <name> --algorithms BPR --rates 10 100`
+   Fix integration errors.
 4. Full run in tmux or with nohup, logging to `results/baselines/run.log`:
-   `python run_baselines.py`
-   It is resumable (finished dataset-algorithm files are skipped). It adds
-   5 baselines x 9 rates + 1 full-data run per dataset and algorithm, so expect a
-   runtime comparable to the original Experiment 2 run. Keep polling until done.
-5. For any dataset with no cache, or whose reference-check ratio is off by more
-   than about 5%, the stored core results are not comparable. Re-run the core
-   strategies for those datasets in the same pass:
-   `python run_baselines.py --datasets <names> --include-core --force`
-6. `python run_baselines.py --analyze-only` rebuilds tables and the figure.
-7. Write `BASELINES_RESULTS.md` in the repo root with:
+   `python run_baselines.py --include-core`
+   This runs nine strategies (four core, five baselines) at nine rates plus one
+   full-data run per dataset and algorithm: 82 trainings per pair, about twice the
+   original Experiment 2. It is resumable (finished dataset-algorithm files are
+   skipped). Keep polling until done.
+5. `python run_baselines.py --analyze-only` rebuilds tables and the figure.
+   For diagnosis only, `--analyze-only --use-stored-core` adds the stale stored
+   results; use it once to report how much SC-Low changed with the fix.
+6. Write `BASELINES_RESULTS.md` in the repo root with:
    - the inventory from step 2 and the datasets/algorithms run, skipped or failed;
-   - the reference-check summary and the datasets handled under step 5;
+   - the preprocessing used (state whether `min_items=500` was active) and, per
+     dataset, users, items and training interactions;
    - the two tables the script prints (median RPA by strategy and rate; SC-Low
      minus each strategy with CI and win rate), for NDCG and for the other metrics
      from `results/baselines/sc_low_vs_baselines.csv`;
    - the same SC-Low vs baseline comparison split by algorithm;
+   - old vs new: median RPA of SC-Low, SC-High, Random and Temporal per rate in the
+     stale stored results and in this run, side by side;
    - for each dataset, whether it is implicit (all ratings equal) and the Spearman
-     correlation between the SC-Low ranking score and the `svd_residual` score
-     over training interactions (see "Things to check" below);
+     correlation between the SC score and the `svd_residual` score over training
+     interactions (see "Things to check" below);
    - every change made to the scripts. Numbers only; no interpretation.
-8. Commit and push. `results/`, `plots/` and `cache/` are ignored, so force-add
+7. Commit and push. `results/`, `plots/` and `cache/` are ignored, so force-add
    only this experiment's outputs (not the cache):
 
    ```
    git add BASELINES_RESULTS.md run_baselines.py selection_baselines.py
    git add -f results/baselines plots/baselines_rpa.pdf plots/baselines_rpa.png
-   git commit -m "Experiment 2 baselines: results"
+   git commit -m "Experiment 2 with baselines: results"
    git push origin main
    ```
 
@@ -89,6 +101,7 @@ Reading `compute_difficult_ratings` in `run_experiments.py`:
    the permutation changes nothing, M^P = M, and the score reduces to the squared
    error of a plain rank-k SVD of M. If so, SC-Low and `svd_residual` select
    (almost) the same interactions there. Report the correlation asked in step 7.
-2. `df_random` is created once before the partition loop and never reset, so the
-   permutations accumulate: partition j is scored against a matrix in which
-   partitions 1..j are all shuffled. Confirm whether this is what the code does.
+2. `analytical_structural_perturbation_v2` in `structural_perturbation.py` has the
+   same pattern across `n_iterations` (its `df_random` is created before the loop).
+   It only matters when `n_iterations > 1`. Report which value the Experiment 1
+   metrics were computed with, if you can tell.
