@@ -1,0 +1,1011 @@
+  Original dataset statistics:
+    Total interactions: 488,188
+    Total users: 461,656
+    Total items: 60,274
+    Density: 0.000018
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 5,998
+    Target items: 36,809
+    Estimated density: 0.000453
+    Density ratio (new/original): 25.82
+  Selected 177 active users (from 177 eligible)
+  Selected 166 popular items (from 166 eligible)
+  Shortfall: 98,934 interactions (kept 1,066 of 100,000)
+  Final subsample statistics:
+    Interactions: 1,066
+    Users: 169
+    Items: 166
+    Avg interactions per user: 6.31
+    Avg interactions per item: 6.42
+    Density: 0.037998
+    Density preservation: 216582.7%
+  Amazon_Health_and_Personal_Care: 169 users x 166 items, 1,066 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.890%  corrected  2.045%  | sin(theta) V 0.249 U 0.230  off-diag 8.83%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.326%  corrected  0.206%  | sin(theta) V 0.052 U 0.048  off-diag 2.34%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.580%  corrected  0.916%  | sin(theta) V 0.159 U 0.162  off-diag 5.52%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.298%  corrected  3.607%  | sin(theta) V 0.329 U 0.311  off-diag 13.56%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.594%  corrected  5.917%  | sin(theta) V 0.407 U 0.382  off-diag 16.56%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  2.263%  corrected  9.583%  | sin(theta) V 0.508 U 0.475  off-diag 22.87%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.634%  corrected  5.607%  | sin(theta) V 0.397 U 0.378  off-diag 16.02%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.473%  corrected  3.965%  | sin(theta) V 0.340 U 0.323  off-diag 13.38%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.400%  corrected  0.341%  | sin(theta) V 0.096 U 0.092  off-diag 3.08%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.044%  corrected  2.039%  | sin(theta) V 0.281 U 0.258  off-diag 3.20%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.998%  corrected  2.100%  | sin(theta) V 0.260 U 0.238  off-diag 6.31%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.890%  corrected  2.045%  | sin(theta) V 0.249 U 0.230  off-diag 8.83%
+  Original dataset statistics:
+    Total interactions: 14,081,170
+    Total users: 7,034,393
+    Total items: 603,182
+    Density: 0.000003
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 5,001
+    Target items: 9,442
+    Estimated density: 0.002118
+    Density ratio (new/original): 638.14
+  Selected 5,001 active users (from 111,147 eligible)
+  Selected 9,442 popular items (from 25,392 eligible)
+  Sampling down from 191,484 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 4,998
+    Items: 9,441
+    Avg interactions per user: 20.01
+    Avg interactions per item: 10.59
+    Density: 0.002119
+    Density preservation: 63859.0%
+  Amazon_Grocery_and_Gourmet_Food: 4,998 users x 9,441 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.391%  corrected  1.521%  | sin(theta) V 0.207 U 0.150  off-diag 1.84%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.163%  corrected  0.166%  | sin(theta) V 0.062 U 0.044  off-diag 0.55%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.701%  corrected  0.767%  | sin(theta) V 0.150 U 0.111  off-diag 1.28%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  2.849%  corrected  3.124%  | sin(theta) V 0.302 U 0.221  off-diag 3.01%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.361%  corrected  4.906%  | sin(theta) V 0.367 U 0.267  off-diag 3.98%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  7.208%  corrected  8.074%  | sin(theta) V 0.464 U 0.342  off-diag 5.87%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.533%  corrected  4.522%  | sin(theta) V 0.354 U 0.257  off-diag 3.63%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.197%  corrected  3.242%  | sin(theta) V 0.302 U 0.221  off-diag 2.96%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.206%  corrected  0.359%  | sin(theta) V 0.104 U 0.077  off-diag 1.03%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.853%  corrected  1.290%  | sin(theta) V 0.167 U 0.090  off-diag 0.98%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.643%  corrected  1.442%  | sin(theta) V 0.198 U 0.130  off-diag 1.42%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.286%  corrected  1.614%  | sin(theta) V 0.229 U 0.185  off-diag 2.47%
+  Original dataset statistics:
+    Total interactions: 1,149,780
+    Total users: 105,283
+    Total items: 340,556
+    Density: 0.000032
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 2,068
+    Target items: 7,585
+    Estimated density: 0.006375
+    Density ratio (new/original): 198.80
+  Selected 2,068 active users (from 12,053 eligible)
+  Selected 7,585 popular items (from 26,973 eligible)
+  Sampling down from 222,139 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 2,024
+    Items: 7,585
+    Avg interactions per user: 49.41
+    Avg interactions per item: 13.18
+    Density: 0.006514
+    Density preservation: 20312.6%
+  book-crossing: 2,024 users x 7,585 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  2.293%  corrected  4.853%  | sin(theta) V 0.381 U 0.283  off-diag 4.14%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.263%  corrected  0.507%  | sin(theta) V 0.122 U 0.092  off-diag 1.39%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.108%  corrected  2.416%  | sin(theta) V 0.271 U 0.199  off-diag 2.78%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  4.219%  corrected  9.770%  | sin(theta) V 0.511 U 0.386  off-diag 7.29%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  5.367%  corrected 15.526%  | sin(theta) V 0.616 U 0.472  off-diag 11.92%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  7.354%  corrected 27.768%  | sin(theta) V 0.760 U 0.607  off-diag 22.52%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.056%  corrected  5.037%  | sin(theta) V 0.387 U 0.279  off-diag 4.60%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.146%  corrected  4.871%  | sin(theta) V 0.384 U 0.280  off-diag 4.12%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  1.390%  corrected  4.700%  | sin(theta) V 0.370 U 0.282  off-diag 4.78%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.814%  corrected  3.902%  | sin(theta) V 0.299 U 0.160  off-diag 2.13%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  2.647%  corrected  4.551%  | sin(theta) V 0.347 U 0.233  off-diag 3.12%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.920%  corrected  5.077%  | sin(theta) V 0.378 U 0.285  off-diag 6.07%
+  Original dataset statistics:
+    Total interactions: 92,834
+    Total users: 1,892
+    Total items: 17,632
+    Density: 0.002783
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 2,618
+    Target items: 3,962
+    Estimated density: 0.009641
+    Density ratio (new/original): 3.46
+  Selected 1,871 active users (from 1,871 eligible)
+  Selected 2,827 popular items (from 2,827 eligible)
+  Shortfall: 28,627 interactions (kept 71,373 of 100,000)
+  Final subsample statistics:
+    Interactions: 71,373
+    Users: 1,869
+    Items: 2,827
+    Avg interactions per user: 38.19
+    Avg interactions per item: 25.25
+    Density: 0.013508
+    Density preservation: 485.4%
+  lastfm: 1,869 users x 2,827 items, 71,373 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  4.329%  corrected  2.659%  | sin(theta) V 0.302 U 0.357  off-diag 4.90%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.465%  corrected  0.235%  | sin(theta) V 0.094 U 0.112  off-diag 1.05%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  2.188%  corrected  1.258%  | sin(theta) V 0.213 U 0.253  off-diag 2.85%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  8.342%  corrected  5.871%  | sin(theta) V 0.433 U 0.504  off-diag 9.45%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected 12.341%  corrected  9.310%  | sin(theta) V 0.531 U 0.613  off-diag 14.42%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 20.461%  corrected 16.528%  | sin(theta) V 0.684 U 0.769  off-diag 25.92%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.329%  corrected  2.659%  | sin(theta) V 0.302 U 0.357  off-diag 4.90%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  4.329%  corrected  2.659%  | sin(theta) V 0.302 U 0.357  off-diag 4.90%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  4.329%  corrected  2.659%  | sin(theta) V 0.302 U 0.357  off-diag 4.90%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  8.109%  corrected  0.716%  | sin(theta) V 0.126 U 0.167  off-diag 1.51%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  6.372%  corrected  1.808%  | sin(theta) V 0.247 U 0.292  off-diag 2.84%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  2.572%  corrected  3.370%  | sin(theta) V 0.336 U 0.395  off-diag 7.36%
+  Original dataset statistics:
+    Total interactions: 82,722
+    Total users: 47,910
+    Total items: 1,376
+    Density: 0.001255
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 7,254
+    Target items: 10,943
+    Estimated density: 0.001260
+    Density ratio (new/original): 1.00
+  Selected 236 active users (from 236 eligible)
+  Selected 179 popular items (from 179 eligible)
+  Shortfall: 97,097 interactions (kept 2,903 of 100,000)
+  Final subsample statistics:
+    Interactions: 2,903
+    Users: 235
+    Items: 179
+    Avg interactions per user: 12.35
+    Avg interactions per item: 16.22
+    Density: 0.069012
+    Density preservation: 5499.8%
+  ModCloth: 235 users x 179 items, 2,877 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.795%  corrected  1.540%  | sin(theta) V 0.230 U 0.258  off-diag 8.29%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.293%  corrected  0.223%  | sin(theta) V 0.072 U 0.077  off-diag 2.70%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.625%  corrected  0.895%  | sin(theta) V 0.176 U 0.198  off-diag 5.81%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.489%  corrected  2.825%  | sin(theta) V 0.305 U 0.349  off-diag 11.51%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.603%  corrected  4.455%  | sin(theta) V 0.375 U 0.422  off-diag 14.62%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  2.550%  corrected  7.318%  | sin(theta) V 0.467 U 0.523  off-diag 20.00%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.367%  corrected  4.472%  | sin(theta) V 0.376 U 0.422  off-diag 14.49%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.079%  corrected  3.312%  | sin(theta) V 0.330 U 0.371  off-diag 12.31%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.472%  corrected  0.362%  | sin(theta) V 0.108 U 0.123  off-diag 3.52%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.205%  corrected  1.322%  | sin(theta) V 0.238 U 0.262  off-diag 3.14%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.888%  corrected  1.553%  | sin(theta) V 0.241 U 0.267  off-diag 5.69%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.795%  corrected  1.540%  | sin(theta) V 0.230 U 0.258  off-diag 8.29%
+  Original dataset statistics:
+    Total interactions: 1,445,622
+    Total users: 55,187
+    Total items: 9,911
+    Density: 0.002643
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 3,819
+    Target items: 665
+    Estimated density: 0.039376
+    Density ratio (new/original): 14.90
+  Selected 3,819 active users (from 55,187 eligible)
+  Selected 665 popular items (from 5,740 eligible)
+  Shortfall: 35,190 interactions (kept 64,810 of 100,000)
+  Final subsample statistics:
+    Interactions: 64,810
+    Users: 3,469
+    Items: 665
+    Avg interactions per user: 18.68
+    Avg interactions per item: 97.46
+    Density: 0.028094
+    Density preservation: 1063.0%
+  pinterest: 3,469 users x 665 items, 62,135 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  2.677%  corrected  2.712%  | sin(theta) V 0.357 U 0.450  off-diag 4.35%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.293%  corrected  0.250%  | sin(theta) V 0.116 U 0.149  off-diag 1.07%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.356%  corrected  1.307%  | sin(theta) V 0.259 U 0.329  off-diag 2.68%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  5.200%  corrected  5.709%  | sin(theta) V 0.488 U 0.604  off-diag 7.51%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  7.497%  corrected  9.101%  | sin(theta) V 0.586 U 0.710  off-diag 10.55%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 11.577%  corrected 16.937%  | sin(theta) V 0.734 U 0.848  off-diag 16.65%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.677%  corrected  2.712%  | sin(theta) V 0.357 U 0.450  off-diag 4.35%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  2.677%  corrected  2.712%  | sin(theta) V 0.357 U 0.450  off-diag 4.35%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  2.677%  corrected  2.712%  | sin(theta) V 0.357 U 0.450  off-diag 4.35%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  7.366%  corrected  0.702%  | sin(theta) V 0.125 U 0.203  off-diag 2.88%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  4.416%  corrected  2.043%  | sin(theta) V 0.312 U 0.394  off-diag 3.26%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.453%  corrected  3.047%  | sin(theta) V 0.373 U 0.480  off-diag 6.40%
+  Original dataset statistics:
+    Total interactions: 2,924,163
+    Total users: 29,265
+    Total items: 110,647
+    Density: 0.000903
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 323
+    Target items: 1,960
+    Estimated density: 0.157958
+    Density ratio (new/original): 174.92
+  Selected 323 active users (from 8,924 eligible)
+  Selected 1,960 popular items (from 41,044 eligible)
+  Sampling down from 336,691 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 323
+    Items: 1,960
+    Avg interactions per user: 309.60
+    Avg interactions per item: 51.02
+    Density: 0.157958
+    Density preservation: 17491.5%
+  RateBeer: 323 users x 1,960 items, 99,079 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.070%  corrected  9.667%  | sin(theta) V 0.554 U 0.449  off-diag 5.16%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.194%  corrected  0.951%  | sin(theta) V 0.196 U 0.157  off-diag 1.44%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.577%  corrected  4.789%  | sin(theta) V 0.414 U 0.332  off-diag 3.39%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.897%  corrected 19.401%  | sin(theta) V 0.711 U 0.584  off-diag 8.17%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  2.714%  corrected 29.275%  | sin(theta) V 0.810 U 0.681  off-diag 11.24%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  3.975%  corrected 48.571%  | sin(theta) V 0.921 U 0.810  off-diag 16.60%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.070%  corrected  9.667%  | sin(theta) V 0.554 U 0.449  off-diag 5.16%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.070%  corrected  9.667%  | sin(theta) V 0.554 U 0.449  off-diag 5.16%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  1.070%  corrected  9.667%  | sin(theta) V 0.554 U 0.449  off-diag 5.16%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  3.451%  corrected  7.033%  | sin(theta) V 0.494 U 0.417  off-diag 2.39%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.794%  corrected  8.910%  | sin(theta) V 0.556 U 0.470  off-diag 3.38%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.786%  corrected  9.887%  | sin(theta) V 0.535 U 0.406  off-diag 7.14%
+  Original dataset statistics:
+    Total interactions: 3,043,145
+    Total users: 2,567,538
+    Total items: 14,430
+    Density: 0.000082
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 3,897
+    Target items: 3,382
+    Estimated density: 0.007587
+    Density ratio (new/original): 92.38
+  Selected 3,897 active users (from 8,806 eligible)
+  Selected 2,812 popular items (from 2,812 eligible)
+  Sampling down from 150,236 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 3,897
+    Items: 2,809
+    Avg interactions per user: 25.66
+    Avg interactions per item: 35.60
+    Density: 0.009135
+    Density preservation: 11121.9%
+  steam: 3,897 users x 2,809 items, 94,330 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  3.544%  corrected  1.344%  | sin(theta) V 0.222 U 0.386  off-diag 4.09%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.377%  corrected  0.138%  | sin(theta) V 0.073 U 0.126  off-diag 1.22%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.738%  corrected  0.669%  | sin(theta) V 0.164 U 0.281  off-diag 2.78%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  7.410%  corrected  2.802%  | sin(theta) V 0.314 U 0.536  off-diag 6.53%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected 11.692%  corrected  4.387%  | sin(theta) V 0.379 U 0.639  off-diag 8.97%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 21.146%  corrected  8.166%  | sin(theta) V 0.486 U 0.787  off-diag 14.98%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  3.544%  corrected  1.344%  | sin(theta) V 0.222 U 0.386  off-diag 4.09%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.544%  corrected  1.344%  | sin(theta) V 0.222 U 0.386  off-diag 4.09%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  3.544%  corrected  1.344%  | sin(theta) V 0.222 U 0.386  off-diag 4.09%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  3.468%  corrected  0.772%  | sin(theta) V 0.170 U 0.368  off-diag 2.01%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  3.474%  corrected  0.927%  | sin(theta) V 0.173 U 0.370  off-diag 2.98%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  3.417%  corrected  1.774%  | sin(theta) V 0.260 U 0.397  off-diag 5.85%
+  Original dataset statistics:
+    Total interactions: 6,990,280
+    Total users: 1,987,929
+    Total items: 150,346
+    Density: 0.000023
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 3,264
+    Target items: 4,557
+    Estimated density: 0.006723
+    Density ratio (new/original): 287.45
+  Selected 3,264 active users (from 103,251 eligible)
+  Selected 4,557 popular items (from 36,809 eligible)
+  Sampling down from 247,325 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 3,228
+    Items: 4,557
+    Avg interactions per user: 30.98
+    Avg interactions per item: 21.94
+    Density: 0.006798
+    Density preservation: 29066.0%
+  yelp2022: 3,228 users x 4,557 items, 95,438 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.395%  corrected  1.361%  | sin(theta) V 0.231 U 0.213  off-diag 1.85%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.166%  corrected  0.158%  | sin(theta) V 0.086 U 0.081  off-diag 0.63%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.718%  corrected  0.680%  | sin(theta) V 0.168 U 0.156  off-diag 1.27%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  2.971%  corrected  2.857%  | sin(theta) V 0.323 U 0.299  off-diag 2.90%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.383%  corrected  4.288%  | sin(theta) V 0.384 U 0.355  off-diag 3.82%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  7.151%  corrected  7.283%  | sin(theta) V 0.481 U 0.446  off-diag 5.72%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.377%  corrected  3.992%  | sin(theta) V 0.374 U 0.345  off-diag 3.79%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.173%  corrected  2.872%  | sin(theta) V 0.320 U 0.293  off-diag 2.95%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.218%  corrected  0.307%  | sin(theta) V 0.123 U 0.115  off-diag 0.89%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.510%  corrected  0.368%  | sin(theta) V 0.086 U 0.069  off-diag 0.57%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.855%  corrected  0.932%  | sin(theta) V 0.160 U 0.143  off-diag 1.14%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.102%  corrected  1.642%  | sin(theta) V 0.251 U 0.232  off-diag 2.83%
+  Original dataset statistics:
+    Total interactions: 1,000,000
+    Total users: 63,497
+    Total items: 178,788
+    Density: 0.000088
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 2,637
+    Target items: 4,983
+    Estimated density: 0.007610
+    Density ratio (new/original): 86.40
+  Selected 2,637 active users (from 17,288 eligible)
+  Selected 4,983 popular items (from 17,813 eligible)
+  Sampling down from 229,456 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 2,637
+    Items: 4,982
+    Avg interactions per user: 37.92
+    Avg interactions per item: 20.07
+    Density: 0.007612
+    Density preservation: 8641.3%
+  Behance: 2,637 users x 4,982 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  3.937%  corrected  4.580%  | sin(theta) V 0.394 U 0.341  off-diag 4.46%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.397%  corrected  0.462%  | sin(theta) V 0.134 U 0.117  off-diag 1.20%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.969%  corrected  2.293%  | sin(theta) V 0.292 U 0.253  off-diag 2.97%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  7.974%  corrected  9.451%  | sin(theta) V 0.539 U 0.468  off-diag 7.59%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected 12.155%  corrected 14.584%  | sin(theta) V 0.642 U 0.559  off-diag 10.76%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 20.953%  corrected 26.214%  | sin(theta) V 0.793 U 0.701  off-diag 19.36%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  3.937%  corrected  4.580%  | sin(theta) V 0.394 U 0.341  off-diag 4.46%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.937%  corrected  4.580%  | sin(theta) V 0.394 U 0.341  off-diag 4.46%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  3.937%  corrected  4.580%  | sin(theta) V 0.394 U 0.341  off-diag 4.46%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  5.640%  corrected  3.606%  | sin(theta) V 0.309 U 0.240  off-diag 2.08%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  4.566%  corrected  4.279%  | sin(theta) V 0.375 U 0.313  off-diag 3.24%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  3.451%  corrected  4.762%  | sin(theta) V 0.400 U 0.354  off-diag 6.27%
+  Original dataset statistics:
+    Total interactions: 5,843,444
+    Total users: 50,000
+    Total items: 20,288
+    Density: 0.005760
+  WARNING: density-based target_n_items=211 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 754
+    Target items: 500
+    Estimated density: 0.265252
+    Density ratio (new/original): 46.05
+  Selected 754 active users (from 43,730 eligible)
+  Selected 500 popular items (from 4,612 eligible)
+  Sampling down from 309,751 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 754
+    Items: 500
+    Avg interactions per user: 132.63
+    Avg interactions per item: 200.00
+    Density: 0.265252
+    Density preservation: 4604.7%
+  mind: 754 users x 500 items, 80,231 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  3.443%  corrected  6.161%  | sin(theta) V 0.470 U 0.498  off-diag 6.14%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.470%  corrected  0.602%  | sin(theta) V 0.174 U 0.185  off-diag 1.62%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.819%  corrected  3.060%  | sin(theta) V 0.353 U 0.375  off-diag 3.98%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  6.360%  corrected 12.163%  | sin(theta) V 0.617 U 0.652  off-diag 10.20%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  8.575%  corrected 18.317%  | sin(theta) V 0.718 U 0.753  off-diag 14.26%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 11.262%  corrected 28.746%  | sin(theta) V 0.858 U 0.885  off-diag 23.05%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  3.443%  corrected  6.161%  | sin(theta) V 0.470 U 0.498  off-diag 6.14%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.443%  corrected  6.161%  | sin(theta) V 0.470 U 0.498  off-diag 6.14%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  3.443%  corrected  6.161%  | sin(theta) V 0.470 U 0.498  off-diag 6.14%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  8.475%  corrected  1.592%  | sin(theta) V 0.194 U 0.220  off-diag 2.19%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  5.222%  corrected  4.482%  | sin(theta) V 0.377 U 0.403  off-diag 3.65%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  3.153%  corrected  6.503%  | sin(theta) V 0.466 U 0.505  off-diag 10.18%
+  Original dataset statistics:
+    Total interactions: 1,000,209
+    Total users: 6,040
+    Total items: 3,706
+    Density: 0.044684
+  WARNING: density-based target_n_items=341 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 604
+    Target items: 500
+    Estimated density: 0.331126
+    Density ratio (new/original): 7.41
+  Selected 604 active users (from 6,040 eligible)
+  Selected 500 popular items (from 3,281 eligible)
+  Sampling down from 167,734 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 604
+    Items: 500
+    Avg interactions per user: 165.56
+    Avg interactions per item: 200.00
+    Density: 0.331126
+    Density preservation: 741.0%
+  ml-1m: 604 users x 500 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.920%  corrected  2.842%  | sin(theta) V 0.347 U 0.357  off-diag 3.55%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.191%  corrected  0.282%  | sin(theta) V 0.123 U 0.126  off-diag 1.03%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.548%  corrected  1.429%  | sin(theta) V 0.259 U 0.267  off-diag 2.40%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.608%  corrected  5.653%  | sin(theta) V 0.467 U 0.479  off-diag 5.38%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  2.408%  corrected  8.555%  | sin(theta) V 0.547 U 0.562  off-diag 6.96%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  3.494%  corrected 13.943%  | sin(theta) V 0.660 U 0.677  off-diag 9.91%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.380%  corrected  7.935%  | sin(theta) V 0.530 U 0.546  off-diag 6.46%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.716%  corrected  5.707%  | sin(theta) V 0.465 U 0.479  off-diag 5.29%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.374%  corrected  0.620%  | sin(theta) V 0.176 U 0.181  off-diag 1.79%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.769%  corrected  1.107%  | sin(theta) V 0.173 U 0.181  off-diag 1.22%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.385%  corrected  2.452%  | sin(theta) V 0.341 U 0.350  off-diag 2.13%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.786%  corrected  2.887%  | sin(theta) V 0.324 U 0.338  off-diag 6.05%
+  Original dataset statistics:
+    Total interactions: 1,132,367
+    Total users: 226,570
+    Total items: 231,637
+    Density: 0.000022
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 2,079
+    Target items: 9,643
+    Estimated density: 0.004988
+    Density ratio (new/original): 231.18
+  Selected 2,079 active users (from 11,446 eligible)
+  Selected 9,643 popular items (from 29,133 eligible)
+  Sampling down from 189,237 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 2,077
+    Items: 9,642
+    Avg interactions per user: 48.15
+    Avg interactions per item: 10.37
+    Density: 0.004993
+    Density preservation: 23143.0%
+  Food: 2,077 users x 9,642 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.389%  corrected  1.899%  | sin(theta) V 0.218 U 0.115  off-diag 1.65%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.146%  corrected  0.177%  | sin(theta) V 0.062 U 0.033  off-diag 0.49%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.700%  corrected  0.953%  | sin(theta) V 0.152 U 0.080  off-diag 1.18%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  2.751%  corrected  3.809%  | sin(theta) V 0.308 U 0.165  off-diag 2.48%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.002%  corrected  5.564%  | sin(theta) V 0.372 U 0.203  off-diag 3.23%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  6.834%  corrected  9.469%  | sin(theta) V 0.476 U 0.264  off-diag 4.75%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.068%  corrected  5.675%  | sin(theta) V 0.375 U 0.204  off-diag 3.36%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  2.893%  corrected  4.002%  | sin(theta) V 0.312 U 0.166  off-diag 2.65%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.226%  corrected  0.257%  | sin(theta) V 0.079 U 0.043  off-diag 0.62%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.627%  corrected  1.610%  | sin(theta) V 0.181 U 0.072  off-diag 0.82%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.514%  corrected  1.810%  | sin(theta) V 0.199 U 0.087  off-diag 1.19%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.143%  corrected  1.919%  | sin(theta) V 0.233 U 0.142  off-diag 2.36%
+  Original dataset statistics:
+    Total interactions: 3,051,732
+    Total users: 100,000
+    Total items: 739,991
+    Density: 0.000041
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 3,257
+    Target items: 4,894
+    Estimated density: 0.006274
+    Density ratio (new/original): 152.12
+  Selected 3,257 active users (from 65,740 eligible)
+  Selected 4,894 popular items (from 17,680 eligible)
+  Sampling down from 114,244 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 3,118
+    Items: 4,894
+    Avg interactions per user: 32.07
+    Avg interactions per item: 20.43
+    Density: 0.006553
+    Density preservation: 15890.6%
+  Twitch-100k: 3,118 users x 4,894 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  5.157%  corrected  3.465%  | sin(theta) V 0.359 U 0.343  off-diag 3.31%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.506%  corrected  0.316%  | sin(theta) V 0.119 U 0.113  off-diag 0.80%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  2.584%  corrected  1.653%  | sin(theta) V 0.259 U 0.246  off-diag 2.02%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected 10.091%  corrected  7.635%  | sin(theta) V 0.500 U 0.481  off-diag 5.91%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected 14.935%  corrected 12.444%  | sin(theta) V 0.608 U 0.589  off-diag 9.06%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected 23.847%  corrected 24.265%  | sin(theta) V 0.775 U 0.758  off-diag 18.23%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  5.157%  corrected  3.465%  | sin(theta) V 0.359 U 0.343  off-diag 3.31%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  5.157%  corrected  3.465%  | sin(theta) V 0.359 U 0.343  off-diag 3.31%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  5.157%  corrected  3.465%  | sin(theta) V 0.359 U 0.343  off-diag 3.31%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  8.113%  corrected  1.070%  | sin(theta) V 0.161 U 0.138  off-diag 1.63%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  6.624%  corrected  2.428%  | sin(theta) V 0.285 U 0.265  off-diag 2.11%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  3.950%  corrected  4.274%  | sin(theta) V 0.393 U 0.376  off-diag 4.99%
+  Original dataset statistics:
+    Total interactions: 188,478
+    Total users: 116,259
+    Total items: 41,269
+    Density: 0.000039
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 11,123
+    Target items: 55,361
+    Estimated density: 0.000162
+    Density ratio (new/original): 4.13
+  Selected 1,062 active users (from 1,062 eligible)
+  Selected 215 popular items (from 215 eligible)
+  Shortfall: 98,579 interactions (kept 1,421 of 100,000)
+  Final subsample statistics:
+    Interactions: 1,421
+    Users: 685
+    Items: 215
+    Avg interactions per user: 2.07
+    Avg interactions per item: 6.61
+    Density: 0.009649
+    Density preservation: 24561.5%
+  epinions: 685 users x 215 items, 1,410 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.691%  corrected  1.589%  | sin(theta) V 0.249 U 0.301  off-diag 7.60%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.202%  corrected  0.153%  | sin(theta) V 0.042 U 0.052  off-diag 2.04%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.565%  corrected  0.795%  | sin(theta) V 0.160 U 0.194  off-diag 4.85%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.074%  corrected  2.965%  | sin(theta) V 0.336 U 0.407  off-diag 9.94%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.429%  corrected  4.296%  | sin(theta) V 0.404 U 0.490  off-diag 13.17%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  2.040%  corrected  7.408%  | sin(theta) V 0.501 U 0.604  off-diag 17.30%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.153%  corrected  3.769%  | sin(theta) V 0.385 U 0.462  off-diag 12.49%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.050%  corrected  2.967%  | sin(theta) V 0.340 U 0.408  off-diag 10.56%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.363%  corrected  0.406%  | sin(theta) V 0.113 U 0.135  off-diag 2.97%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.056%  corrected  1.374%  | sin(theta) V 0.270 U 0.303  off-diag 3.11%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.823%  corrected  1.565%  | sin(theta) V 0.247 U 0.293  off-diag 4.91%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.700%  corrected  1.536%  | sin(theta) V 0.246 U 0.299  off-diag 7.79%
+  Original dataset statistics:
+    Total interactions: 7,813,737
+    Total users: 73,515
+    Total items: 11,200
+    Density: 0.009490
+  WARNING: density-based target_n_items=109 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 785
+    Target items: 500
+    Estimated density: 0.254777
+    Density ratio (new/original): 26.85
+  Selected 785 active users (from 60,900 eligible)
+  Selected 500 popular items (from 7,727 eligible)
+  Sampling down from 228,386 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 784
+    Items: 500
+    Avg interactions per user: 127.55
+    Avg interactions per item: 200.00
+    Density: 0.255102
+    Density preservation: 2688.1%
+  anime: 784 users x 500 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.824%  corrected  2.859%  | sin(theta) V 0.360 U 0.383  off-diag 3.84%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.184%  corrected  0.297%  | sin(theta) V 0.131 U 0.139  off-diag 1.19%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.449%  corrected  1.474%  | sin(theta) V 0.272 U 0.289  off-diag 2.65%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.364%  corrected  5.791%  | sin(theta) V 0.479 U 0.509  off-diag 5.71%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.870%  corrected  8.516%  | sin(theta) V 0.559 U 0.596  off-diag 7.39%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  2.763%  corrected 14.352%  | sin(theta) V 0.674 U 0.714  off-diag 10.59%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.474%  corrected  6.637%  | sin(theta) V 0.508 U 0.532  off-diag 6.09%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.172%  corrected  4.969%  | sin(theta) V 0.454 U 0.475  off-diag 5.28%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.530%  corrected  1.318%  | sin(theta) V 0.259 U 0.286  off-diag 2.67%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.559%  corrected  1.704%  | sin(theta) V 0.257 U 0.276  off-diag 1.15%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.307%  corrected  2.655%  | sin(theta) V 0.365 U 0.384  off-diag 2.24%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.686%  corrected  2.841%  | sin(theta) V 0.330 U 0.362  off-diag 6.58%
+  Original dataset statistics:
+    Total interactions: 192,462
+    Total users: 105,508
+    Total items: 5,850
+    Density: 0.000312
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 5,420
+    Target items: 20,506
+    Estimated density: 0.000900
+    Density ratio (new/original): 2.89
+  Selected 1,131 active users (from 1,131 eligible)
+  Selected 1,754 popular items (from 1,754 eligible)
+  Shortfall: 85,138 interactions (kept 14,862 of 100,000)
+  Final subsample statistics:
+    Interactions: 14,862
+    Users: 1,126
+    Items: 1,754
+    Avg interactions per user: 13.20
+    Avg interactions per item: 8.47
+    Density: 0.007525
+    Density preservation: 2413.3%
+  RentTheRunway: 1,126 users x 1,754 items, 14,791 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.918%  corrected  1.777%  | sin(theta) V 0.260 U 0.227  off-diag 3.10%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.128%  corrected  0.168%  | sin(theta) V 0.071 U 0.066  off-diag 0.95%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.461%  corrected  0.901%  | sin(theta) V 0.186 U 0.162  off-diag 2.05%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  1.675%  corrected  3.561%  | sin(theta) V 0.357 U 0.307  off-diag 4.37%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  2.540%  corrected  5.388%  | sin(theta) V 0.430 U 0.369  off-diag 5.74%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  3.850%  corrected  9.135%  | sin(theta) V 0.533 U 0.456  off-diag 8.06%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.405%  corrected  5.621%  | sin(theta) V 0.436 U 0.375  off-diag 5.92%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.917%  corrected  4.082%  | sin(theta) V 0.378 U 0.324  off-diag 4.74%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.224%  corrected  0.192%  | sin(theta) V 0.092 U 0.080  off-diag 1.03%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.388%  corrected  1.464%  | sin(theta) V 0.219 U 0.162  off-diag 1.48%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.166%  corrected  1.637%  | sin(theta) V 0.233 U 0.189  off-diag 2.27%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.584%  corrected  1.897%  | sin(theta) V 0.267 U 0.241  off-diag 4.45%
+  Original dataset statistics:
+    Total interactions: 1,586,614
+    Total users: 33,388
+    Total items: 66,055
+    Density: 0.000719
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 704
+    Target items: 1,546
+    Estimated density: 0.091879
+    Density ratio (new/original): 127.72
+  Selected 704 active users (from 10,190 eligible)
+  Selected 1,546 popular items (from 16,533 eligible)
+  Sampling down from 339,129 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 704
+    Items: 1,546
+    Avg interactions per user: 142.05
+    Avg interactions per item: 64.68
+    Density: 0.091879
+    Density preservation: 12771.5%
+  BeerAdvocate: 704 users x 1,546 items, 99,382 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.677%  corrected  7.338%  | sin(theta) V 0.517 U 0.468  off-diag 5.09%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.255%  corrected  0.726%  | sin(theta) V 0.186 U 0.168  off-diag 1.41%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.874%  corrected  3.664%  | sin(theta) V 0.389 U 0.352  off-diag 3.38%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  3.326%  corrected 14.841%  | sin(theta) V 0.672 U 0.614  off-diag 8.30%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.923%  corrected 22.523%  | sin(theta) V 0.772 U 0.713  off-diag 11.24%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  7.481%  corrected 38.367%  | sin(theta) V 0.894 U 0.844  off-diag 16.15%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.677%  corrected  7.338%  | sin(theta) V 0.517 U 0.468  off-diag 5.09%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.677%  corrected  7.338%  | sin(theta) V 0.517 U 0.468  off-diag 5.09%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  1.677%  corrected  7.338%  | sin(theta) V 0.517 U 0.468  off-diag 5.09%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  5.146%  corrected  4.486%  | sin(theta) V 0.382 U 0.342  off-diag 2.65%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  2.675%  corrected  6.550%  | sin(theta) V 0.505 U 0.462  off-diag 3.52%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.966%  corrected  7.630%  | sin(theta) V 0.496 U 0.436  off-diag 7.88%
+  Original dataset statistics:
+    Total interactions: 115,579,440
+    Total users: 1,948,882
+    Total items: 98,213
+    Density: 0.000604
+  WARNING: density-based target_n_items=34 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 1,159
+    Target items: 500
+    Estimated density: 0.172563
+    Density ratio (new/original): 285.77
+  Selected 1,159 active users (from 1,310,771 eligible)
+  Selected 500 popular items (from 26,378 eligible)
+  Sampling down from 504,476 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 1,159
+    Items: 500
+    Avg interactions per user: 86.28
+    Avg interactions per item: 200.00
+    Density: 0.172563
+    Density preservation: 28577.3%
+  yahoo-music: 1,159 users x 500 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  2.044%  corrected  3.758%  | sin(theta) V 0.370 U 0.366  off-diag 7.34%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.281%  corrected  0.331%  | sin(theta) V 0.114 U 0.121  off-diag 1.83%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.015%  corrected  1.821%  | sin(theta) V 0.269 U 0.271  off-diag 4.96%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  3.851%  corrected  7.577%  | sin(theta) V 0.506 U 0.504  off-diag 11.80%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  5.427%  corrected 11.186%  | sin(theta) V 0.591 U 0.592  off-diag 15.57%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  8.318%  corrected 18.875%  | sin(theta) V 0.719 U 0.726  off-diag 22.92%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.047%  corrected  4.597%  | sin(theta) V 0.407 U 0.409  off-diag 7.89%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.985%  corrected  4.206%  | sin(theta) V 0.393 U 0.394  off-diag 7.65%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  1.955%  corrected  3.454%  | sin(theta) V 0.360 U 0.358  off-diag 7.50%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  4.595%  corrected  4.441%  | sin(theta) V 0.344 U 0.256  off-diag 3.59%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  3.209%  corrected  4.058%  | sin(theta) V 0.378 U 0.341  off-diag 5.37%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.213%  corrected  3.349%  | sin(theta) V 0.345 U 0.373  off-diag 10.79%
+  Original dataset statistics:
+    Total interactions: 29,139,329
+    Total users: 10,297,355
+    Total items: 4,446,065
+    Density: 0.000001
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 4,643
+    Target items: 11,669
+    Estimated density: 0.001846
+    Density ratio (new/original): 2899.94
+  Selected 4,643 active users (from 355,717 eligible)
+  Selected 11,669 popular items (from 58,203 eligible)
+  Sampling down from 240,193 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 4,258
+    Items: 11,665
+    Avg interactions per user: 23.49
+    Avg interactions per item: 8.57
+    Density: 0.002013
+    Density preservation: 316323.6%
+  Amazon_Books: 4,258 users x 11,665 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.643%  corrected  1.630%  | sin(theta) V 0.222 U 0.153  off-diag 1.56%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.175%  corrected  0.154%  | sin(theta) V 0.071 U 0.052  off-diag 0.41%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.767%  corrected  0.738%  | sin(theta) V 0.151 U 0.106  off-diag 0.98%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  3.016%  corrected  3.213%  | sin(theta) V 0.311 U 0.218  off-diag 2.67%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.539%  corrected  4.917%  | sin(theta) V 0.381 U 0.270  off-diag 3.76%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  7.659%  corrected  8.477%  | sin(theta) V 0.488 U 0.350  off-diag 6.30%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  5.030%  corrected  4.751%  | sin(theta) V 0.369 U 0.255  off-diag 3.32%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.486%  corrected  3.275%  | sin(theta) V 0.311 U 0.216  off-diag 2.57%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.230%  corrected  0.345%  | sin(theta) V 0.110 U 0.080  off-diag 0.89%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.298%  corrected  0.942%  | sin(theta) V 0.158 U 0.095  off-diag 0.98%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.985%  corrected  1.361%  | sin(theta) V 0.180 U 0.109  off-diag 1.21%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.367%  corrected  1.813%  | sin(theta) V 0.241 U 0.174  off-diag 2.13%
+  Original dataset statistics:
+    Total interactions: 17,158,519
+    Total users: 6,503,429
+    Total items: 747,764
+    Density: 0.000004
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 4,383
+    Target items: 5,836
+    Estimated density: 0.003909
+    Density ratio (new/original): 1108.00
+  Selected 4,383 active users (from 204,878 eligible)
+  Selected 5,836 popular items (from 42,092 eligible)
+  Sampling down from 172,923 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 4,299
+    Items: 5,836
+    Avg interactions per user: 23.26
+    Avg interactions per item: 17.14
+    Density: 0.003986
+    Density preservation: 112965.1%
+  Amazon_Movies_and_TV: 4,299 users x 5,836 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.387%  corrected  1.562%  | sin(theta) V 0.217 U 0.163  off-diag 2.01%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.137%  corrected  0.144%  | sin(theta) V 0.061 U 0.049  off-diag 0.52%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.706%  corrected  0.769%  | sin(theta) V 0.154 U 0.117  off-diag 1.28%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  2.744%  corrected  3.326%  | sin(theta) V 0.323 U 0.245  off-diag 3.32%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  4.155%  corrected  5.058%  | sin(theta) V 0.391 U 0.298  off-diag 4.48%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  6.743%  corrected  8.553%  | sin(theta) V 0.495 U 0.381  off-diag 6.89%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  4.594%  corrected  4.519%  | sin(theta) V 0.361 U 0.271  off-diag 4.06%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.236%  corrected  3.233%  | sin(theta) V 0.309 U 0.233  off-diag 3.20%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.201%  corrected  0.410%  | sin(theta) V 0.118 U 0.090  off-diag 1.17%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.961%  corrected  1.078%  | sin(theta) V 0.151 U 0.092  off-diag 0.97%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  1.532%  corrected  1.379%  | sin(theta) V 0.206 U 0.145  off-diag 1.48%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.200%  corrected  1.723%  | sin(theta) V 0.244 U 0.196  off-diag 2.73%
+  Original dataset statistics:
+    Total interactions: 228,648,342
+    Total users: 876,145
+    Total items: 2,360,650
+    Density: 0.000111
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 338
+    Target items: 691
+    Estimated density: 0.428159
+    Density ratio (new/original): 3872.98
+  Selected 338 active users (from 766,717 eligible)
+  Selected 691 popular items (from 341,013 eligible)
+  Shortfall: 1,999 interactions (kept 98,001 of 100,000)
+  Final subsample statistics:
+    Interactions: 98,001
+    Users: 338
+    Items: 691
+    Avg interactions per user: 289.94
+    Avg interactions per item: 141.82
+    Density: 0.419600
+    Density preservation: 379555.5%
+  GoodReads: 338 users x 691 items, 98,001 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  2.565%  corrected  6.465%  | sin(theta) V 0.412 U 0.334  off-diag 9.29%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.428%  corrected  0.693%  | sin(theta) V 0.147 U 0.117  off-diag 2.54%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.362%  corrected  3.224%  | sin(theta) V 0.301 U 0.244  off-diag 5.95%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  4.616%  corrected 12.168%  | sin(theta) V 0.540 U 0.446  off-diag 14.53%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  6.554%  corrected 17.790%  | sin(theta) V 0.631 U 0.527  off-diag 19.48%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  9.640%  corrected 27.378%  | sin(theta) V 0.751 U 0.650  off-diag 29.91%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.911%  corrected  7.075%  | sin(theta) V 0.431 U 0.350  off-diag 9.41%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  2.758%  corrected  6.837%  | sin(theta) V 0.422 U 0.345  off-diag 9.08%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  2.571%  corrected  6.135%  | sin(theta) V 0.399 U 0.326  off-diag 9.30%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  5.332%  corrected  3.169%  | sin(theta) V 0.284 U 0.236  off-diag 3.25%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  2.857%  corrected  5.275%  | sin(theta) V 0.377 U 0.316  off-diag 5.80%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  3.515%  corrected  6.864%  | sin(theta) V 0.419 U 0.326  off-diag 13.21%
+  Original dataset statistics:
+    Total interactions: 2,125,056
+    Total users: 738,701
+    Total items: 28
+    Density: 0.102741
+  WARNING: density-based target_n_items=4 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 4,924
+    Target items: 500
+    Estimated density: 0.040617
+    Density ratio (new/original): 0.40
+  Selected 4,924 active users (from 30,818 eligible)
+  Selected 28 popular items (from 28 eligible)
+  Sampling down from 254,532 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 4,924
+    Items: 28
+    Avg interactions per user: 20.31
+    Avg interactions per item: 3571.43
+    Density: 0.725310
+    Density preservation: 706.0%
+  douban: 4,924 users x 28 items, 61,726 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.528%  corrected  0.180%  | sin(theta) V 0.124 U 0.341  off-diag 1.42%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.126%  corrected  0.020%  | sin(theta) V 0.042 U 0.114  off-diag 0.24%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.441%  corrected  0.081%  | sin(theta) V 0.096 U 0.253  off-diag 0.75%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.946%  corrected  0.382%  | sin(theta) V 0.176 U 0.467  off-diag 2.29%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.256%  corrected  0.455%  | sin(theta) V 0.224 U 0.561  off-diag 3.59%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  1.888%  corrected  0.985%  | sin(theta) V 0.301 U 0.682  off-diag 5.56%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  1.506%  corrected  0.590%  | sin(theta) V 0.217 U 0.543  off-diag 2.41%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  1.032%  corrected  0.360%  | sin(theta) V 0.185 U 0.471  off-diag 1.89%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.451%  corrected  0.066%  | sin(theta) V 0.071 U 0.185  off-diag 0.91%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  0.528%  corrected  0.180%  | sin(theta) V 0.124 U 0.341  off-diag 1.42%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.528%  corrected  0.180%  | sin(theta) V 0.124 U 0.341  off-diag 1.42%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.528%  corrected  0.180%  | sin(theta) V 0.124 U 0.341  off-diag 1.42%
+  Original dataset statistics:
+    Total interactions: 100,480,507
+    Total users: 480,189
+    Total items: 17,770
+    Density: 0.011776
+  WARNING: density-based target_n_items=17 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 459
+    Target items: 500
+    Estimated density: 0.435730
+    Density ratio (new/original): 37.00
+  Selected 459 active users (from 461,444 eligible)
+  Selected 500 popular items (from 17,669 eligible)
+  Sampling down from 202,692 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 459
+    Items: 500
+    Avg interactions per user: 217.86
+    Avg interactions per item: 200.00
+    Density: 0.435730
+    Density preservation: 3700.3%
+  netflix: 459 users x 500 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.555%  corrected  3.748%  | sin(theta) V 0.396 U 0.390  off-diag 3.76%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.209%  corrected  0.381%  | sin(theta) V 0.139 U 0.137  off-diag 1.17%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.403%  corrected  1.887%  | sin(theta) V 0.295 U 0.291  off-diag 2.65%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.896%  corrected  7.421%  | sin(theta) V 0.521 U 0.514  off-diag 5.56%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.172%  corrected 11.233%  | sin(theta) V 0.613 U 0.604  off-diag 6.98%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  1.636%  corrected 18.442%  | sin(theta) V 0.730 U 0.723  off-diag 9.25%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  0.779%  corrected 10.424%  | sin(theta) V 0.593 U 0.584  off-diag 6.53%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  0.660%  corrected  7.524%  | sin(theta) V 0.523 U 0.515  off-diag 5.53%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.414%  corrected  0.934%  | sin(theta) V 0.217 U 0.214  off-diag 1.97%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.417%  corrected  3.215%  | sin(theta) V 0.420 U 0.417  off-diag 1.04%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.835%  corrected  3.708%  | sin(theta) V 0.423 U 0.420  off-diag 2.09%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.449%  corrected  3.536%  | sin(theta) V 0.351 U 0.343  off-diag 6.76%
+  Original dataset statistics:
+    Total interactions: 128,763
+    Total users: 100,952
+    Total items: 70,511
+    Density: 0.000018
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 26,666
+    Target items: 73,918
+    Estimated density: 0.000051
+    Density ratio (new/original): 2.80
+  Selected 338 active users (from 338 eligible)
+  Selected 3 popular items (from 3 eligible)
+  Shortfall: 99,985 interactions (kept 15 of 100,000)
+  Final subsample statistics:
+    Interactions: 15
+    Users: 14
+    Items: 3
+    Avg interactions per user: 1.07
+    Avg interactions per item: 5.00
+    Density: 0.357143
+    Density preservation: 1974343.4%
+  skipping Amazon_Digital_Music: too small after preprocessing (14 users x 3 items, 15 interactions; rank cap k = 0)
+  Original dataset statistics:
+    Total interactions: 3,293,893
+    Total users: 412,216
+    Total items: 213,241
+    Density: 0.000037
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 3,239
+    Target items: 4,112
+    Estimated density: 0.007508
+    Density ratio (new/original): 200.37
+  Selected 3,239 active users (from 70,343 eligible)
+  Selected 4,112 popular items (from 35,891 eligible)
+  Sampling down from 104,968 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 3,181
+    Items: 4,112
+    Avg interactions per user: 31.44
+    Avg interactions per item: 24.32
+    Density: 0.007645
+    Density preservation: 20401.8%
+  DianPing: 3,181 users x 4,112 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  1.756%  corrected  1.204%  | sin(theta) V 0.204 U 0.175  off-diag 1.69%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.154%  corrected  0.111%  | sin(theta) V 0.067 U 0.060  off-diag 0.44%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.870%  corrected  0.569%  | sin(theta) V 0.140 U 0.121  off-diag 1.07%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  3.491%  corrected  2.487%  | sin(theta) V 0.285 U 0.245  off-diag 2.71%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  5.283%  corrected  3.898%  | sin(theta) V 0.356 U 0.311  off-diag 3.67%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  8.353%  corrected  6.951%  | sin(theta) V 0.460 U 0.404  off-diag 5.75%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  5.270%  corrected  3.764%  | sin(theta) V 0.348 U 0.303  off-diag 3.57%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  3.789%  corrected  2.621%  | sin(theta) V 0.296 U 0.257  off-diag 2.81%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.284%  corrected  0.205%  | sin(theta) V 0.090 U 0.077  off-diag 0.77%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  2.463%  corrected  0.524%  | sin(theta) V 0.116 U 0.092  off-diag 0.67%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  2.185%  corrected  0.880%  | sin(theta) V 0.156 U 0.129  off-diag 1.13%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  1.358%  corrected  1.509%  | sin(theta) V 0.236 U 0.206  off-diag 2.52%
+  Original dataset statistics:
+    Total interactions: 4,136,360
+    Total users: 73,421
+    Total items: 100
+    Density: 0.563376
+  WARNING: density-based target_n_items=2 is below min_items=500. Overriding to 500.
+  Target subsample plan:
+    Target interactions: 100,000
+    Target users: 1,775
+    Target items: 500
+    Estimated density: 0.112676
+    Density ratio (new/original): 0.20
+  Selected 1,775 active users (from 73,421 eligible)
+  Selected 100 popular items (from 100 eligible)
+  Sampling down from 177,500 to 100,000 interactions
+  Final subsample statistics:
+    Interactions: 100,000
+    Users: 1,775
+    Items: 100
+    Avg interactions per user: 56.34
+    Avg interactions per item: 1000.00
+    Density: 0.563380
+    Density preservation: 100.0%
+  jester: 1,775 users x 100 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  2.562%  corrected  2.012%  | sin(theta) V 0.348 U 0.508  off-diag 4.62%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.287%  corrected  0.202%  | sin(theta) V 0.125 U 0.184  off-diag 1.28%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  1.367%  corrected  0.938%  | sin(theta) V 0.249 U 0.374  off-diag 3.01%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  4.463%  corrected  3.839%  | sin(theta) V 0.456 U 0.658  off-diag 7.44%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  5.991%  corrected  5.285%  | sin(theta) V 0.524 U 0.750  off-diag 10.23%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  8.437%  corrected  8.193%  | sin(theta) V 0.621 U 0.865  off-diag 15.85%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  2.647%  corrected  1.925%  | sin(theta) V 0.338 U 0.499  off-diag 4.67%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  2.489%  corrected  1.926%  | sin(theta) V 0.340 U 0.500  off-diag 4.51%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  2.596%  corrected  1.964%  | sin(theta) V 0.345 U 0.513  off-diag 4.78%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  3.463%  corrected  1.300%  | sin(theta) V 0.244 U 0.398  off-diag 2.56%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  2.562%  corrected  2.012%  | sin(theta) V 0.348 U 0.508  off-diag 4.62%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  2.562%  corrected  2.012%  | sin(theta) V 0.348 U 0.508  off-diag 4.62%
+  synthetic_noise_0.0: 2,000 users x 1,000 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.472%  corrected  2.557%  | sin(theta) V 0.428 U 0.447  off-diag 2.67%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.124%  corrected  0.269%  | sin(theta) V 0.158 U 0.165  off-diag 0.84%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.289%  corrected  1.303%  | sin(theta) V 0.323 U 0.337  off-diag 1.84%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.775%  corrected  5.035%  | sin(theta) V 0.558 U 0.582  off-diag 3.93%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  1.066%  corrected  7.548%  | sin(theta) V 0.644 U 0.669  off-diag 5.13%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  1.351%  corrected 12.090%  | sin(theta) V 0.749 U 0.776  off-diag 7.67%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  0.479%  corrected  5.942%  | sin(theta) V 0.591 U 0.615  off-diag 4.17%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  0.470%  corrected  4.450%  | sin(theta) V 0.531 U 0.553  off-diag 3.56%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.457%  corrected  1.177%  | sin(theta) V 0.312 U 0.326  off-diag 1.78%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  1.790%  corrected  2.032%  | sin(theta) V 0.442 U 0.456  off-diag 0.84%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.812%  corrected  2.498%  | sin(theta) V 0.467 U 0.482  off-diag 1.69%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.280%  corrected  2.507%  | sin(theta) V 0.383 U 0.407  off-diag 4.16%
+  synthetic_noise_1.0: 2,000 users x 1,000 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.283%  corrected  2.625%  | sin(theta) V 0.434 U 0.452  off-diag 2.68%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.100%  corrected  0.276%  | sin(theta) V 0.161 U 0.168  off-diag 0.82%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.182%  corrected  1.308%  | sin(theta) V 0.324 U 0.338  off-diag 1.87%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.390%  corrected  5.195%  | sin(theta) V 0.570 U 0.592  off-diag 3.99%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  0.432%  corrected  7.667%  | sin(theta) V 0.652 U 0.677  off-diag 4.92%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  0.491%  corrected 12.405%  | sin(theta) V 0.759 U 0.784  off-diag 6.46%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  0.288%  corrected  6.069%  | sin(theta) V 0.601 U 0.624  off-diag 4.32%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  0.287%  corrected  4.574%  | sin(theta) V 0.541 U 0.563  off-diag 3.62%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.242%  corrected  1.168%  | sin(theta) V 0.308 U 0.321  off-diag 1.78%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  0.899%  corrected  2.395%  | sin(theta) V 0.485 U 0.498  off-diag 0.82%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.453%  corrected  2.647%  | sin(theta) V 0.476 U 0.490  off-diag 1.70%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.188%  corrected  2.531%  | sin(theta) V 0.390 U 0.413  off-diag 4.16%
+  synthetic_noise_3.0: 2,000 users x 1,000 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.126%  corrected  2.651%  | sin(theta) V 0.442 U 0.459  off-diag 2.65%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.081%  corrected  0.284%  | sin(theta) V 0.171 U 0.177  off-diag 0.82%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.124%  corrected  1.314%  | sin(theta) V 0.331 U 0.345  off-diag 1.84%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.136%  corrected  5.245%  | sin(theta) V 0.577 U 0.598  off-diag 3.85%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  0.128%  corrected  7.680%  | sin(theta) V 0.655 U 0.679  off-diag 4.74%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  0.128%  corrected 12.244%  | sin(theta) V 0.762 U 0.787  off-diag 6.32%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  0.149%  corrected  6.179%  | sin(theta) V 0.611 U 0.633  off-diag 4.23%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  0.121%  corrected  4.653%  | sin(theta) V 0.552 U 0.573  off-diag 3.53%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.115%  corrected  1.174%  | sin(theta) V 0.315 U 0.328  off-diag 1.73%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  0.240%  corrected  2.529%  | sin(theta) V 0.525 U 0.536  off-diag 0.79%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.164%  corrected  2.682%  | sin(theta) V 0.489 U 0.503  off-diag 1.64%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.113%  corrected  2.568%  | sin(theta) V 0.392 U 0.415  off-diag 4.14%
+  synthetic_random: 2,000 users x 1,000 items, 100,000 interactions
+    [default] p=0.1   alpha=0.7  k=50   err uncorrected  0.126%  corrected  2.661%  | sin(theta) V 0.447 U 0.465  off-diag 2.62%
+    [p      ] p=0.01  alpha=0.7  k=50   err uncorrected  0.071%  corrected  0.276%  | sin(theta) V 0.170 U 0.176  off-diag 0.83%
+    [p      ] p=0.05  alpha=0.7  k=50   err uncorrected  0.103%  corrected  1.365%  | sin(theta) V 0.339 U 0.353  off-diag 1.87%
+    [p      ] p=0.2   alpha=0.7  k=50   err uncorrected  0.118%  corrected  5.189%  | sin(theta) V 0.574 U 0.596  off-diag 3.77%
+    [p      ] p=0.3   alpha=0.7  k=50   err uncorrected  0.169%  corrected  7.604%  | sin(theta) V 0.656 U 0.680  off-diag 4.76%
+    [p      ] p=0.5   alpha=0.7  k=50   err uncorrected  0.156%  corrected 12.125%  | sin(theta) V 0.759 U 0.784  off-diag 6.34%
+    [alpha  ] p=0.1   alpha=0.0  k=50   err uncorrected  0.175%  corrected  6.047%  | sin(theta) V 0.606 U 0.629  off-diag 4.18%
+    [alpha  ] p=0.1   alpha=0.3  k=50   err uncorrected  0.124%  corrected  4.634%  | sin(theta) V 0.551 U 0.572  off-diag 3.49%
+    [alpha  ] p=0.1   alpha=1.0  k=50   err uncorrected  0.104%  corrected  1.195%  | sin(theta) V 0.324 U 0.336  off-diag 1.71%
+    [k      ] p=0.1   alpha=0.7  k=10   err uncorrected  0.141%  corrected  2.530%  | sin(theta) V 0.517 U 0.528  off-diag 0.77%
+    [k      ] p=0.1   alpha=0.7  k=25   err uncorrected  0.121%  corrected  2.668%  | sin(theta) V 0.480 U 0.494  off-diag 1.61%
+    [k      ] p=0.1   alpha=0.7  k=100  err uncorrected  0.115%  corrected  2.524%  | sin(theta) V 0.387 U 0.411  off-diag 4.10%
+
+  wrote results/approximation_check.csv (1080 runs)
+  wrote results/approximation_check_summary.csv and approximation_check_table.tex
+  wrote plots/approximation_fixed_vectors_sweeps.pdf/.png
+  wrote plots/approximation_alignment_by_rank.pdf/.png
+  wrote plots/approximation_error_sweeps.pdf/.png
+  wrote plots/approximation_dspec_vs_exact.pdf/.png
+  wrote plots/approximation_cost.pdf/.png
+
+Headline (default configuration, mean over seeds):
+  datasets: 30 (26 real, 4 synthetic)
+  sin(theta): V median 0.353 (max 0.554), U median 0.350 (max 0.508)
+  alignment |v_i.v_i^P|: leading median 0.967, rest median 0.364
+  off-diagonal share of U^T M V: median 3.80%, max 9.29%
+  relative error, uncorrected: median 1.390%, max 5.157%
+  relative error, corrected:   median 2.638%, max 9.667%
+  Spearman sin(theta) V vs RMSE_SC: 0.298; vs d_spec: 0.519
+  Spearman d_spec vs exact shift: 0.419
+  Spearman RMSE_SC (sigma_tilde) vs RMSE_SC (exact sigma): 1.000
