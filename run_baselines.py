@@ -74,6 +74,7 @@ LABELS = {
     'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (BPR loss)',
     'tce_selection': 'T-CE loss (selection)',
     'svv': 'SVV (Shapley)',
+    'tce_official': 'T-CE loss, authors\' code (selection)',
 }
 EXTERNAL_DIR = 'external_scores'
 METRICS = ['precision', 'ndcg', 'mrr', 'recall']
@@ -375,6 +376,7 @@ def plot(summary, metric, plots_dir):
         'tce_selection': ('#ec4647', 'X', '-', 1.4),
         'loss_pruning': ('#ec4647', 'x', ':', 1.0),
         'svv': ('#191919', '*', '-', 1.4),
+        'tce_official': ('#ec4647', 'X', '-', 1.6),
         'item_similarity': ('#8a8a8a', 'h', '-.', 1.2),
         'difficult': ('#ee7fac', '<', ':', 1.2),
         'popularity_tail': ('#008a17', '>', ':', 1.2),

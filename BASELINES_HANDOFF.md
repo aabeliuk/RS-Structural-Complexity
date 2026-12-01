@@ -202,37 +202,78 @@ Question to answer: does SC-Low on a subset match or beat a denoiser that trains
 on all the data?
 
 Methods:
-1. T-CE (Wang et al., "Denoising Implicit Feedback for Recommendation", WSDM
-   2021, pp. 373-381; code github.com/WenjieWWJ/DenoisingRec). From the paper:
-   - Loss: pointwise binary cross-entropy over observed interactions and sampled
-     unobserved ones.
-   - Algorithm 1: in iteration T, among the OBSERVED interactions of the
-     mini-batch, discard the floor(eps(T) * batch size) with the largest CE loss
-     (computed with the current parameters) and update on the rest. Sampled
-     negatives are never discarded.
-   - Drop rate: eps(T) = min(alpha * T, eps_max), linear in the iteration count,
-     with alpha = eps_max / eps_N.
-   - Search space in the paper: eps_max in {0.05, 0.1, 0.2}; eps_N in
-     {1k, 5k, 10k, 20k, 30k} iterations. Tune on validation data only and report
-     the chosen values per dataset; if the budget does not allow a search, use
-     eps_max = 0.2 and eps_N = 30k and say so.
-   - Their recommenders: GMF, NeuMF, CDAE; factor size 32; Adam, learning rate
-     0.001, batch size 1,024.
-   Implement it inside RecBole so that negative sampling and evaluation stay
-   identical to our pipeline: subclass the RecBole model and override the loss to
-   work per sample. NeuMF matches the paper (pointwise CE). For BPR apply the same
-   truncation to the pairwise loss, call it T-BPR, and state that it is our
-   adaptation. Other algorithms only if the change is equally small.
+1. T-CE and R-CE (Wang et al., "Denoising Implicit Feedback for Recommendation",
+   WSDM 2021, pp. 373-381). Use the AUTHORS' CODE:
+   https://github.com/WenjieWWJ/DenoisingRec, commit 451779a. No licence file:
+   clone into `external/DenoisingRec/` at run time, keep `external/` ignored, and
+   do not commit their files or patched copies. Read on 2026-12-01, not run by us.
+
+   What the code is:
+   - `T_CE/` and `R_CE/`, each with `main.py`, `loss.py`, `model.py` (GMF,
+     NeuMF-end), `data_utils.py`, `evaluate.py`, `inference.py`. Data and training
+     logs for Adressa, Amazon-book and Yelp are included (220 MB).
+   - Stated environment: Python 3.7, PyTorch 1.4. Expect small compatibility
+     patches on a current PyTorch (`reduce=False`, `np.argsort(tensor).cuda()`,
+     hard-coded `.cuda()`); list every patch.
+   - T-CE loss (`T_CE/loss.py`, about 10 lines): per-sample BCE-with-logits over
+     the batch; the loss is multiplied by the label so sampled negatives sort
+     first; the samples are sorted by that value and only the first
+     `int((1 - drop_rate) * batch_len)` are kept; the update uses the mean BCE of
+     the kept ones. So only observed interactions are ever dropped.
+   - Drop-rate schedule (`main.py`): linear from 0 to `drop_rate` over
+     `num_gradual` ITERATIONS, then constant.
+   - R-CE loss: BCE weighted by `sigmoid(y)^alpha` for positives and
+     `(1 - sigmoid(y))^alpha` for negatives (the paper's beta is `--alpha` here).
+   - Defaults: drop_rate 0.2, num_gradual 30000, lr 0.001 (Adam), batch 1024,
+     10 epochs, factor 32, 1 negative per positive, top_k [50, 100], seed 2019.
+     Model selection by validation loss every `eval_freq` = 2000 iterations.
+   - Data format, integer ids from 0: `<name>.train.rating` and
+     `<name>.valid.rating` with lines `user<TAB>item<TAB>flag` (flag is their
+     false-positive label, used only for logging: write 1), and
+     `<name>.test.negative` with lines `user<TAB>item` (the test positives).
+     Ratings are not used: implicit feedback only.
+
+   Scale problem to handle and report: with about 100k interactions and batch
+   1024 there are roughly 200 iterations per epoch, so 10 epochs is about 2,000
+   iterations. With the default num_gradual = 30000 the drop rate would never
+   exceed about 1%, and the model would be evaluated at most once. Their Yelp run
+   has about 28k iterations in total, so num_gradual = 30000 means "ramp over the
+   whole run". Keep that proportion: search num_gradual over the same fractions of
+   the total iteration count as the paper's {1k, 5k, 10k, 20k, 30k} are of 30k,
+   search drop_rate in {0.05, 0.1, 0.2} and R-CE alpha in
+   {0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 1.0}, set `eval_freq` to once per epoch, and
+   choose the number of epochs on validation loss. Tune on validation data only.
+   Set top_k to [10, 20] to match our metrics. Record all of this.
+
+   Write `tce_official.py` in this repo (it may call their scripts as
+   subprocesses or import their modules from `external/`). It must:
+   a. export a dataset's split in their format: our training split, a validation
+      set held out from it (10% of each user's training interactions), and our
+      test interactions as the test positives;
+   b. as a FULL-DATA COMPETITOR, inside their code base, for GMF and NeuMF-end:
+      normal training (`--drop_rate 0`), T-CE and R-CE on 100% of the training
+      data; and normal training on the SC-Low, Random and `tce_selection` subsets
+      at 30% and 50%. Report Recall and NDCG at 10 and 20 and the gain of each
+      over normal training on all the data. Everything in this comparison is
+      trained and evaluated by their code, so the numbers are comparable with each
+      other and not with the RecBole tables;
+   c. as a SELECTION RULE: from the normally trained GMF, compute the CE loss of
+      every training interaction and write
+      `cache/external_scores/tce_official_<dataset>.csv` (`user_id, item_id,
+      score` with original ids, score = minus the loss). Then
+      `python run_baselines.py --external tce_official --baselines`. Report the
+      Spearman correlation between this score and our numpy `tce_selection`
+      score; if they agree, the official one is the baseline of record.
+   d. sanity check: reproduce one of their released logs (for example GMF with
+      T-CE on Yelp) and report their number and ours.
+
+   Optional, only if time allows: port the 10-line T-CE loss into RecBole's NeuMF
+   to also compare under our own training pipeline.
    Evaluation caveat to report, not to fix: the paper measures gains on a CLEAN
    test set, from which false-positive interactions (rating < 3, or dwell time
    < 10 s) were removed. Our test set is leave-one-out over all interactions. For
    the explicit datasets, additionally report every strategy on the subset of test
-   users whose held-out interaction has rating >= 3, so that T-CE is also judged
-   under its own protocol.
-   Also run R-CE from the same paper: the CE loss of each observed interaction is
-   multiplied by y_hat^beta (y_hat = predicted score), beta searched in
-   {0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 1.0}. SVV's evaluation reports both, as ADT-T
-   and ADT-R.
+   users whose held-out interaction has rating >= 3.
 2. DCF (He et al., "Double Correction Framework for Denoising Recommendation",
    KDD 2024; code github.com/bruno686/DCF, stated requirements torch 1.8.1,
    numpy 1.19.5). It is a sample-dropping method that extends T-CE: it judges a
