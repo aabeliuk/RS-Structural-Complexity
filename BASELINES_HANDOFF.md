@@ -283,12 +283,12 @@ Methods:
    their training loop, say so and instead run their pipeline on our splits
    (their base model with and without DCF, and their base model on our SC-Low
    subsets), reporting relative gains within their code base only.
-3. SVV at its own operating point. The released code has no pruning ratio: it
-   removes, per user, as many interactions as it injected noise items (the size of
-   the user's 20% test split, about 22% of that user's training interactions).
-   Without injected noise there is no such number, so use "prune each user's
-   lowest-valued 20%, keep 80%" and state that this is our reading of their
-   protocol. Train on the kept 80% with our pipeline.
+3. SVV at its own operating point. The paper (Sec. 5.1.4) fixes the pruning
+   ratio at k = 20% for every pruning strategy ("the base model parameters and
+   the data pruning ratio were kept constant across all methods"). The released
+   code implements this as: per user, remove as many interactions as noise items
+   were injected. So prune the lowest-valued 20% and keep 80%, then train with
+   our pipeline.
 
 Runs, per dataset and algorithm, same split and test set as `run_baselines.py`:
    a. normal training on 100% of the data (already produced: the `full` run);
@@ -317,6 +317,16 @@ ADT-T and DCF. Ours now covers the same set: Random, `svd_residual` (role of
 Pred), `item_similarity` (Sim), R-CE, T-CE, DCF, plus SVV itself and the
 popularity, degree and temporal rules.
 
+Protocol precedent (SVV paper, Sec. 4.3 and 5): every baseline there, including
+ADT-T, ADT-R and DCF, is used as a DATA-PRUNING strategy: it ranks interactions,
+the bottom k = 20% are removed, and the same base model is retrained. That is our
+"selection rule" comparison. The paper also injects k% random non-interacted items
+per user and reports, per strategy, the share of injected noise found among the
+pruned interactions (its Table 3). Report the same table for every score we have
+(SC, the `selection_baselines.py` rules, `tce_official`, SVV) on all datasets: it
+needs no training. `local_trial.py` (added 2026-12-01) computes it together with
+an EASE-based check, without RecBole.
+
 ## Things to check and report (do not fix)
 
 Reading `compute_difficult_ratings` in `run_experiments.py`:
@@ -332,3 +342,10 @@ Reading `compute_difficult_ratings` in `run_experiments.py`:
    same pattern across `n_iterations` (its `df_random` is created before the loop).
    It only matters when `n_iterations > 1`. Report which value the Experiment 1
    metrics were computed with, if you can tell.
+
+3. Hold-out order. `temporal_holdout_split` does not sort by timestamp: it holds
+   out each user's LAST ROW of the dataframe. `preprocess_data_balanced` sorts by
+   user and timestamp at the start, but when the filtered data exceeds the target
+   it calls `df.sample(...)`, which shuffles the rows. For those datasets the
+   "temporal" leave-one-out is a random leave-one-out. Report, per dataset,
+   whether the held-out interaction is the user's most recent one.
