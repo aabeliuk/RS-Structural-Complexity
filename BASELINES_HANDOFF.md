@@ -29,6 +29,10 @@ in full by this run (`--include-core`). Leave the old files in place.
 - `selection_baselines.py`: scores and samplers for five baselines. Pure
   numpy/pandas/scipy.
   - `popularity_head`, `popularity_tail`: per user, most / least popular items.
+  - `item_similarity`: per user, keep interactions whose item is most similar
+    (mean cosine similarity) to the user's other items. This is the "Sim" pruning
+    baseline of the SVV paper. Added 2026-12-01; because runs resume per strategy,
+    `python run_baselines.py --include-core` trains only what is missing.
   - `degree`: global selection by user-degree x item-degree, at least one
     interaction per user, same total as the per-user strategies.
   - `svd_residual`: per user, lowest squared error of a plain rank-k SVD of the
@@ -205,7 +209,19 @@ Methods:
    loss to work per sample. Do NeuMF (pointwise cross-entropy, as in the original)
    and BPR (same truncation applied to the pairwise loss; call it T-BPR and state
    that it is our adaptation). Other algorithms only if the change is equally small.
-2. SVV at its own operating point. The released code has no pruning ratio: it
+   Also run R-CE from the same paper (reweighting instead of truncation; same
+   code base, authors' default exponent), since SVV's evaluation reports both as
+   ADT-T and ADT-R.
+2. DCF (He et al., "Double Correction Framework for Denoising Recommendation",
+   KDD 2024; code github.com/bruno686/DCF, stated requirements torch 1.8.1,
+   numpy 1.19.5). It is a sample-dropping method that extends T-CE: it judges a
+   sample by its loss over time and re-uses hard samples. Clone it into
+   `external/DCF/` (not into this repo), read its loss code, and implement it
+   inside RecBole next to T-CE if the loss is self-contained. If it depends on
+   their training loop, say so and instead run their pipeline on our splits
+   (their base model with and without DCF, and their base model on our SC-Low
+   subsets), reporting relative gains within their code base only.
+3. SVV at its own operating point. The released code has no pruning ratio: it
    removes, per user, as many interactions as it injected noise items (the size of
    the user's 20% test split, about 22% of that user's training interactions).
    Without injected noise there is no such number, so use "prune each user's
@@ -214,7 +230,7 @@ Methods:
 
 Runs, per dataset and algorithm, same split and test set as `run_baselines.py`:
    a. normal training on 100% of the data (already produced: the `full` run);
-   b. T-CE on 100% of the data;
+   b. T-CE, R-CE and DCF on 100% of the data;
    c. SVV at its own pruning ratio;
    d. SC-Low at each sampling rate (already produced);
    e. T-CE trained on the SC-Low subset at 30% and 50% (do the two combine?).
@@ -227,11 +243,17 @@ Report in `BASELINES_RESULTS.md`, with outputs under
    - the SC-Low rate needed to match b (smallest rate whose median RPA is not
      below T-CE's), per algorithm;
    - training time of each option;
-   - the hyperparameters used for T-CE and SVV, and a sanity check that T-CE
+   - the hyperparameters used for T-CE, R-CE, DCF and SVV, and a sanity check that T-CE
      reproduces a gain over normal training on at least one dataset from its
      paper (or state that it does not on our data).
 Before the full run, test on one dataset and report the design back if anything
 in this section cannot be done as written.
+
+Baseline set and its precedent: the SVV paper (Table 2) compares data-pruning
+strategies Random, Pred (reconstruction error), Sim (item similarity), ADT-R,
+ADT-T and DCF. Ours now covers the same set: Random, `svd_residual` (role of
+Pred), `item_similarity` (Sim), R-CE, T-CE, DCF, plus SVV itself and the
+popularity, degree and temporal rules.
 
 ## Things to check and report (do not fix)
 

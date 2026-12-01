@@ -5,7 +5,8 @@ Runs the baselines in selection_baselines.py through the same pipeline as
 run_experiments.py (same train/test split, same per-user budgets, same RecBole
 training and evaluation), then compares them with the SC-guided strategies.
 
-Baselines: popularity_head, popularity_tail, degree, svd_residual, loss_pruning.
+Baselines: popularity_head, popularity_tail, degree, item_similarity, svd_residual,
+loss_pruning.
 loss_pruning is the selection-time form of truncated loss (T-CE, Wang et al. 2021).
 
 External baselines (--external NAME): per-interaction scores computed by another
@@ -67,6 +68,7 @@ LABELS = {
     'difficult_inverse': 'SC-Low (ours)', 'difficult': 'SC-High', 'random': 'Random',
     'temporal': 'Temporal', 'popularity_head': 'Popularity (head)',
     'popularity_tail': 'Popularity (tail)', 'degree': 'Degree core',
+    'item_similarity': 'Item similarity (Sim)',
     'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (T-CE style)',
     'svv': 'SVV (Shapley)',
 }
@@ -369,6 +371,7 @@ def plot(summary, metric, plots_dir):
         'svd_residual': ('#6a4ce2', 'P', '-', 1.4),
         'loss_pruning': ('#ec4647', 'X', '-', 1.4),
         'svv': ('#191919', '*', '-', 1.4),
+        'item_similarity': ('#8a8a8a', 'h', '-.', 1.2),
         'difficult': ('#ee7fac', '<', ':', 1.2),
         'popularity_tail': ('#008a17', '>', ':', 1.2),
     }

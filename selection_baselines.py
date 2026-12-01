@@ -8,8 +8,13 @@ the best-scored interactions. No test interaction is ever used.
     popularity_tail   per user, keep interactions with the least popular items
     degree            global selection by user-degree x item-degree (the dense core),
                       with at least one interaction per user
+    item_similarity   per user, keep interactions whose item is most similar (mean
+                      cosine similarity of co-occurrence vectors) to the user's other
+                      items; the "Sim" pruning baseline of the SVV paper
     svd_residual      per user, keep interactions with the lowest squared error of a
-                      plain rank-k SVD of the training matrix (no perturbation)
+                      plain rank-k SVD of the training matrix (no perturbation);
+                      plays the role of the "Pred" (reconstruction error) baseline
+                      of the SVV paper
     loss_pruning      per user, keep interactions with the lowest BPR loss under a
                       matrix-factorisation scorer trained on the full training set.
                       This is the selection-time form of truncated loss (T-CE; Wang
@@ -35,7 +40,8 @@ from scipy.sparse.linalg import svds
 
 from structural_perturbation import convert_to_sparse_matrix
 
-PER_USER_BASELINES = ['popularity_head', 'popularity_tail', 'svd_residual', 'loss_pruning']
+PER_USER_BASELINES = ['popularity_head', 'popularity_tail', 'item_similarity', 'svd_residual',
+                      'loss_pruning']
 GLOBAL_BASELINES = ['degree']
 ALL_BASELINES = PER_USER_BASELINES + GLOBAL_BASELINES
 
@@ -54,6 +60,37 @@ def degree_scores(train_df):
     du = train_df['user_id'].map(train_df['user_id'].value_counts()).astype(float)
     di = train_df['item_id'].map(train_df['item_id'].value_counts()).astype(float)
     return du * di
+
+
+def item_similarity_scores(train_df, chunk_size=2000):
+    """
+    Mean cosine similarity between the item of an interaction and the other items
+    of the same user. Items are represented by their binary column of the training
+    matrix (which users interacted with them). Interactions with items unlike the
+    rest of the user's history get low scores and are pruned first.
+    """
+    from scipy.sparse import csr_matrix
+    u_codes, _ = pd.factorize(train_df['user_id'])
+    i_codes, _ = pd.factorize(train_df['item_id'])
+    n_users, n_items = u_codes.max() + 1, i_codes.max() + 1
+    B = csr_matrix((np.ones(len(train_df), dtype=np.float32), (u_codes, i_codes)),
+                   shape=(n_users, n_items))
+    B.data[:] = 1.0                                           # duplicates count once
+    norms = np.sqrt(np.asarray(B.multiply(B).sum(axis=0)).ravel())
+    Xn = B.multiply(1.0 / np.maximum(norms, 1e-12)).tocsc()   # unit-norm item columns
+    G = (Xn.T @ Xn).tocsr()                                   # item x item cosine similarity
+    n_u = np.asarray(B.sum(axis=1)).ravel()
+    total = np.zeros(len(train_df))
+    order = np.argsort(u_codes, kind='stable')
+    bounds = np.searchsorted(u_codes[order], np.arange(0, n_users + chunk_size, chunk_size))
+    for c, start in enumerate(range(0, n_users, chunk_size)):
+        rows = order[bounds[c]:bounds[c + 1]]
+        if len(rows) == 0:
+            continue
+        C = (B[start:start + chunk_size] @ G).toarray()       # sum of similarities to all user items
+        total[rows] = C[u_codes[rows] - start, i_codes[rows]]
+    others = np.maximum(n_u[u_codes] - 1, 1)
+    return pd.Series((total - 1.0) / others, index=train_df.index)   # remove self-similarity
 
 
 def svd_residual_scores(train_df, n_components=50, seed=42):
@@ -126,6 +163,8 @@ def compute_baseline_scores(train_df, n_components=50, seed=42, baselines=None):
         out['popularity_tail'] = -popularity_scores(train_df)
     if 'degree' in baselines:
         out['degree'] = degree_scores(train_df)
+    if 'item_similarity' in baselines:
+        out['item_similarity'] = item_similarity_scores(train_df)
     if 'svd_residual' in baselines:
         out['svd_residual'] = svd_residual_scores(train_df, n_components, seed)
     if 'loss_pruning' in baselines:
