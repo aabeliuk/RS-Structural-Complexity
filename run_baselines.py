@@ -7,7 +7,9 @@ training and evaluation), then compares them with the SC-guided strategies.
 
 Baselines: popularity_head, popularity_tail, degree, item_similarity, svd_residual,
 loss_pruning.
-loss_pruning is the selection-time form of truncated loss (T-CE, Wang et al. 2021).
+tce_selection is the selection-time form of truncated loss (T-CE, Wang et al. 2021):
+the paper's pointwise CE loss, applied once before training. loss_pruning is the
+same idea with a BPR loss.
 
 External baselines (--external NAME): per-interaction scores computed by another
 method's own code, read from cache/external_scores/<NAME>_<dataset>.csv with
@@ -69,7 +71,8 @@ LABELS = {
     'temporal': 'Temporal', 'popularity_head': 'Popularity (head)',
     'popularity_tail': 'Popularity (tail)', 'degree': 'Degree core',
     'item_similarity': 'Item similarity (Sim)',
-    'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (T-CE style)',
+    'svd_residual': 'SVD residual', 'loss_pruning': 'Loss pruning (BPR loss)',
+    'tce_selection': 'T-CE loss (selection)',
     'svv': 'SVV (Shapley)',
 }
 EXTERNAL_DIR = 'external_scores'
@@ -369,7 +372,8 @@ def plot(summary, metric, plots_dir):
         'popularity_head': ('#00b894', 'v', '-', 1.4),
         'degree': ('#f2a600', 'D', '-', 1.4),
         'svd_residual': ('#6a4ce2', 'P', '-', 1.4),
-        'loss_pruning': ('#ec4647', 'X', '-', 1.4),
+        'tce_selection': ('#ec4647', 'X', '-', 1.4),
+        'loss_pruning': ('#ec4647', 'x', ':', 1.0),
         'svv': ('#191919', '*', '-', 1.4),
         'item_similarity': ('#8a8a8a', 'h', '-.', 1.2),
         'difficult': ('#ee7fac', '<', ':', 1.2),

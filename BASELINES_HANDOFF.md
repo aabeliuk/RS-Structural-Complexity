@@ -37,10 +37,13 @@ in full by this run (`--include-core`). Leave the old files in place.
     interaction per user, same total as the per-user strategies.
   - `svd_residual`: per user, lowest squared error of a plain rank-k SVD of the
     training matrix (no perturbation).
-  - `loss_pruning`: per user, lowest BPR loss under a numpy BPR-MF scorer
-    trained on the full training set. This is the selection-time form of truncated
-    loss (T-CE; Wang et al., "Denoising implicit feedback for recommendation",
-    WSDM 2021, code at github.com/WenjieWWJ/DenoisingRec).
+  - `tce_selection`: per user, lowest binary cross-entropy loss under a numpy MF
+    scorer trained with the pointwise CE loss and sampled negatives that T-CE is
+    defined on (factor size 32). This is the selection-time form of truncated loss
+    (T-CE; Wang et al., WSDM 2021): the same criterion, applied once before
+    training. Added 2026-12-01 after reading the paper; preferred over
+    `loss_pruning`.
+  - `loss_pruning`: the same idea with a BPR loss (kept for comparison).
   - External scores: `run_baselines.py --external NAME` reads
     `cache/external_scores/<NAME>_<dataset>.csv` (columns `user_id, item_id, score`,
     higher = kept first) and uses them per user like the other baselines. This is
@@ -199,19 +202,37 @@ Question to answer: does SC-Low on a subset match or beat a denoiser that trains
 on all the data?
 
 Methods:
-1. T-CE (Wang et al., WSDM 2021; code github.com/WenjieWWJ/DenoisingRec). In each
-   training step the per-sample losses are computed and the largest ones are
-   dropped; the drop rate grows linearly from 0 to a maximum over the first
-   iterations. Use the authors' defaults for the maximum drop rate and the ramp
-   length (read them from their run script and logs; record the values).
-   Implement it inside RecBole so that training, negative sampling and evaluation
-   stay identical to our pipeline: subclass the RecBole model and override the
-   loss to work per sample. Do NeuMF (pointwise cross-entropy, as in the original)
-   and BPR (same truncation applied to the pairwise loss; call it T-BPR and state
-   that it is our adaptation). Other algorithms only if the change is equally small.
-   Also run R-CE from the same paper (reweighting instead of truncation; same
-   code base, authors' default exponent), since SVV's evaluation reports both as
-   ADT-T and ADT-R.
+1. T-CE (Wang et al., "Denoising Implicit Feedback for Recommendation", WSDM
+   2021, pp. 373-381; code github.com/WenjieWWJ/DenoisingRec). From the paper:
+   - Loss: pointwise binary cross-entropy over observed interactions and sampled
+     unobserved ones.
+   - Algorithm 1: in iteration T, among the OBSERVED interactions of the
+     mini-batch, discard the floor(eps(T) * batch size) with the largest CE loss
+     (computed with the current parameters) and update on the rest. Sampled
+     negatives are never discarded.
+   - Drop rate: eps(T) = min(alpha * T, eps_max), linear in the iteration count,
+     with alpha = eps_max / eps_N.
+   - Search space in the paper: eps_max in {0.05, 0.1, 0.2}; eps_N in
+     {1k, 5k, 10k, 20k, 30k} iterations. Tune on validation data only and report
+     the chosen values per dataset; if the budget does not allow a search, use
+     eps_max = 0.2 and eps_N = 30k and say so.
+   - Their recommenders: GMF, NeuMF, CDAE; factor size 32; Adam, learning rate
+     0.001, batch size 1,024.
+   Implement it inside RecBole so that negative sampling and evaluation stay
+   identical to our pipeline: subclass the RecBole model and override the loss to
+   work per sample. NeuMF matches the paper (pointwise CE). For BPR apply the same
+   truncation to the pairwise loss, call it T-BPR, and state that it is our
+   adaptation. Other algorithms only if the change is equally small.
+   Evaluation caveat to report, not to fix: the paper measures gains on a CLEAN
+   test set, from which false-positive interactions (rating < 3, or dwell time
+   < 10 s) were removed. Our test set is leave-one-out over all interactions. For
+   the explicit datasets, additionally report every strategy on the subset of test
+   users whose held-out interaction has rating >= 3, so that T-CE is also judged
+   under its own protocol.
+   Also run R-CE from the same paper: the CE loss of each observed interaction is
+   multiplied by y_hat^beta (y_hat = predicted score), beta searched in
+   {0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 1.0}. SVV's evaluation reports both, as ADT-T
+   and ADT-R.
 2. DCF (He et al., "Double Correction Framework for Denoising Recommendation",
    KDD 2024; code github.com/bruno686/DCF, stated requirements torch 1.8.1,
    numpy 1.19.5). It is a sample-dropping method that extends T-CE: it judges a

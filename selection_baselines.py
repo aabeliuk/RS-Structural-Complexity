@@ -23,6 +23,15 @@ the best-scored interactions. No test interaction is ever used.
                       training step, here the same loss criterion is applied once to
                       choose the subset before training.
 
+    tce_selection     per user, keep interactions with the lowest binary cross-entropy
+                      loss under a matrix-factorisation scorer trained with the
+                      pointwise CE loss and sampled negatives that T-CE is defined on
+                      (Wang et al., WSDM 2021, Eq. 1 and Algorithm 1; factor size 32
+                      as in the paper). T-CE discards the largest-loss observed
+                      interactions inside each training iteration; this applies the
+                      same criterion once, before training. Preferred over
+                      loss_pruning (BPR loss), which is kept for comparison.
+
 Scores from an external method (for example Shapley values from SVV; Zhang et al.,
 KDD 2025) can be plugged in with `load_external_scores` and are used per user in
 the same way.
@@ -41,7 +50,7 @@ from scipy.sparse.linalg import svds
 from structural_perturbation import convert_to_sparse_matrix
 
 PER_USER_BASELINES = ['popularity_head', 'popularity_tail', 'item_similarity', 'svd_residual',
-                      'loss_pruning']
+                      'loss_pruning', 'tce_selection']
 GLOBAL_BASELINES = ['degree']
 ALL_BASELINES = PER_USER_BASELINES + GLOBAL_BASELINES
 
@@ -153,6 +162,39 @@ def loss_pruning_scores(train_df, dim=64, epochs=20, lr=0.05, reg=1e-4,
     return pd.Series(-loss / n_eval_negatives, index=train_df.index)
 
 
+def tce_selection_scores(train_df, dim=32, epochs=30, lr=0.05, reg=1e-5,
+                         batch_size=1024, seed=42):
+    """
+    Negative binary cross-entropy loss of each observed interaction under an MF
+    scorer y_ui = sigmoid(p_u . q_i) trained with the pointwise CE loss, one
+    uniformly sampled unobserved item per observed interaction (the loss T-CE
+    truncates). For an observed interaction the CE loss is -log(y_ui), so low loss
+    means high predicted score. Plain SGD is used instead of Adam.
+    """
+    rng = np.random.RandomState(seed)
+    u_codes, _ = pd.factorize(train_df['user_id'])
+    i_codes, _ = pd.factorize(train_df['item_id'])
+    n_users, n_items, n = u_codes.max() + 1, i_codes.max() + 1, len(train_df)
+    P = 0.1 * rng.randn(n_users, dim)
+    Q = 0.1 * rng.randn(n_items, dim)
+    sigmoid = lambda x: 1.0 / (1.0 + np.exp(-np.clip(x, -30, 30)))
+
+    for _ in range(epochs):
+        order = rng.permutation(n)
+        for start in range(0, n, batch_size):
+            b = order[start:start + batch_size]
+            u = np.concatenate([u_codes[b], u_codes[b]])
+            i = np.concatenate([i_codes[b], rng.randint(0, n_items, size=len(b))])
+            y = np.concatenate([np.ones(len(b)), np.zeros(len(b))])
+            pu, qi = P[u], Q[i]
+            err = (y - sigmoid(np.einsum('ij,ij->i', pu, qi)))[:, None]   # -dCE/dx
+            np.add.at(P, u, lr * (err * qi - reg * pu))
+            np.add.at(Q, i, lr * (err * pu - reg * qi))
+
+    x = np.einsum('ij,ij->i', P[u_codes], Q[i_codes])
+    return pd.Series(-np.logaddexp(0.0, -x), index=train_df.index)       # -CE = log sigmoid(x)
+
+
 def compute_baseline_scores(train_df, n_components=50, seed=42, baselines=None):
     """Return {baseline: pd.Series of scores indexed like train_df (higher = kept first)}."""
     baselines = baselines or ALL_BASELINES
@@ -169,6 +211,8 @@ def compute_baseline_scores(train_df, n_components=50, seed=42, baselines=None):
         out['svd_residual'] = svd_residual_scores(train_df, n_components, seed)
     if 'loss_pruning' in baselines:
         out['loss_pruning'] = loss_pruning_scores(train_df, seed=seed)
+    if 'tce_selection' in baselines:
+        out['tce_selection'] = tce_selection_scores(train_df, seed=seed)
     return out
 
 
