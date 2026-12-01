@@ -147,6 +147,8 @@ def run(args):
         for algorithm in algorithms:
             path = os.path.join(RUNS_DIR, f'{dataset_name}_{algorithm}.csv')
             old = pd.read_csv(path) if os.path.exists(path) and not args.force else pd.DataFrame()
+            if len(old) and 'status' in old.columns:          # failed runs are retried, not kept
+                old = old[old['status'] == 'success']
             done = set(zip(old['strategy'], old['sampling_rate'])) if len(old) else set()
             if all((s, r) in done for s in wanted for r in rates):
                 print(f"  {algorithm}: nothing to do")
@@ -177,7 +179,8 @@ def run(args):
                         res = prev.iloc[0].drop(['dataset', 'algorithm', 'split_source'], errors='ignore').to_dict()
                     else:
                         full = train_df.sample(frac=1, random_state=cfg['random_seed'])
-                        res = rx.run_single_experiment(full, test_df, algorithm, 'full', 100, len(full))
+                        res = rx.run_single_experiment(full, test_df, algorithm, 'full', 100, len(full),
+                                                   catalog_df=train_df)
                         print(f"    100%  all data  P@{cfg['eval_k']}={res['precision']:.4f}")
                     rows += [dict(res, strategy=s) for s in todo]
                     continue
@@ -186,7 +189,8 @@ def run(args):
                         sample = rx.stratified_per_user_sample(train_df, per_user, rate, strategy=s)
                     else:
                         sample = sb.sample(train_df, scores, s, rate, seed=cfg['random_seed'])
-                    res = rx.run_single_experiment(sample, test_df, algorithm, s, rate, len(sample))
+                    res = rx.run_single_experiment(sample, test_df, algorithm, s, rate, len(sample),
+                                               catalog_df=train_df)
                     print(f"    {rate:3d}%  {s:18s} n={len(sample):7,d}  P@{cfg['eval_k']}={res['precision']:.4f}")
                     rows.append(res)
             new = pd.DataFrame(rows)

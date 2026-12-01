@@ -523,45 +523,74 @@ def build_test_dataloader_from_df(test_df, dataset, config):
     return test_loader
 
 
-def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', config_dict=None):
+def eval_catalog(catalog_df, global_test_df):
     """
-    Train a RecBole model using `train_df` and evaluate on `global_test_df`.
-    Uses RecBole's standard data preparation with manual split ratios.
+    Item catalog and evaluable test rows, fixed for a dataset (independent of the sample).
+
+    catalog = every item of the full training set plus items that occur only in the test
+    set (so that every test row can be scored). A test user whose full-training items plus
+    test items cover the whole catalog cannot be ranked by RecBole (no negative left); such
+    users are dropped here, once, from the test set used by every strategy and rate.
+    """
+    items = pd.Index(pd.concat([catalog_df['item_id'], global_test_df['item_id']]).unique())
+    used = pd.concat([catalog_df[['user_id', 'item_id']], global_test_df[['user_id', 'item_id']]])
+    n_used = used.drop_duplicates().groupby('user_id').size()
+    full_users = set(n_used[n_used >= len(items)].index)
+    test = global_test_df[~global_test_df['user_id'].isin(full_users)]
+    return items, test, len(full_users)
+
+
+def _write_inter(df, path):
+    df_export = df.copy()
+    if 'timestamp' in df_export.columns and pd.api.types.is_datetime64_any_dtype(df_export['timestamp']):
+        df_export['timestamp'] = df_export['timestamp'].astype('int64') // 10**9
+    df_export['label'] = df_export['rating']
+    cols = ['user_id', 'item_id', 'rating', 'label'] + (['timestamp'] if 'timestamp' in df_export.columns else [])
+    header = ['user_id:token', 'item_id:token', 'rating:float', 'label:float'] + \
+             (['timestamp:float'] if 'timestamp' in df_export.columns else [])
+    with open(path, 'w') as f:
+        f.write('\t'.join(header) + '\n')
+    df_export[cols].to_csv(path, sep='\t', mode='a', header=False, index=False)
+
+
+def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', config_dict=None,
+                                catalog_items=None):
+    """
+    Train a RecBole model on `train_df` and evaluate on exactly the rows of `global_test_df`.
+
+    The split is pinned with RecBole's benchmark files: temp_train.train.inter holds the
+    training sample, temp_train.test.inter the test rows (and temp_train.valid.inter a copy
+    of them; validation is never used, and for full ranking RecBole masks train + valid +
+    test items minus the test positives, so the copy adds no masking). temp_train.item lists
+    `catalog_items`, so every item of the catalog gets an id and is ranked, including items
+    absent from the sample (their embeddings stay at initialisation).
+
+    (Previously train and test were concatenated and split with eval_args RS +
+    group_by='user', so RecBole evaluated each user's last row of the concatenation, which
+    for users without a test row was one of their training-sample rows.)
 
     Returns:
         model, config, trainer, dataset, test_data_loader
     """
 
     # -----------------------------------------------------------
-    # 2.1 Save BOTH train and test to RecBole format
+    # 2.1 Save train / valid / test and the item catalog as benchmark files
     # -----------------------------------------------------------
     tmp_dataset = "temp_train"
+    dataset_dir = os.path.join('dataset', tmp_dataset)
+    os.makedirs(dataset_dir, exist_ok=True)
+    for stale in os.listdir(dataset_dir):          # the old single-file format must not be picked up
+        os.remove(os.path.join(dataset_dir, stale))
+    _write_inter(train_df, os.path.join(dataset_dir, f'{tmp_dataset}.train.inter'))
+    _write_inter(global_test_df, os.path.join(dataset_dir, f'{tmp_dataset}.valid.inter'))
+    _write_inter(global_test_df, os.path.join(dataset_dir, f'{tmp_dataset}.test.inter'))
+    if catalog_items is None:
+        catalog_items = pd.concat([train_df['item_id'], global_test_df['item_id']]).unique()
+    with open(os.path.join(dataset_dir, f'{tmp_dataset}.item'), 'w') as f:
+        f.write('item_id:token\n')
+        f.write('\n'.join(str(i) for i in catalog_items) + '\n')
 
-    # Combine train and test for RecBole
-    combined_df = pd.concat([train_df, global_test_df], ignore_index=True)
-    save_recbole_format(combined_df, tmp_dataset)
-
-    n_train = len(train_df)
-    n_test = len(global_test_df)
-
-    # Calculate number of items to adjust topk dynamically
-    n_items = train_df['item_id'].nunique()
-    n_users = train_df['user_id'].nunique()
-    n_interactions = len(train_df)
-
-    # Adjust topk to avoid "index k out of range" errors
-    max_k = max(1, n_items - 1)  # At least 1, at most n_items-1
-    topk_values = [k for k in [5, 10, 20] if k <= max_k]
-    if not topk_values:
-        topk_values = [max_k]  # Use max available if all standard values are too large
-
-    # Calculate dataset density to determine if user filtering is needed
-    density = n_interactions / (n_users * n_items)
-    avg_user_interactions = n_interactions / n_users
-
-    # Only apply user filtering for dense datasets where negative sampling might fail
-    # Dense datasets (density > 0.1 or avg_user_interactions > 0.5 * n_items)
-    apply_user_filter = (density > 0.1) or (avg_user_interactions > 0.5 * n_items)
+    topk_values = [5, 10, 20]
 
     # -----------------------------------------------------------
     # 2.2 Base RecBole configuration
@@ -577,13 +606,15 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'RATING_FIELD': 'rating',
         'TIME_FIELD': 'timestamp',
         'LABEL_FIELD': 'label',  # For context-aware models like FM
-        'load_col': {'inter': ['user_id', 'item_id', 'rating', 'label', 'timestamp']},
+        'load_col': {'inter': ['user_id', 'item_id', 'rating', 'label', 'timestamp'],
+                     'item': ['item_id']},
 
-        # Use exact split ratios for train/test
+        # Split pinned by the benchmark files (no re-splitting by RecBole)
+        'benchmark_filename': ['train', 'valid', 'test'],
         'eval_args': {
-            'split': {'RS': [n_train, 0, n_test]},
-            'mode': 'full',
-            'order': 'TO'  # Temporal order (train first, then test)
+            'mode': 'full',            # rank over the whole item catalog
+            'order': 'TO',
+            'group_by': 'user',
         },
 
         # Performance settings
@@ -594,7 +625,7 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'embedding_size': 64,
 
         'metrics': ['Recall', 'Precision', 'NDCG', 'Hit', 'MRR', 'MAP'],
-        'topk': topk_values,  # Dynamically adjusted based on n_items
+        'topk': topk_values,
 
         'seed': 42,
         'reproducibility': True,
@@ -603,13 +634,9 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'save_dataloaders': False,
         'show_progress': False,
     }
-
-    # Conditionally apply user filtering for dense datasets
-    # Only filter users who've seen too many items when density is high
-    if apply_user_filter:
-        max_user_interactions = max(10, int(n_items * 0.95))  # Allow up to 95% of items
-        base_config['user_inter_num_interval'] = f"[0,{max_user_interactions}]"
-        print(f"    Applying user filter: max {max_user_interactions} interactions (density={density:.4f})")
+    # (The per-sample user_inter_num_interval filter was removed: it dropped different test
+    # users for different samples. Users who cannot be ranked are dropped once per dataset
+    # in eval_catalog.)
 
     # Model-specific configurations
     if model_type in ['FM', 'FFM', 'DeepFM', 'xDeepFM', 'AFM', 'NFM', 'DCN', 'DCNV2']:
@@ -639,8 +666,22 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
     trainer_class = get_trainer(config['MODEL_TYPE'], model_type)
     trainer = trainer_class(config, model)
 
-    # Train on training data only (no validation)
-    trainer.fit(train_data, valid_data=None, saved=False, show_progress=False)
+    # Train on the training sample only. The valid benchmark file is a copy of the test rows
+    # that exists only because data_preparation needs three splits; it must never reach
+    # training or model selection:
+    #  - the training dataloader holds exactly the rows of train_df (checked below);
+    #  - fit() gets valid_data=None, so RecBole skips validation and best-epoch selection
+    #    (Trainer.fit: `if self.eval_step <= 0 or not valid_data`), and saved=False keeps
+    #    no checkpoint: the model after the last epoch is evaluated;
+    #  - training negatives come from the sampler in phase "train" (training rows only).
+    assert len(train_data.dataset.inter_feat) == len(train_df), \
+        f"training rows {len(train_data.dataset.inter_feat)} != sample rows {len(train_df)}"
+    assert train_data._sampler is None or train_data._sampler.phase == 'train'
+    # Every model is built over the full catalog (EASE and MultiDAE use item-sized matrices).
+    assert getattr(model, 'n_items', dataset.item_num) == dataset.item_num, \
+        f"model has {getattr(model, 'n_items', None)} items, dataset {dataset.item_num}"
+    VALID_DATA_FOR_FIT = None
+    trainer.fit(train_data, valid_data=VALID_DATA_FOR_FIT, saved=False, show_progress=False)
 
     return model, config, trainer, dataset, test_data
 
@@ -906,7 +947,7 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
 # =============================================================================
 
 def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
-                         sampling_rate, n_ratings):
+                         sampling_rate, n_ratings, catalog_df=None):
     """
     Run a single experiment: train model and evaluate.
 
@@ -915,7 +956,8 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
     train_sample_df : pd.DataFrame
         Training sample
     global_test_df : pd.DataFrame
-        Fixed global test set
+        Fixed global test set. Every row is evaluated, whatever the sample contains
+        (users/items missing from the sample keep untrained embeddings).
     algorithm : str
         RS algorithm name
     strategy : str
@@ -924,40 +966,31 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
         Sampling rate percentage
     n_ratings : int
         Number of ratings in sample
+    catalog_df : pd.DataFrame
+        Full training set of the dataset. Its items (plus test-only items) form the item
+        catalog ranked for every strategy and rate. Required for comparable results.
 
     Returns:
     --------
     dict : Result dictionary with metrics
     """
     try:
-        # CRITICAL FIX: Filter test set to only include users/items in training sample
-        # This prevents empty test sets when training on small samples
-        train_users = set(train_sample_df['user_id'].unique())
-        train_items = set(train_sample_df['item_id'].unique())
-
-        filtered_test_df = global_test_df[
-            global_test_df['user_id'].isin(train_users) &
-            global_test_df['item_id'].isin(train_items)
-        ]
-
-        # Check if we have any test samples
-        if len(filtered_test_df) == 0:
-            print(f"      WARNING: No valid test samples after filtering")
-            return {
-                'sampling_rate': sampling_rate,
-                'strategy': strategy,
-                'precision': 0.0,
-                'ndcg': 0.0,
-                'mrr': 0.0,
-                'recall': 0.0,
-                'n_ratings': n_ratings,
-                'status': 'no_test_data'
-            }
+        # Same test rows and same item catalog for every strategy and rate. (The test set
+        # used to be filtered to the users/items of each training sample, so every
+        # strategy was scored on a different test set and catalog.)
+        if catalog_df is None:
+            raise ValueError("catalog_df (the full training set) is required")
+        catalog_items, test_df, n_dropped = eval_catalog(catalog_df, global_test_df)
 
         # Train model
         model, config, trainer, dataset, test_data = train_model_with_fixed_test(
-            train_sample_df, filtered_test_df, model_type=algorithm
+            train_sample_df, test_df, model_type=algorithm, catalog_items=catalog_items
         )
+        n_eval_rows = len(test_data.dataset.inter_feat)
+        if n_eval_rows != len(test_df) or dataset.item_num - 1 != len(catalog_items):
+            raise RuntimeError(f"evaluation not pinned: {n_eval_rows} test rows evaluated "
+                               f"(expected {len(test_df)}), {dataset.item_num - 1} items ranked "
+                               f"(expected {len(catalog_items)})")
 
         # Evaluate
         precision, ndcg, mrr, recall = evaluate_model(
@@ -979,6 +1012,10 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'mrr': mrr,
             'recall': recall,
             'n_ratings': n_ratings,
+            'n_test_rows': len(test_df),
+            'n_catalog_items': len(catalog_items),
+            'n_test_users_dropped': n_dropped,
+            'n_sample_items': train_sample_df['item_id'].nunique(),
             'status': 'success'
         }
 
@@ -1119,7 +1156,8 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
 
         result = run_single_experiment(
             difficult_df, global_test_df, algorithm,
-            'difficult', sampling_rate, len(difficult_df)
+            'difficult', sampling_rate, len(difficult_df),
+            catalog_df=global_train_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1135,7 +1173,8 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
 
         result = run_single_experiment(
             random_df, global_test_df, algorithm,
-            'random', sampling_rate, len(random_df)
+            'random', sampling_rate, len(random_df),
+            catalog_df=global_train_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1151,7 +1190,8 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
 
         result = run_single_experiment(
             easy_df, global_test_df, algorithm,
-            'difficult_inverse', sampling_rate, len(easy_df)
+            'difficult_inverse', sampling_rate, len(easy_df),
+            catalog_df=global_train_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1167,7 +1207,8 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
 
         result = run_single_experiment(
             temporal_df, global_test_df, algorithm,
-            'temporal', sampling_rate, len(temporal_df)
+            'temporal', sampling_rate, len(temporal_df),
+            catalog_df=global_train_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
