@@ -523,21 +523,30 @@ def build_test_dataloader_from_df(test_df, dataset, config):
     return test_loader
 
 
-def eval_catalog(catalog_df, global_test_df):
+EASE_REG_WEIGHTS = [50, 250, 1000]
+
+
+def eval_catalog(catalog_df, global_test_df, valid_df=None):
     """
     Item catalog and evaluable test rows, fixed for a dataset (independent of the sample).
 
-    catalog = every item of the full training set plus items that occur only in the test
-    set (so that every test row can be scored). A test user whose full-training items plus
-    test items cover the whole catalog cannot be ranked by RecBole (no negative left); such
-    users are dropped here, once, from the test set used by every strategy and rate.
+    catalog = every item of the full training set plus items that occur only in the
+    validation or test set (so that every held-out row can be scored). A user whose
+    training + validation + test items cover the whole catalog cannot be ranked by RecBole
+    (no negative left); such users are dropped here, once, from the validation and test
+    sets used by every strategy and rate.
+    Returns (catalog_items, test_df, valid_df, n_users_dropped).
     """
-    items = pd.Index(pd.concat([catalog_df['item_id'], global_test_df['item_id']]).unique())
-    used = pd.concat([catalog_df[['user_id', 'item_id']], global_test_df[['user_id', 'item_id']]])
+    if valid_df is None:
+        valid_df = global_test_df.iloc[:0]
+    parts = [catalog_df, valid_df, global_test_df]
+    items = pd.Index(pd.concat([p['item_id'] for p in parts]).unique())
+    used = pd.concat([p[['user_id', 'item_id']] for p in parts])
     n_used = used.drop_duplicates().groupby('user_id').size()
     full_users = set(n_used[n_used >= len(items)].index)
     test = global_test_df[~global_test_df['user_id'].isin(full_users)]
-    return items, test, len(full_users)
+    valid = valid_df[~valid_df['user_id'].isin(full_users)]
+    return items, test, valid, len(full_users)
 
 
 def _write_inter(df, path):
@@ -554,24 +563,35 @@ def _write_inter(df, path):
 
 
 def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', config_dict=None,
-                                catalog_items=None):
+                                catalog_items=None, valid_df=None, seed=None):
     """
-    Train a RecBole model on `train_df` and evaluate on exactly the rows of `global_test_df`.
+    Train a RecBole model on `train_df`, select it on `valid_df`, and evaluate on exactly
+    the rows of `global_test_df`.
 
     The split is pinned with RecBole's benchmark files: temp_train.train.inter holds the
-    training sample, temp_train.test.inter the test rows (and temp_train.valid.inter a copy
-    of them; validation is never used, and for full ranking RecBole masks train + valid +
-    test items minus the test positives, so the copy adds no masking). temp_train.item lists
-    `catalog_items`, so every item of the catalog gets an id and is ranked, including items
-    absent from the sample (their embeddings stay at initialisation).
+    training sample, temp_train.valid.inter the validation rows (each user's second-latest
+    interaction, held out of every sample) and temp_train.test.inter the test rows.
+    temp_train.item lists `catalog_items`, so every item of the catalog gets an id and is
+    ranked, including items absent from the sample (their embeddings stay at
+    initialisation). For full ranking RecBole masks a user's earlier-split items: training
+    items when ranking for validation, training + validation items when ranking for test.
 
-    (Previously train and test were concatenated and split with eval_args RS +
-    group_by='user', so RecBole evaluated each user's last row of the concatenation, which
-    for users without a test row was one of their training-sample rows.)
+    Model selection:
+      - iterative models: early stopping on validation NDCG@10, evaluated every epoch, at
+        most CONFIG['epochs'] epochs, stopping_step 10; the best checkpoint (written to a
+        temporary directory that is removed afterwards) is restored before testing;
+      - EASE (closed form): reg_weight chosen from EASE_REG_WEIGHTS on validation NDCG@10.
 
     Returns:
-        model, config, trainer, dataset, test_data_loader
+        model, config, trainer, dataset, test_data_loader, info (dict)
     """
+    import tempfile, shutil
+
+    if valid_df is None:
+        raise ValueError("valid_df is required (validation rows held out of every sample)")
+    # no validation or test row may be in the training file (row identity = DataFrame index)
+    leak = set(train_df.index) & (set(valid_df.index) | set(global_test_df.index))
+    assert not leak, f"{len(leak)} validation/test rows are in the training sample"
 
     # -----------------------------------------------------------
     # 2.1 Save train / valid / test and the item catalog as benchmark files
@@ -582,15 +602,17 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
     for stale in os.listdir(dataset_dir):          # the old single-file format must not be picked up
         os.remove(os.path.join(dataset_dir, stale))
     _write_inter(train_df, os.path.join(dataset_dir, f'{tmp_dataset}.train.inter'))
-    _write_inter(global_test_df, os.path.join(dataset_dir, f'{tmp_dataset}.valid.inter'))
+    _write_inter(valid_df, os.path.join(dataset_dir, f'{tmp_dataset}.valid.inter'))
     _write_inter(global_test_df, os.path.join(dataset_dir, f'{tmp_dataset}.test.inter'))
     if catalog_items is None:
-        catalog_items = pd.concat([train_df['item_id'], global_test_df['item_id']]).unique()
+        catalog_items = pd.concat([train_df['item_id'], valid_df['item_id'],
+                                   global_test_df['item_id']]).unique()
     with open(os.path.join(dataset_dir, f'{tmp_dataset}.item'), 'w') as f:
         f.write('item_id:token\n')
         f.write('\n'.join(str(i) for i in catalog_items) + '\n')
 
     topk_values = [5, 10, 20]
+    ckpt_dir = tempfile.mkdtemp(prefix='recbole_ckpt_')
 
     # -----------------------------------------------------------
     # 2.2 Base RecBole configuration
@@ -617,8 +639,12 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
             'group_by': 'user',
         },
 
-        # Performance settings
-        'epochs': 20,
+        # Training and model selection
+        'epochs': CONFIG['epochs'],
+        'eval_step': 1,
+        'stopping_step': 10,
+        'valid_metric': 'NDCG@10',
+        'checkpoint_dir': ckpt_dir,
         'train_batch_size': 2048,
         'eval_batch_size': 4096,
         'learning_rate': 0.001,
@@ -627,16 +653,14 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'metrics': ['Recall', 'Precision', 'NDCG', 'Hit', 'MRR', 'MAP'],
         'topk': topk_values,
 
-        'seed': 42,
+        'seed': CONFIG['random_seed'] if seed is None else seed,
         'reproducibility': True,
 
         'save_dataset': False,
         'save_dataloaders': False,
         'show_progress': False,
     }
-    # (The per-sample user_inter_num_interval filter was removed: it dropped different test
-    # users for different samples. Users who cannot be ranked are dropped once per dataset
-    # in eval_catalog.)
+    # (Users who cannot be ranked are dropped once per dataset in eval_catalog.)
 
     # Model-specific configurations
     if model_type in ['FM', 'FFM', 'DeepFM', 'xDeepFM', 'AFM', 'NFM', 'DCN', 'DCNV2']:
@@ -648,42 +672,63 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
     if config_dict:
         base_config.update(config_dict)
 
-    # -----------------------------------------------------------
-    # 2.3 Create dataset and data loaders
-    # -----------------------------------------------------------
-    config = Config(model=model_type, dataset=tmp_dataset, config_dict=base_config)
-    dataset = create_dataset(config)
+    try:
+        # -------------------------------------------------------
+        # 2.3 Create dataset and data loaders
+        # -------------------------------------------------------
+        config = Config(model=model_type, dataset=tmp_dataset, config_dict=base_config)
+        init_seed(config['seed'], config['reproducibility'])
+        dataset = create_dataset(config)
+        train_data, valid_data, test_data = data_preparation(config, dataset)
 
-    # Use RecBole's standard data preparation
-    train_data, valid_data, test_data = data_preparation(config, dataset)
+        # The training dataloader holds exactly the sample's rows (no validation/test row),
+        # and training negatives come from the sampler in phase "train".
+        assert len(train_data.dataset.inter_feat) == len(train_df), \
+            f"training rows {len(train_data.dataset.inter_feat)} != sample rows {len(train_df)}"
+        assert len(valid_data.dataset.inter_feat) == len(valid_df)
+        assert train_data._sampler is None or train_data._sampler.phase == 'train'
 
-    # -----------------------------------------------------------
-    # 2.4 Build model + trainer
-    # -----------------------------------------------------------
-    model_class = get_model(model_type)
-    model = model_class(config, train_data.dataset).to(config['device'])
+        model_class = get_model(model_type)
+        trainer_class = get_trainer(config['MODEL_TYPE'], model_type)
+        info = {}
 
-    trainer_class = get_trainer(config['MODEL_TYPE'], model_type)
-    trainer = trainer_class(config, model)
+        if model_type == 'EASE':
+            # closed form: choose reg_weight on validation NDCG@10
+            best = None
+            for reg in EASE_REG_WEIGHTS:
+                config['reg_weight'] = reg
+                init_seed(config['seed'], config['reproducibility'])
+                model = model_class(config, train_data.dataset).to(config['device'])
+                trainer = trainer_class(config, model)
+                trainer.fit(train_data, valid_data=None, saved=False, show_progress=False)
+                v = trainer.evaluate(valid_data, load_best_model=False, show_progress=False)
+                info[f'valid_ndcg@10_reg{reg}'] = float(v['ndcg@10'])
+                if best is None or v['ndcg@10'] > best[0]:
+                    best = (v['ndcg@10'], reg, model, trainer)
+            valid_score, reg, model, trainer = best
+            config['reg_weight'] = reg
+            info.update(ease_reg_weight=reg, valid_ndcg10=float(valid_score), best_epoch=np.nan)
+        else:
+            model = model_class(config, train_data.dataset).to(config['device'])
+            trainer = trainer_class(config, model)
+            # early stopping on validation NDCG@10, best checkpoint saved
+            valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                                         show_progress=False)
+            checkpoint = torch.load(trainer.saved_model_file, map_location=config['device'],
+                                    weights_only=False)
+            model.load_state_dict(checkpoint['state_dict'])
+            model.load_other_parameter(checkpoint.get('other_parameter'))
+            info.update(valid_ndcg10=float(valid_score),
+                        best_epoch=int(checkpoint.get('epoch', -1)) + 1,   # 1-based
+                        ease_reg_weight=np.nan)
 
-    # Train on the training sample only. The valid benchmark file is a copy of the test rows
-    # that exists only because data_preparation needs three splits; it must never reach
-    # training or model selection:
-    #  - the training dataloader holds exactly the rows of train_df (checked below);
-    #  - fit() gets valid_data=None, so RecBole skips validation and best-epoch selection
-    #    (Trainer.fit: `if self.eval_step <= 0 or not valid_data`), and saved=False keeps
-    #    no checkpoint: the model after the last epoch is evaluated;
-    #  - training negatives come from the sampler in phase "train" (training rows only).
-    assert len(train_data.dataset.inter_feat) == len(train_df), \
-        f"training rows {len(train_data.dataset.inter_feat)} != sample rows {len(train_df)}"
-    assert train_data._sampler is None or train_data._sampler.phase == 'train'
-    # Every model is built over the full catalog (EASE and MultiDAE use item-sized matrices).
-    assert getattr(model, 'n_items', dataset.item_num) == dataset.item_num, \
-        f"model has {getattr(model, 'n_items', None)} items, dataset {dataset.item_num}"
-    VALID_DATA_FOR_FIT = None
-    trainer.fit(train_data, valid_data=VALID_DATA_FOR_FIT, saved=False, show_progress=False)
+        # Every model is built over the full catalog (EASE and MultiDAE use item-sized matrices).
+        assert getattr(model, 'n_items', dataset.item_num) == dataset.item_num, \
+            f"model has {getattr(model, 'n_items', None)} items, dataset {dataset.item_num}"
+    finally:
+        shutil.rmtree(ckpt_dir, ignore_errors=True)
 
-    return model, config, trainer, dataset, test_data
+    return model, config, trainer, dataset, test_data, info
 
 def evaluate_model(model, config, trainer, test_data_loader, k=10):
     """
@@ -732,7 +777,54 @@ def evaluate_model(model, config, trainer, test_data_loader, k=10):
 # PERTURBATION ANALYSIS FUNCTIONS
 # =============================================================================
 
-def compute_difficult_ratings(df, dataset_name, force_recompute=False):
+def holdout_mode(dataset_name, data_path='dataset/'):
+    """'temporal' if the dataset's .inter file has a timestamp column (after the column
+    mapping of load_inter_file), else 'random'."""
+    with open(os.path.join(data_path, dataset_name, f'{dataset_name}.inter')) as f:
+        cols = [c.split(':')[0] for c in f.readline().rstrip('\n').split('\t')]
+    return 'temporal' if ('timestamp' in cols or 'time_start' in cols) else 'random'
+
+
+def holdout_split(df, mode, seed=42):
+    """
+    Per user: test = the latest interaction, validation = the second latest
+    (mode 'temporal', stable sort by timestamp), or two distinct random interactions
+    drawn with a fixed seed (mode 'random', for datasets without timestamps).
+    A user needs >= 2 interactions for a test row and >= 3 for a validation row, so
+    that at least one training row is left. Returns (train_df, valid_df, test_df).
+    """
+    if mode == 'temporal':
+        order = df.sort_values(['user_id', 'timestamp'], kind='stable')
+        pos_from_end = order.groupby('user_id').cumcount(ascending=False)
+    elif mode == 'random':
+        rng = np.random.RandomState(seed)
+        order = df.sort_values(['user_id'], kind='stable')
+        key = pd.Series(rng.rand(len(order)), index=order.index)
+        shuffled = order.assign(_r=key).sort_values(['user_id', '_r'], kind='stable')
+        pos_from_end = shuffled.groupby('user_id').cumcount().reindex(order.index)
+    else:
+        raise ValueError(mode)
+    n = order.groupby('user_id')['user_id'].transform('count')
+    is_test = (pos_from_end == 0) & (n >= 2)
+    is_valid = (pos_from_end == 1) & (n >= 3)
+    test_df, valid_df = order[is_test], order[is_valid]
+    train_df = order[~is_test & ~is_valid]
+    assert not (set(train_df.index) & (set(test_df.index) | set(valid_df.index)))
+    return train_df, valid_df, test_df
+
+
+# v6: test = latest, validation = second latest (random on datasets without timestamps),
+# both removed before any scoring; the cache stores global_valid_df and holdout_mode.
+# (v4: last row in DataFrame order held out, no validation set.)
+CACHE_VERSION = 'v6'
+
+
+def difficult_cache_path(dataset_name):
+    return os.path.join(CONFIG['cache_dir'],
+                        f'difficult_ratings_{dataset_name}_{CACHE_VERSION}_per_user_temporal.pkl')
+
+
+def compute_difficult_ratings(df, dataset_name, force_recompute=False, hold_out=None):
     """
     Compute perturbation impact to identify difficult-to-predict ratings.
 
@@ -760,7 +852,7 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
         'item_map': mapping from item_id to matrix column index
     }
     """
-    cache_file = os.path.join(CONFIG['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
+    cache_file = difficult_cache_path(dataset_name)
 
     # Check cache
     if not force_recompute and os.path.exists(cache_file):
@@ -771,15 +863,16 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
     print(f"  Computing difficult ratings for {dataset_name}...")
     print(f"    This may take several minutes...")
 
-    # Split into train/test using leave-one-out
-    train_df, test_df = temporal_holdout_split(df, leave_n_out=1)
+    # Hold out test (latest) and validation (second latest) per user BEFORE any scoring:
+    # the SC score and every baseline score see the remaining training rows only.
+    mode = holdout_mode(dataset_name) if hold_out is None else hold_out
+    global_train_df, global_valid_df, global_test_df = holdout_split(
+        df, mode, seed=CONFIG['random_seed'])
 
-    # Use ALL remaining data for training (no 90/10 split)
-    global_train_df = train_df
-    global_test_df = test_df
-
+    print(f"    Hold-out: {mode}")
     print(f"    Training set: {len(global_train_df):,} ratings")
-    print(f"    Test set (leave-1-out): {len(global_test_df):,} ratings")
+    print(f"    Validation set: {len(global_valid_df):,} ratings")
+    print(f"    Test set: {len(global_test_df):,} ratings")
 
     # Create partitions
     all_indices = global_train_df.index.to_numpy()
@@ -929,7 +1022,9 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
     result = {
         'per_user_difficulty': per_user_difficulty,  # NEW: Per-user rankings
         'global_train_df': global_train_df,
+        'global_valid_df': global_valid_df,
         'global_test_df': global_test_df,
+        'holdout_mode': mode,
         'user_map': user_map,
         'item_map': item_map
     }
@@ -947,7 +1042,7 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
 # =============================================================================
 
 def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
-                         sampling_rate, n_ratings, catalog_df=None):
+                         sampling_rate, n_ratings, catalog_df=None, valid_df=None, seed=None):
     """
     Run a single experiment: train model and evaluate.
 
@@ -980,11 +1075,13 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
         # strategy was scored on a different test set and catalog.)
         if catalog_df is None:
             raise ValueError("catalog_df (the full training set) is required")
-        catalog_items, test_df, n_dropped = eval_catalog(catalog_df, global_test_df)
+        catalog_items, test_df, valid_eval_df, n_dropped = eval_catalog(
+            catalog_df, global_test_df, valid_df)
 
-        # Train model
-        model, config, trainer, dataset, test_data = train_model_with_fixed_test(
-            train_sample_df, test_df, model_type=algorithm, catalog_items=catalog_items
+        # Train model (selected on the validation rows)
+        model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+            train_sample_df, test_df, model_type=algorithm, catalog_items=catalog_items,
+            valid_df=valid_eval_df, seed=seed
         )
         n_eval_rows = len(test_data.dataset.inter_feat)
         if n_eval_rows != len(test_df) or dataset.item_num - 1 != len(catalog_items):
@@ -1016,6 +1113,12 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'n_catalog_items': len(catalog_items),
             'n_test_users_dropped': n_dropped,
             'n_sample_items': train_sample_df['item_id'].nunique(),
+            'n_valid_rows': len(valid_eval_df),
+            # same (user, item) pair as a held-out row but a different (earlier) row
+            'n_test_pairs_in_sample': int(pd.MultiIndex.from_frame(test_df[['user_id', 'item_id']]).isin(
+                pd.MultiIndex.from_frame(train_sample_df[['user_id', 'item_id']])).sum()),
+            'train_seed': config['seed'],
+            **info,
             'status': 'success'
         }
 
@@ -1136,6 +1239,7 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
     # Extract data structures (updated for per-user sampling)
     global_train_df = difficult_data['global_train_df']
     global_test_df = difficult_data['global_test_df']
+    global_valid_df = difficult_data['global_valid_df']
     per_user_difficulty = difficult_data['per_user_difficulty']
 
     for sampling_rate in CONFIG['sampling_rates']:
@@ -1157,7 +1261,7 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
         result = run_single_experiment(
             difficult_df, global_test_df, algorithm,
             'difficult', sampling_rate, len(difficult_df),
-            catalog_df=global_train_df
+            catalog_df=global_train_df, valid_df=global_valid_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1174,7 +1278,7 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
         result = run_single_experiment(
             random_df, global_test_df, algorithm,
             'random', sampling_rate, len(random_df),
-            catalog_df=global_train_df
+            catalog_df=global_train_df, valid_df=global_valid_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1191,7 +1295,7 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
         result = run_single_experiment(
             easy_df, global_test_df, algorithm,
             'difficult_inverse', sampling_rate, len(easy_df),
-            catalog_df=global_train_df
+            catalog_df=global_train_df, valid_df=global_valid_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1208,7 +1312,7 @@ def run_experiments_for_dataset(dataset_name, algorithm, difficult_data):
         result = run_single_experiment(
             temporal_df, global_test_df, algorithm,
             'temporal', sampling_rate, len(temporal_df),
-            catalog_df=global_train_df
+            catalog_df=global_train_df, valid_df=global_valid_df
         )
         result['dataset'] = dataset_name
         result['algorithm'] = algorithm
@@ -1757,6 +1861,7 @@ def load_inter_file(dataset_name, data_path='dataset/'):
         'student_id': 'user_id',   # educational datasets (KDD2010, etc.)
         'problem_hierarchy': 'item_id',  # educational datasets (KDD2010)
         'anonymous_user_id': 'user_id',  # yahoo-music
+        'time_start': 'timestamp',       # Twitch-100k (start of the watching session)
     }
 
     for old_name, new_name in column_mappings.items():
@@ -1769,7 +1874,8 @@ def load_inter_file(dataset_name, data_path='dataset/'):
         print(f"  No rating column found - treating as implicit feedback (all ratings = 1.0)")
         df['rating'] = 1.0
 
-    # Handle missing timestamp (use sequential order)
+    # Handle missing timestamp (use sequential order). Such datasets get a random
+    # hold-out (holdout_mode), and the Temporal strategy is not run on them.
     if 'timestamp' not in df.columns:
         print(f"  No timestamp column found - using sequential order")
         df['timestamp'] = range(len(df))

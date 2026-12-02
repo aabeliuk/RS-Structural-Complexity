@@ -28,7 +28,7 @@ are ignored by default. Run with --include-core so that SC-Low, SC-High, Random 
 Temporal are regenerated with the fixed rankings, on the same split as the baselines.
 --use-stored-core brings the old files back into the comparison, for diagnosis only.
 
-Split consistency: if cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl
+Split consistency: if cache/difficult_ratings_<dataset>_v6_per_user_temporal.pkl
 exists, its train/test split and SC rankings are reused. Otherwise the dataset is
 loaded and preprocessed as in run_experiments.main() and the cache is written.
 
@@ -65,6 +65,10 @@ import selection_baselines as sb
 OUT_DIR = 'results/baselines/'
 RUNS_DIR = OUT_DIR + 'runs/'          # raw per-run files, kept apart from the summaries
 CORE = ['difficult_inverse', 'difficult', 'random', 'temporal']
+# Extra sampling seeds of the Random strategy (noise floor): name -> numpy seed.
+# 'random' itself is drawn with CONFIG['random_seed'].
+RANDOM_REPEATS = {'random_s43': 43, 'random_s44': 44}
+SAMPLING_ONLY_CORE = CORE + list(RANDOM_REPEATS)
 SC_LOW = 'difficult_inverse'
 LABELS = {
     'difficult_inverse': 'SC-Low (ours)', 'difficult': 'SC-High', 'random': 'Random',
@@ -88,7 +92,7 @@ N_BOOT = 5000
 def load_split(rx, dataset_name):
     """Train/test split and SC rankings for a dataset, reusing the cache when present."""
     cfg = rx.CONFIG
-    cache_file = os.path.join(cfg['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
+    cache_file = rx.difficult_cache_path(dataset_name)
     if os.path.exists(cache_file):
         print(f"  Reusing cached split and SC rankings: {cache_file}")
         return rx.compute_difficult_ratings(None, dataset_name), 'cache'
@@ -143,6 +147,8 @@ def run(args):
     algorithms = args.algorithms or cfg['algorithms']
     rates = args.rates or cfg['sampling_rates']
     wanted = list(args.baselines) + list(args.external) + (CORE if args.include_core else [])
+    if args.include_core and args.random_repeats:
+        wanted += list(RANDOM_REPEATS)
 
     for dataset_name in datasets:
         print('=' * 80 + f"\nDataset: {dataset_name}\n" + '=' * 80)
@@ -151,12 +157,19 @@ def run(args):
         data = scores = None
 
         for algorithm in algorithms:
+            # 'BPR@43' = BPR trained with RecBole seed 43 (noise floor of training)
+            model_name, _, seed_txt = algorithm.partition('@')
+            train_seed = int(seed_txt) if seed_txt else None
             path = os.path.join(RUNS_DIR, f'{dataset_name}_{algorithm}.csv')
             old = pd.read_csv(path) if os.path.exists(path) and not args.force else pd.DataFrame()
             if len(old) and 'status' in old.columns:          # failed runs are retried, not kept
                 old = old[old['status'] == 'success']
             done = set(zip(old['strategy'], old['sampling_rate'])) if len(old) else set()
-            if all((s, r) in done for s in wanted for r in rates):
+            skip = set()
+            if rx.holdout_mode(dataset_name) == 'random':
+                skip = {'temporal'}          # no timestamps: no temporal order to sample by
+            wanted_here = [s for s in wanted if s not in skip]
+            if all((s, r) in done for s in wanted_here for r in rates):
                 print(f"  {algorithm}: nothing to do")
                 continue
 
@@ -167,10 +180,12 @@ def run(args):
                     print(f"  skipping: {e}")
                     break
                 train_df, test_df = data['global_train_df'], data['global_test_df']
+                valid_df = data['global_valid_df']
                 per_user = data['per_user_difficulty']
+                hold = data['holdout_mode']
                 scores = baseline_scores(rx, dataset_name, train_df, args.baselines, args.force)
                 scores.update(external_scores(rx, dataset_name, train_df, args.external))
-            strategies = [s for s in wanted if s in CORE or s in scores]
+            strategies = [s for s in wanted_here if s in SAMPLING_ONLY_CORE or s in scores]
 
             print(f"  Algorithm: {algorithm}")
             rows = []
@@ -185,23 +200,29 @@ def run(args):
                         res = prev.iloc[0].drop(['dataset', 'algorithm', 'split_source'], errors='ignore').to_dict()
                     else:
                         full = train_df.sample(frac=1, random_state=cfg['random_seed'])
-                        res = rx.run_single_experiment(full, test_df, algorithm, 'full', 100, len(full),
-                                                   catalog_df=train_df)
+                        res = rx.run_single_experiment(full, test_df, model_name, 'full', 100, len(full),
+                                                       catalog_df=train_df, valid_df=valid_df,
+                                                       seed=train_seed)
                         print(f"    100%  all data  P@{cfg['eval_k']}={res['precision']:.4f}")
                     rows += [dict(res, strategy=s) for s in todo]
                     continue
                 for s in todo:
-                    if s in CORE:
-                        sample = rx.stratified_per_user_sample(train_df, per_user, rate, strategy=s)
+                    if s in SAMPLING_ONLY_CORE:
+                        # seed the global numpy state so that every sample is reproducible
+                        np.random.seed(RANDOM_REPEATS.get(s, cfg['random_seed']))
+                        sample = rx.stratified_per_user_sample(
+                            train_df, per_user, rate, strategy='random' if s in RANDOM_REPEATS else s)
                     else:
                         sample = sb.sample(train_df, scores, s, rate, seed=cfg['random_seed'])
-                    res = rx.run_single_experiment(sample, test_df, algorithm, s, rate, len(sample),
-                                               catalog_df=train_df)
+                    res = rx.run_single_experiment(sample, test_df, model_name, s, rate, len(sample),
+                                                   catalog_df=train_df, valid_df=valid_df,
+                                                   seed=train_seed)
                     print(f"    {rate:3d}%  {s:18s} n={len(sample):7,d}  P@{cfg['eval_k']}={res['precision']:.4f}")
                     rows.append(res)
             new = pd.DataFrame(rows)
             if len(new):
                 new['dataset'], new['algorithm'], new['split_source'] = dataset_name, algorithm, split_source
+                new['holdout_mode'] = hold
             pd.concat([old, new], ignore_index=True).to_csv(path, index=False)
             print(f"    saved {path} (+{len(new)} rows)")
 
@@ -414,6 +435,8 @@ def main():
     ap.add_argument('--external', nargs='*', default=[],
                     help='external score baselines, read from cache/external_scores/<NAME>_<dataset>.csv')
     ap.add_argument('--include-core', action='store_true', help='also re-run the four core strategies')
+    ap.add_argument('--random-repeats', action='store_true',
+                    help='with --include-core: also the Random strategy with sampling seeds 43 and 44')
     ap.add_argument('--force', action='store_true', help='redo runs and scores that already exist')
     ap.add_argument('--analyze-only', action='store_true')
     ap.add_argument('--use-stored-core', action='store_true',
