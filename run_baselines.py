@@ -25,7 +25,7 @@ are ignored by default. Run with --include-core so that SC-Low, SC-High, Random 
 Temporal are regenerated with the fixed rankings, on the same split as the baselines.
 --use-stored-core brings the old files back into the comparison, for diagnosis only.
 
-Split consistency: if cache/difficult_ratings_<dataset>_v4_per_user_temporal.pkl
+Split consistency: if cache/difficult_ratings_<dataset>_v5_per_user_temporal.pkl
 exists, its train/test split and SC rankings are reused. Otherwise the dataset is
 loaded and preprocessed as in run_experiments.main() and the cache is written.
 
@@ -82,7 +82,7 @@ N_BOOT = 5000
 def load_split(rx, dataset_name):
     """Train/test split and SC rankings for a dataset, reusing the cache when present."""
     cfg = rx.CONFIG
-    cache_file = os.path.join(cfg['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
+    cache_file = rx.difficult_cache_path(dataset_name)
     if os.path.exists(cache_file):
         print(f"  Reusing cached split and SC rankings: {cache_file}")
         return rx.compute_difficult_ratings(None, dataset_name), 'cache'

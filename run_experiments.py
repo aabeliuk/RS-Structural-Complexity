@@ -438,6 +438,13 @@ def temporal_holdout_split(df, test_ratio=None, leave_n_out=1):
         df = df.copy()
         df['timestamp'] = range(len(df))
 
+    # Hold out each user's most recent interactions: sort by user and timestamp first.
+    # (Without this, the last row in DataFrame order was held out; after preprocessing
+    # that row is the user's latest only by accident.) The sort is stable, so ties keep
+    # their DataFrame order. Datasets without a timestamp column get range(len(df)) in
+    # load_inter_file, i.e. file order.
+    df = df.sort_values(['user_id', 'timestamp'], kind='stable')
+
     if test_ratio:
         cutoff_indices = df.groupby('user_id').cumcount() / df.groupby('user_id')['user_id'].transform('count')
         train_df = df[cutoff_indices < (1 - test_ratio)]
@@ -732,6 +739,16 @@ def evaluate_model(model, config, trainer, test_data_loader, k=10):
 # PERTURBATION ANALYSIS FUNCTIONS
 # =============================================================================
 
+# v5: temporal_holdout_split sorts each user's interactions by timestamp before holding
+# out the last one (v4 held out the last row in DataFrame order).
+CACHE_VERSION = 'v5'
+
+
+def difficult_cache_path(dataset_name):
+    return os.path.join(CONFIG['cache_dir'],
+                        f'difficult_ratings_{dataset_name}_{CACHE_VERSION}_per_user_temporal.pkl')
+
+
 def compute_difficult_ratings(df, dataset_name, force_recompute=False):
     """
     Compute perturbation impact to identify difficult-to-predict ratings.
@@ -760,7 +777,7 @@ def compute_difficult_ratings(df, dataset_name, force_recompute=False):
         'item_map': mapping from item_id to matrix column index
     }
     """
-    cache_file = os.path.join(CONFIG['cache_dir'], f'difficult_ratings_{dataset_name}_v4_per_user_temporal.pkl')
+    cache_file = difficult_cache_path(dataset_name)
 
     # Check cache
     if not force_recompute and os.path.exists(cache_file):
