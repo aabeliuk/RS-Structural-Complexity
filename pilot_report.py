@@ -47,6 +47,12 @@ NAMES.update(VARIANTS)
 def load():
     d = pd.concat([pd.read_csv(f) for f in glob.glob('results/baselines/runs/*.csv')], ignore_index=True)
     d = d[d.status == 'success'].copy()
+    # RecBole's Pop is not a most-popular ranking (counts an item at most once per batch and
+    # also counts sampled negatives); the exact most-popular reference
+    # (reference_points.py, ndcg10_most_pop) is reported instead.
+    d = d[d.algorithm != 'Pop']
+    # pilot rates only (the EASE replication adds 20/40/60/80% for the core strategies)
+    d = d[d.sampling_rate.isin([10, 30, 50, 70, 90, 100])]
     full = d[d.sampling_rate == 100].groupby(['dataset', 'algorithm']).ndcg.first().rename('ndcg_full')
     d = d.join(full, on=['dataset', 'algorithm'])
     d['rpa'] = 100 * (d.ndcg - d.ndcg_full) / d.ndcg_full.where(d.ndcg_full > 0)

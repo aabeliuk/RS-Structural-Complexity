@@ -545,14 +545,19 @@ def eval_catalog(catalog_df, global_test_df, valid_df=None):
     """
     if valid_df is None:
         valid_df = global_test_df.iloc[:0]
+    items, full_users = catalog_and_full_users(catalog_df, global_test_df, valid_df)
+    test = global_test_df[~global_test_df['user_id'].isin(full_users)]
+    valid = valid_df[~valid_df['user_id'].isin(full_users)]
+    return items, test, valid, len(full_users)
+
+
+def catalog_and_full_users(catalog_df, global_test_df, valid_df):
+    """Catalog items, and the users whose training + validation + test items cover all of it."""
     parts = [catalog_df, valid_df, global_test_df]
     items = pd.Index(pd.concat([p['item_id'] for p in parts]).unique())
     used = pd.concat([p[['user_id', 'item_id']] for p in parts])
     n_used = used.drop_duplicates().groupby('user_id').size()
-    full_users = set(n_used[n_used >= len(items)].index)
-    test = global_test_df[~global_test_df['user_id'].isin(full_users)]
-    valid = valid_df[~valid_df['user_id'].isin(full_users)]
-    return items, test, valid, len(full_users)
+    return items, set(n_used[n_used >= len(items)].index)
 
 
 def _write_inter(df, path):
@@ -1091,6 +1096,17 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             raise ValueError("catalog_df (the full training set) is required")
         catalog_items, test_df, valid_eval_df, n_dropped = eval_catalog(
             catalog_df, global_test_df, valid_df)
+        # Users who have seen the whole catalog cannot be given negatives by RecBole's sampler,
+        # even when they only appear in training: drop them from the sample too (the same users
+        # for every strategy and model of the dataset).
+        if n_dropped:
+            _, full_users = catalog_and_full_users(catalog_df, global_test_df,
+                                                   valid_df if valid_df is not None else global_test_df.iloc[:0])
+            n_before = len(train_sample_df)
+            train_sample_df = train_sample_df[~train_sample_df['user_id'].isin(full_users)]
+            n_train_rows_dropped = n_before - len(train_sample_df)
+        else:
+            n_train_rows_dropped = 0
 
         # Train model (selected on the validation rows)
         model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
@@ -1132,6 +1148,7 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'n_test_rows': len(test_df),
             'n_catalog_items': len(catalog_items),
             'n_test_users_dropped': n_dropped,
+            'n_train_rows_dropped_full_users': n_train_rows_dropped,
             'n_sample_items': train_sample_df['item_id'].nunique(),
             'n_valid_rows': len(valid_eval_df),
             # same (user, item) pair as a held-out row but a different (earlier) row
@@ -1890,6 +1907,12 @@ def load_inter_file(dataset_name, data_path='dataset/'):
         if old_name in df.columns and new_name not in df.columns:
             print(f"  Mapping '{old_name}' → '{new_name}'")
             df = df.rename(columns={old_name: new_name})
+
+    # Ids read with mixed types (e.g. RateBeer: 336 and '336') would count as different
+    # items here but as one token in RecBole: make every id column a string column.
+    for col in ['user_id', 'item_id']:
+        if col in df.columns and df[col].dtype == object:
+            df[col] = df[col].astype(str)
 
     # Handle implicit feedback datasets (no rating column)
     if 'rating' not in df.columns:
