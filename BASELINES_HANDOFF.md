@@ -29,14 +29,21 @@ in full by this run (`--include-core`). Leave the old files in place.
 - `selection_baselines.py`: scores and samplers for five baselines. Pure
   numpy/pandas/scipy.
   - `popularity_head`, `popularity_tail`: per user, most / least popular items.
+  - `item_similarity`: per user, keep interactions whose item is most similar
+    (mean cosine similarity) to the user's other items. This is the "Sim" pruning
+    baseline of the SVV paper. Added 2026-12-01; because runs resume per strategy,
+    `python run_baselines.py --include-core` trains only what is missing.
   - `degree`: global selection by user-degree x item-degree, at least one
     interaction per user, same total as the per-user strategies.
   - `svd_residual`: per user, lowest squared error of a plain rank-k SVD of the
     training matrix (no perturbation).
-  - `loss_pruning`: per user, lowest BPR loss under a numpy BPR-MF scorer
-    trained on the full training set. This is the selection-time form of truncated
-    loss (T-CE; Wang et al., "Denoising implicit feedback for recommendation",
-    WSDM 2021, code at github.com/WenjieWWJ/DenoisingRec).
+  - `tce_selection`: per user, lowest binary cross-entropy loss under a numpy MF
+    scorer trained with the pointwise CE loss and sampled negatives that T-CE is
+    defined on (factor size 32). This is the selection-time form of truncated loss
+    (T-CE; Wang et al., WSDM 2021): the same criterion, applied once before
+    training. Added 2026-12-01 after reading the paper; preferred over
+    `loss_pruning`.
+  - `loss_pruning`: the same idea with a BPR loss (kept for comparison).
   - External scores: `run_baselines.py --external NAME` reads
     `cache/external_scores/<NAME>_<dataset>.csv` (columns `user_id, item_id, score`,
     higher = kept first) and uses them per user like the other baselines. This is
@@ -195,26 +202,97 @@ Question to answer: does SC-Low on a subset match or beat a denoiser that trains
 on all the data?
 
 Methods:
-1. T-CE (Wang et al., WSDM 2021; code github.com/WenjieWWJ/DenoisingRec). In each
-   training step the per-sample losses are computed and the largest ones are
-   dropped; the drop rate grows linearly from 0 to a maximum over the first
-   iterations. Use the authors' defaults for the maximum drop rate and the ramp
-   length (read them from their run script and logs; record the values).
-   Implement it inside RecBole so that training, negative sampling and evaluation
-   stay identical to our pipeline: subclass the RecBole model and override the
-   loss to work per sample. Do NeuMF (pointwise cross-entropy, as in the original)
-   and BPR (same truncation applied to the pairwise loss; call it T-BPR and state
-   that it is our adaptation). Other algorithms only if the change is equally small.
-2. SVV at its own operating point. The released code has no pruning ratio: it
-   removes, per user, as many interactions as it injected noise items (the size of
-   the user's 20% test split, about 22% of that user's training interactions).
-   Without injected noise there is no such number, so use "prune each user's
-   lowest-valued 20%, keep 80%" and state that this is our reading of their
-   protocol. Train on the kept 80% with our pipeline.
+1. T-CE and R-CE (Wang et al., "Denoising Implicit Feedback for Recommendation",
+   WSDM 2021, pp. 373-381). Use the AUTHORS' CODE:
+   https://github.com/WenjieWWJ/DenoisingRec, commit 451779a. No licence file:
+   clone into `external/DenoisingRec/` at run time, keep `external/` ignored, and
+   do not commit their files or patched copies. Read on 2026-12-01, not run by us.
+
+   What the code is:
+   - `T_CE/` and `R_CE/`, each with `main.py`, `loss.py`, `model.py` (GMF,
+     NeuMF-end), `data_utils.py`, `evaluate.py`, `inference.py`. Data and training
+     logs for Adressa, Amazon-book and Yelp are included (220 MB).
+   - Stated environment: Python 3.7, PyTorch 1.4. Expect small compatibility
+     patches on a current PyTorch (`reduce=False`, `np.argsort(tensor).cuda()`,
+     hard-coded `.cuda()`); list every patch.
+   - T-CE loss (`T_CE/loss.py`, about 10 lines): per-sample BCE-with-logits over
+     the batch; the loss is multiplied by the label so sampled negatives sort
+     first; the samples are sorted by that value and only the first
+     `int((1 - drop_rate) * batch_len)` are kept; the update uses the mean BCE of
+     the kept ones. So only observed interactions are ever dropped.
+   - Drop-rate schedule (`main.py`): linear from 0 to `drop_rate` over
+     `num_gradual` ITERATIONS, then constant.
+   - R-CE loss: BCE weighted by `sigmoid(y)^alpha` for positives and
+     `(1 - sigmoid(y))^alpha` for negatives (the paper's beta is `--alpha` here).
+   - Defaults: drop_rate 0.2, num_gradual 30000, lr 0.001 (Adam), batch 1024,
+     10 epochs, factor 32, 1 negative per positive, top_k [50, 100], seed 2019.
+     Model selection by validation loss every `eval_freq` = 2000 iterations.
+   - Data format, integer ids from 0: `<name>.train.rating` and
+     `<name>.valid.rating` with lines `user<TAB>item<TAB>flag` (flag is their
+     false-positive label, used only for logging: write 1), and
+     `<name>.test.negative` with lines `user<TAB>item` (the test positives).
+     Ratings are not used: implicit feedback only.
+
+   Scale problem to handle and report: with about 100k interactions and batch
+   1024 there are roughly 200 iterations per epoch, so 10 epochs is about 2,000
+   iterations. With the default num_gradual = 30000 the drop rate would never
+   exceed about 1%, and the model would be evaluated at most once. Their Yelp run
+   has about 28k iterations in total, so num_gradual = 30000 means "ramp over the
+   whole run". Keep that proportion: search num_gradual over the same fractions of
+   the total iteration count as the paper's {1k, 5k, 10k, 20k, 30k} are of 30k,
+   search drop_rate in {0.05, 0.1, 0.2} and R-CE alpha in
+   {0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 1.0}, set `eval_freq` to once per epoch, and
+   choose the number of epochs on validation loss. Tune on validation data only.
+   Set top_k to [10, 20] to match our metrics. Record all of this.
+
+   Write `tce_official.py` in this repo (it may call their scripts as
+   subprocesses or import their modules from `external/`). It must:
+   a. export a dataset's split in their format: our training split, a validation
+      set held out from it (10% of each user's training interactions), and our
+      test interactions as the test positives;
+   b. as a FULL-DATA COMPETITOR, inside their code base, for GMF and NeuMF-end:
+      normal training (`--drop_rate 0`), T-CE and R-CE on 100% of the training
+      data; and normal training on the SC-Low, Random and `tce_selection` subsets
+      at 30% and 50%. Report Recall and NDCG at 10 and 20 and the gain of each
+      over normal training on all the data. Everything in this comparison is
+      trained and evaluated by their code, so the numbers are comparable with each
+      other and not with the RecBole tables;
+   c. as a SELECTION RULE: from the normally trained GMF, compute the CE loss of
+      every training interaction and write
+      `cache/external_scores/tce_official_<dataset>.csv` (`user_id, item_id,
+      score` with original ids, score = minus the loss). Then
+      `python run_baselines.py --external tce_official --baselines`. Report the
+      Spearman correlation between this score and our numpy `tce_selection`
+      score; if they agree, the official one is the baseline of record.
+   d. sanity check: reproduce one of their released logs (for example GMF with
+      T-CE on Yelp) and report their number and ours.
+
+   Optional, only if time allows: port the 10-line T-CE loss into RecBole's NeuMF
+   to also compare under our own training pipeline.
+   Evaluation caveat to report, not to fix: the paper measures gains on a CLEAN
+   test set, from which false-positive interactions (rating < 3, or dwell time
+   < 10 s) were removed. Our test set is leave-one-out over all interactions. For
+   the explicit datasets, additionally report every strategy on the subset of test
+   users whose held-out interaction has rating >= 3.
+2. DCF (He et al., "Double Correction Framework for Denoising Recommendation",
+   KDD 2024; code github.com/bruno686/DCF, stated requirements torch 1.8.1,
+   numpy 1.19.5). It is a sample-dropping method that extends T-CE: it judges a
+   sample by its loss over time and re-uses hard samples. Clone it into
+   `external/DCF/` (not into this repo), read its loss code, and implement it
+   inside RecBole next to T-CE if the loss is self-contained. If it depends on
+   their training loop, say so and instead run their pipeline on our splits
+   (their base model with and without DCF, and their base model on our SC-Low
+   subsets), reporting relative gains within their code base only.
+3. SVV at its own operating point. The paper (Sec. 5.1.4) fixes the pruning
+   ratio at k = 20% for every pruning strategy ("the base model parameters and
+   the data pruning ratio were kept constant across all methods"). The released
+   code implements this as: per user, remove as many interactions as noise items
+   were injected. So prune the lowest-valued 20% and keep 80%, then train with
+   our pipeline.
 
 Runs, per dataset and algorithm, same split and test set as `run_baselines.py`:
    a. normal training on 100% of the data (already produced: the `full` run);
-   b. T-CE on 100% of the data;
+   b. T-CE, R-CE and DCF on 100% of the data;
    c. SVV at its own pruning ratio;
    d. SC-Low at each sampling rate (already produced);
    e. T-CE trained on the SC-Low subset at 30% and 50% (do the two combine?).
@@ -227,11 +305,27 @@ Report in `BASELINES_RESULTS.md`, with outputs under
    - the SC-Low rate needed to match b (smallest rate whose median RPA is not
      below T-CE's), per algorithm;
    - training time of each option;
-   - the hyperparameters used for T-CE and SVV, and a sanity check that T-CE
+   - the hyperparameters used for T-CE, R-CE, DCF and SVV, and a sanity check that T-CE
      reproduces a gain over normal training on at least one dataset from its
      paper (or state that it does not on our data).
 Before the full run, test on one dataset and report the design back if anything
 in this section cannot be done as written.
+
+Baseline set and its precedent: the SVV paper (Table 2) compares data-pruning
+strategies Random, Pred (reconstruction error), Sim (item similarity), ADT-R,
+ADT-T and DCF. Ours now covers the same set: Random, `svd_residual` (role of
+Pred), `item_similarity` (Sim), R-CE, T-CE, DCF, plus SVV itself and the
+popularity, degree and temporal rules.
+
+Protocol precedent (SVV paper, Sec. 4.3 and 5): every baseline there, including
+ADT-T, ADT-R and DCF, is used as a DATA-PRUNING strategy: it ranks interactions,
+the bottom k = 20% are removed, and the same base model is retrained. That is our
+"selection rule" comparison. The paper also injects k% random non-interacted items
+per user and reports, per strategy, the share of injected noise found among the
+pruned interactions (its Table 3). Report the same table for every score we have
+(SC, the `selection_baselines.py` rules, `tce_official`, SVV) on all datasets: it
+needs no training. `local_trial.py` (added 2026-12-01) computes it together with
+an EASE-based check, without RecBole.
 
 ## Things to check and report (do not fix)
 
@@ -248,3 +342,10 @@ Reading `compute_difficult_ratings` in `run_experiments.py`:
    same pattern across `n_iterations` (its `df_random` is created before the loop).
    It only matters when `n_iterations > 1`. Report which value the Experiment 1
    metrics were computed with, if you can tell.
+
+3. Hold-out order. `temporal_holdout_split` does not sort by timestamp: it holds
+   out each user's LAST ROW of the dataframe. `preprocess_data_balanced` sorts by
+   user and timestamp at the start, but when the filtered data exceeds the target
+   it calls `df.sample(...)`, which shuffles the rows. For those datasets the
+   "temporal" leave-one-out is a random leave-one-out. Report, per dataset,
+   whether the held-out interaction is the user's most recent one.
