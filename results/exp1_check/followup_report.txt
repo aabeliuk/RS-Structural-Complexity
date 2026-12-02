@@ -1,0 +1,150 @@
+/home/aabeliuk/RS-Structural-Complexity/exp1_check2.py:59: DtypeWarning: Columns (1) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(glob.glob(os.path.join(d, '*.inter'))[0], sep='\t')
+1. Spearman of sample properties, version 2 best of models (n = 27)
+against                  RMSE_SC  d_spec    P@10 NDCG@10  MRR@10    R@10
+variable                                                                
+entropy_item_pop          +0.57*  -0.44*  -0.57*  -0.52*  -0.57*  -0.50*
+gini_item_pop             -0.55*  +0.45*  +0.60*  +0.53*  +0.61*  +0.42*
+mean_inter_per_user       -0.62*  +0.63*  +0.79*  +0.50*  +0.72*   +0.16
+mean_test_items_per_user  -0.59*  +0.60*  +0.78*  +0.50*  +0.72*   +0.17
+median_inter_per_user     -0.62*  +0.60*  +0.80*  +0.52*  +0.72*   +0.19
+n_items                    -0.01  -0.50*   -0.03   +0.05   +0.08   -0.05
+n_users                    +0.33  -0.53*  -0.49*   -0.19  -0.41*   +0.17
+
+1. Partial Spearman, version 2 best of models
+control                 a: mean inter/user        b: + sparsity
+metric  target  raw                                            
+RMSE_SC MRR@10  -0.57  -0.24 [-0.64,+0.11]  -0.23 [-0.66,+0.12]
+        NDCG@10 -0.42  -0.17 [-0.58,+0.24]  -0.16 [-0.62,+0.21]
+        P@10    -0.58  -0.20 [-0.66,+0.12]  -0.23 [-0.64,+0.08]
+        R@10    -0.42  -0.41 [-0.72,+0.05]  -0.42 [-0.74,+0.05]
+d_spec  MRR@10  +0.59  +0.26 [-0.10,+0.56]  +0.48 [-0.01,+0.77]
+        NDCG@10 +0.50  +0.28 [-0.06,+0.58]  +0.49 [+0.07,+0.75]
+        P@10    +0.71  +0.44 [+0.01,+0.70]  +0.52 [+0.01,+0.78]
+        R@10    +0.29  +0.24 [-0.10,+0.54]  +0.36 [-0.05,+0.69]
+
+1. Spearman of sample properties, version 3 LightGCN (n = 27)
+against                  RMSE_SC  d_spec    P@10 NDCG@10  MRR@10    R@10
+variable                                                                
+entropy_item_pop          +0.57*  -0.44*  -0.55*  -0.51*  -0.55*  -0.45*
+gini_item_pop             -0.55*  +0.45*  +0.58*  +0.52*  +0.58*   +0.38
+mean_inter_per_user       -0.62*  +0.63*  +0.80*  +0.54*  +0.72*   +0.20
+mean_test_items_per_user  -0.59*  +0.60*  +0.80*  +0.54*  +0.71*   +0.21
+median_inter_per_user     -0.62*  +0.60*  +0.81*  +0.55*  +0.71*   +0.22
+n_items                    -0.01  -0.50*   -0.01   +0.09   +0.10   -0.05
+n_users                    +0.33  -0.53*  -0.51*   -0.21  -0.40*   +0.13
+
+1. Partial Spearman, version 3 LightGCN
+control                 a: mean inter/user        b: + sparsity
+metric  target  raw                                            
+RMSE_SC MRR@10  -0.57  -0.24 [-0.63,+0.08]  -0.23 [-0.66,+0.13]
+        NDCG@10 -0.50  -0.25 [-0.61,+0.14]  -0.23 [-0.62,+0.15]
+        P@10    -0.59  -0.20 [-0.64,+0.10]  -0.22 [-0.65,+0.06]
+        R@10    -0.43  -0.39 [-0.71,+0.11]  -0.39 [-0.75,+0.10]
+d_spec  MRR@10  +0.57  +0.22 [-0.15,+0.56]  +0.48 [-0.02,+0.79]
+        NDCG@10 +0.46  +0.19 [-0.15,+0.53]  +0.47 [+0.02,+0.76]
+        P@10    +0.68  +0.39 [-0.00,+0.68]  +0.50 [-0.03,+0.78]
+        R@10    +0.29  +0.22 [-0.11,+0.55]  +0.35 [-0.07,+0.69]
+
+2. RMSE_SC: SD across the 3 samples of a dataset: median 0.0007, max 0.0054; ICC = 0.993; range of dataset means 0.633-0.727
+   cluster 0.69-0.72: 19 datasets, SD of dataset means inside 0.0065 (within-dataset SD median 0.0005)
+subset                      all 27 excluding RMSE_SC < 0.68  inside 0.69-0.72
+n                               27                       22                19
+metric  target                                                               
+RMSE_SC MRR@10    -0.57 (p=0.0018)          -0.48 (p=0.023)   -0.47 (p=0.043)
+        NDCG@10    -0.42 (p=0.028)          -0.41 (p=0.059)   -0.46 (p=0.049)
+        P@10      -0.58 (p=0.0014)          -0.46 (p=0.029)   -0.42 (p=0.074)
+        R@10       -0.42 (p=0.029)           -0.49 (p=0.02)   -0.56 (p=0.012)
+d_spec  MRR@10    +0.59 (p=0.0012)         +0.63 (p=0.0017)  +0.60 (p=0.0064)
+        NDCG@10   +0.50 (p=0.0073)         +0.63 (p=0.0019)  +0.60 (p=0.0066)
+        P@10     +0.71 (p=3.7e-05)        +0.71 (p=0.00023)  +0.65 (p=0.0024)
+        R@10        +0.29 (p=0.14)          +0.39 (p=0.072)    +0.34 (p=0.15)
+   datasets below 0.68: ml-1m 0.633, lastfm 0.638, yahoo-music 0.648, netflix 0.654, anime 0.671
+
+4. NDCG@10 (mean of samples): CDAE vs LightGCN
+Model                              CDAE  LightGCN  best_of_models  CDAE/LightGCN
+dataset                                                                         
+lastfm                           0.0200    0.3951          0.4840         0.0506
+GoodReads                        0.0206    0.3534          0.3546         0.0584
+anime                            0.0235    0.2926          0.3052         0.0804
+yahoo-music                      0.0425    0.5152          0.5569         0.0826
+Twitch-100k                      0.0391    0.4189          0.4227         0.0934
+pinterest                        0.0443    0.4259          0.4414         0.1039
+netflix                          0.0226    0.1897          0.2117         0.1192
+yelp2022                         0.0443    0.3403          0.3403         0.1301
+BeerAdvocate                     0.0318    0.2399          0.2516         0.1324
+ml-1m                            0.0226    0.1333          0.1571         0.1698
+Food                             0.0441    0.2254          0.2571         0.1955
+Behance                          0.0403    0.1813          0.2055         0.2223
+ModCloth                         0.0603    0.2697          0.2956         0.2236
+DianPing                         0.0407    0.1764          0.1764         0.2306
+book-crossing                    0.0432    0.1874          0.1874         0.2307
+Amazon_Movies_and_TV             0.0497    0.1783          0.1888         0.2787
+RateBeer                         0.1050    0.3499          0.3605         0.3000
+RentTheRunway                    0.0442    0.1317          0.1349         0.3356
+KDD2010-algebra2006_2007         0.1567    0.3363          0.3813         0.4659
+jester                           0.1392    0.2857          0.2884         0.4871
+epinions                         0.0442    0.0870          0.1121         0.5080
+Amazon_Grocery_and_Gourmet_Food  0.0445    0.0856          0.1723         0.5193
+Amazon_Digital_Music             0.0393    0.0724          0.0862         0.5428
+steam                            0.2585    0.3765          0.4055         0.6867
+Amazon_Health_and_Personal_Care  0.0362    0.0511          0.0540         0.7084
+douban                           0.1603    0.1639          0.2103         0.9784
+Amazon_Books                        NaN    0.0994          0.0994            NaN
+   CDAE below LightGCN on 26 of 26 datasets; median ratio 0.23
+
+5. Regime claims under each convention
+                                                                       0                                           1                                           2                                           3                             4                             5                             6                             7
+winner                        winner = best on mean NDCG@10 over samples  winner = best on mean NDCG@10 over samples  winner = best on mean NDCG@10 over samples  winner = best on mean NDCG@10 over samples  winner = majority of samples  winner = majority of samples  winner = majority of samples  winner = majority of samples
+low_rmse                                                       <= median                                   <= median                                    < median                                    < median                     <= median                     <= median                      < median                      < median
+high_dspec                                                      > median                                   >= median                                    > median                                   >= median                      > median                     >= median                      > median                     >= median
+n_regime1                                                              9                                          10                                           9                                          10                             9                            10                             9                            10
+n_regime2                                                              9                                           9                                          10                                          10                             9                             9                            10                            10
+n_regime3                                                              4                                           4                                           4                                           4                             4                             4                             4                             4
+n_regime4                                                              5                                           4                                           4                                           3                             5                             4                             4                             3
+r1_NeuMF                                                               7                                           7                                           7                                           7                             8                             8                             8                             8
+r1_DMF                                                                 1                                           1                                           1                                           1                             1                             1                             1                             1
+r1_NeuMF_DMF_elsewhere                                                 2                                           2                                           2                                           2                             2                             2                             2                             2
+r1_OR                                                               64.0                                        30.0                                        64.0                                        30.0                           inf                          67.5                           inf                          67.5
+r1_p                                                            0.000165                                    0.000746                                    0.000165                                    0.000746                      0.000012                      0.000106                      0.000012                      0.000106
+r1_OR_ran                                                           60.0                                        28.0                                        60.0                                        28.0                           inf                          63.0                           inf                          63.0
+r1_p_ran                                                        0.000234                                    0.001047                                    0.000234                                    0.001047                      0.000018                      0.000157                      0.000018                      0.000157
+r1_ran_in                                                              9                                          10                                           9                                          10                             9                            10                             9                            10
+r1_ran_out                                                            17                                          16                                          17                                          16                            17                            16                            17                            16
+r2_RecVAE_MultiDAE                                                     5                                           5                                           5                                           5                             5                             5                             5                             5
+r2_RecVAE_MultiDAE_elsewhere                                           3                                           3                                           3                                           3                             2                             2                             2                             2
+r2_OR                                                               6.25                                        6.25                                    4.666667                                    4.666667                          10.0                          10.0                           7.5                           7.5
+r2_p                                                            0.052397                                    0.052397                                     0.09099                                     0.09099                      0.023452                      0.023452                      0.042749                      0.042749
+r2_OR_ran                                                       5.416667                                    5.416667                                    5.416667                                    5.416667                          8.75                          8.75                          8.75                          8.75
+r2_p_ran                                                        0.075099                                    0.075099                                    0.075099                                    0.075099                      0.034325                      0.034325                      0.034325                      0.034325
+r2_ran_in                                                              9                                           9                                           9                                           9                             9                             9                             9                             9
+r2_ran_out                                                            16                                          16                                          16                                          16                            16                            16                            16                            16
+r2_LightGCN_DGCF                                                       3                                           3                                           4                                           4                             3                             3                             4                             4
+r4_LightGCN                                                            2                                           2                                           1                                           1                             3                             3                             2                             2
+r4_FISM                                                                0                                           0                                           0                                           0                             1                             1                             1                             1
+mean_ndcg_r1                                                    0.329993                                    0.341133                                    0.329993                                    0.341133                      0.329993                      0.341133                      0.329993                      0.341133
+mean_ndcg_r2                                                    0.152119                                    0.152119                                    0.146843                                    0.146843                      0.152119                      0.152119                      0.146843                      0.146843
+
+claims matched (of 11) per convention: best on mean NDCG@10 over samples / low <= median / high > median: 5, best on mean NDCG@10 over samples / low <= median / high >= median: 6, best on mean NDCG@10 over samples / low < median / high > median: 6, best on mean NDCG@10 over samples / low < median / high >= median: 8, majority of samples / low <= median / high > median: 5, majority of samples / low <= median / high >= median: 6, majority of samples / low < median / high > median: 8, majority of samples / low < median / high >= median: 10
+No convention reproduces every claim; closest (10/11) differs in (ours, paper): {'r1_NeuMF': (8, 7)}. Odds-ratio p values are one-sided Fisher (paper's regime-2 p = 0.043 is one-sided).
+Reproduced with: winner = majority of samples, low RMSE_SC < median, high d_spec >= median, medians over the 27 dataset means.
+
+5. Leave-one-dataset-out (medians recomputed):
+   r1_OR: min 60, median inf, max inf  (infinite in 14)
+   r1_p: min 3.2e-06, median 1.76e-05, max 0.000234
+   r1_OR_ran: min 56, median inf, max inf  (infinite in 14)
+   r2_OR: min 6, median 9.38, max 15
+   r2_p: min 0.0184, median 0.0283, max 0.0841
+   r2_OR_ran: min 7, median 8.12, max 17.5
+
+5. Medians moved by one dataset (threshold = the next lower / higher sorted value)
+ rmse_threshold_shift  dspec_threshold_shift  n_regime1  n_regime2  n_regime3  n_regime4  r1_NeuMF  r1_DMF  r1_NeuMF_DMF_elsewhere  r1_OR   r1_p  r2_RecVAE_MultiDAE  r2_RecVAE_MultiDAE_elsewhere   r2_OR   r2_p  r2_LightGCN_DGCF  r4_LightGCN  r4_FISM
+                   -1                     -1         11         11          4          1         8       1                       2   31.5 0.0005                   5                             2  5.8333 0.0711                 5            0        1
+                   -1                      0         10         11          4          2         8       1                       2   67.5 0.0001                   5                             2  5.8333 0.0711                 5            1        1
+                   -1                      1          9         11          4          3         8       1                       2    inf 0.0000                   5                             2  5.8333 0.0711                 5            1        1
+                    0                     -1         11         10          4          2         8       1                       2   31.5 0.0005                   5                             2  7.5000 0.0427                 4            1        1
+                    0                      0         10         10          4          3         8       1                       2   67.5 0.0001                   5                             2  7.5000 0.0427                 4            2        1
+                    0                      1          9         10          4          4         8       1                       2    inf 0.0000                   5                             2  7.5000 0.0427                 4            2        1
+                    1                     -1         11          9          4          3         8       1                       2   31.5 0.0005                   5                             2 10.0000 0.0235                 3            2        1
+                    1                      0         10          9          4          4         8       1                       2   67.5 0.0001                   5                             2 10.0000 0.0235                 3            3        1
+                    1                      1          9          9          4          5         8       1                       2    inf 0.0000                   5                             2 10.0000 0.0235                 3            3        1
