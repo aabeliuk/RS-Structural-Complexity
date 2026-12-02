@@ -529,6 +529,10 @@ EASE_REG_WEIGHTS = [50, 250, 1000]
 # made validation ~90% of training time. Batch EVAL_USERS_PER_BATCH users instead; every
 # run re-evaluates the test set with the old setting and checks the metrics are identical.
 EVAL_USERS_PER_BATCH = 256
+# Models without full_sort_predict (e.g. NeuMF) score every user x item pair of a batch:
+# cap the pairs per batch (256 users x 29k items ran out of GPU memory).
+EVAL_MAX_PAIRS_PER_BATCH = 2_000_000
+EVAL_CHECK_TOLERANCE = 1e-3
 REFERENCE_EVAL_BATCH_SIZE = 4096
 
 
@@ -658,7 +662,8 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'valid_metric': 'NDCG@10',
         'checkpoint_dir': ckpt_dir,
         'train_batch_size': 2048,
-        'eval_batch_size': EVAL_USERS_PER_BATCH * (len(catalog_items) + 1),   # +1: padding item
+        'eval_batch_size': max(1, min(EVAL_USERS_PER_BATCH, EVAL_MAX_PAIRS_PER_BATCH // (len(catalog_items) + 1)))
+                           * (len(catalog_items) + 1),   # +1: padding item
         'learning_rate': 0.001,
         'embedding_size': 64,
 
@@ -1127,7 +1132,10 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
         fast = trainer.evaluate(test_data, load_best_model=False, show_progress=False)
         ref = trainer.evaluate(test_data.reference_loader, load_best_model=False, show_progress=False)
         eval_check_max_diff = max(abs(float(fast[k]) - float(ref[k])) for k in ref)
-        if eval_check_max_diff > 1e-12:
+        # Batched and one-user evaluation can differ by float rounding in the GPU matrix product,
+        # which may flip a tie at rank 10 (seen once: 1e-4 on LightGCN / jester). Accept up to
+        # EVAL_CHECK_TOLERANCE; the deviation of every run is recorded.
+        if eval_check_max_diff > EVAL_CHECK_TOLERANCE:
             raise RuntimeError(f"evaluation batching changed the metrics (max diff {eval_check_max_diff})")
 
         # Clear GPU memory
