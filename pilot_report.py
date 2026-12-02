@@ -24,7 +24,8 @@ import pandas as pd
 
 from run_baselines import boot_ci_median, SC_LOW
 
-OUT = 'results/baselines/pilot/'
+import sys
+OUT = (sys.argv[1] if len(sys.argv) > 1 else 'results/baselines/pilot').rstrip('/') + '/'
 MAIN_ALGS = ['EASE', 'BPR']
 RANDOMS = ['random', 'random_s43', 'random_s44']
 NAMES = {'difficult_inverse': 'SC-Low', 'difficult': 'SC-High', 'random': 'Random',
@@ -32,9 +33,15 @@ NAMES = {'difficult_inverse': 'SC-Low', 'difficult': 'SC-High', 'random': 'Rando
          'popularity_head': 'Pop-head', 'popularity_tail': 'Pop-tail', 'degree': 'Degree',
          'item_similarity': 'Item-sim', 'svd_residual': 'SVD-resid', 'loss_pruning': 'Loss (BPR)',
          'tce_selection': 'T-CE select'}
-GROUPS = [('timestamped', lambda d: d.holdout_mode == 'temporal'),
+ALG_SETS = [('EASE', ['EASE']), ('BPR', ['BPR']), ('EASE+BPR', MAIN_ALGS)]
+INFORMATIVE = set()          # filled in main(): datasets whose best model >= 2x the best reference
+GROUPS = [('latest-interaction hold-out', lambda d: d.holdout_mode == 'temporal'),
           ('random hold-out', lambda d: d.holdout_mode == 'random'),
-          ('pooled', lambda d: d.holdout_mode.notna())]
+          ('pooled', lambda d: d.holdout_mode.notna()),
+          ('informative only', lambda d: d.dataset.isin(INFORMATIVE))]
+VARIANTS = {'sc_current': 'SC current (external path)', 'sc_seedavg': '(a) SC 3-seed average',
+            'sc_alpha0': '(b) SC alpha=0', 'sc_seedavg_alpha0': '(c) SC alpha=0, 3-seed avg'}
+NAMES.update(VARIANTS)
 
 
 def load():
@@ -61,48 +68,100 @@ def main():
     full = d[d.sampling_rate == 100].groupby(['dataset', 'algorithm']).ndcg.first().unstack()
     t1 = ref.loc[full.index, ['holdout_mode', 'explicit', 'users', 'catalog_items', 'interactions_per_user',
                               'density', 'ndcg10_random', 'ndcg10_most_pop']].join(full)
+    best_ref = t1[['ndcg10_random', 'ndcg10_most_pop']].max(axis=1)
+    t1['best_model_over_best_ref'] = t1[[a for a in MAIN_ALGS if a in t1]].max(axis=1) / best_ref
+    t1['informative'] = t1['best_model_over_best_ref'] >= 2
+    INFORMATIVE.update(t1.index[t1.informative])
     t1.to_csv(OUT + 'full_data_vs_references.csv')
     print('1. Full-data NDCG@10 beside the references\n' + t1.round(4).to_string() + '\n')
 
-    sub = d[(d.sampling_rate < 100) & d.algorithm.isin(MAIN_ALGS)]
+    sub = d[(d.sampling_rate < 100) & d.algorithm.isin(MAIN_ALGS) & ~d.strategy.isin(VARIANTS)]
+    variants = d[(d.sampling_rate < 100) & (d.algorithm == 'EASE')].copy()
 
     # 2. median RPA by strategy and rate
     rows = []
-    for gname, gsel in GROUPS:
-        g = sub[gsel(sub)]
-        for (s, r), x in g.groupby(['strategy', 'sampling_rate']):
-            v = x.rpa.to_numpy(float)
-            lo, hi = boot_ci_median(v, x.dataset.to_numpy(), rng)
-            rows.append(dict(group=gname, strategy=s, rate=r, median=np.nanmedian(v), lo=lo, hi=hi,
-                             n_datasets=x.dataset.nunique(), n=len(x)))
+    for aname, algs in ALG_SETS:
+        for gname, gsel in GROUPS:
+            g = sub[gsel(sub) & sub.algorithm.isin(algs)]
+            for (s, r), x in g.groupby(['strategy', 'sampling_rate']):
+                v = x.rpa.to_numpy(float)
+                lo, hi = boot_ci_median(v, x.dataset.to_numpy(), rng)
+                rows.append(dict(algorithms=aname, group=gname, strategy=s, rate=r, median=np.nanmedian(v),
+                                 lo=lo, hi=hi, n_datasets=x.dataset.nunique(), n=len(x)))
     t2 = pd.DataFrame(rows)
     t2.to_csv(OUT + 'median_rpa_by_rate.csv', index=False)
-    for gname, _ in GROUPS:
-        g = t2[t2.group == gname]
-        w = g.assign(cell=[fmt(a, b, c) for a, b, c in zip(g['median'], g.lo, g.hi)]).pivot(
-            index='strategy', columns='rate', values='cell')
-        w.index = [NAMES.get(i, i) for i in w.index]
-        print(f"2. Median NDCG@10 RPA (%) [95% CI over datasets], {gname}, EASE + BPR, "
-              f"{g.n_datasets.max()} datasets\n" + w.to_string() + '\n')
+    for aname, _ in ALG_SETS:
+        for gname, _ in GROUPS:
+            g = t2[(t2.group == gname) & (t2.algorithms == aname)]
+            if not len(g):
+                continue
+            w = g.assign(cell=[fmt(a, b, c) for a, b, c in zip(g['median'], g.lo, g.hi)]).pivot(
+                index='strategy', columns='rate', values='cell')
+            w.index = [NAMES.get(i, i) for i in w.index]
+            print(f"2. Median NDCG@10 RPA (%) [95% CI over datasets], {gname}, {aname}, "
+                  f"{g.n_datasets.max()} datasets\n" + w.to_string() + '\n')
 
     # 3. SC-Low minus each strategy
     rows = []
-    for gname, gsel in GROUPS:
-        g = sub[gsel(sub)]
+    for (aname, algs), (gname, gsel) in [(a, g) for a in ALG_SETS for g in GROUPS]:
+        g = sub[gsel(sub) & sub.algorithm.isin(algs)]
+        if not len(g):
+            continue
         wide = g.pivot_table(index=['dataset', 'algorithm', 'sampling_rate'], columns='strategy', values='rpa')
         for s in [c for c in wide.columns if c != SC_LOW]:
             pair = wide[[SC_LOW, s]].dropna()
             diff = (pair[SC_LOW] - pair[s]).to_numpy()
             lo, hi = boot_ci_median(diff, pair.index.get_level_values('dataset').to_numpy(), rng)
-            rows.append(dict(group=gname, versus=NAMES.get(s, s), median_diff=np.median(diff), lo=lo, hi=hi,
+            rows.append(dict(algorithms=aname, group=gname, versus=NAMES.get(s, s), median_diff=np.median(diff), lo=lo, hi=hi,
                              win_rate=(diff > 0).mean(), n_pairs=len(pair),
                              n_datasets=pair.index.get_level_values('dataset').nunique()))
     t3 = pd.DataFrame(rows)
     t3.to_csv(OUT + 'sc_low_vs_strategies.csv', index=False)
-    for gname, _ in GROUPS:
-        g = t3[t3.group == gname].drop(columns='group')
-        print(f"3. SC-Low minus strategy (NDCG@10 RPA, rates 10-90 pooled; positive = SC-Low better), {gname}\n"
-              + g.round(3).to_string(index=False) + '\n')
+    for aname, _ in ALG_SETS:
+        for gname, _ in GROUPS:
+            g = t3[(t3.group == gname) & (t3.algorithms == aname)].drop(columns=['group', 'algorithms'])
+            if not len(g):
+                continue
+            print(f"3. SC-Low minus strategy (NDCG@10 RPA, rates 10-90 pooled; positive = SC-Low better), "
+                  f"{gname}, {aname}\n" + g.round(3).to_string(index=False) + '\n')
+
+    # 5. SC variants (EASE only). On implicit datasets alpha is already 0: (b) = current, (c) = (a).
+    if variants.strategy.isin(VARIANTS).any():
+        v = variants.copy()
+        implicit = ref.index[~ref.explicit]
+        for target, source in [('sc_alpha0', SC_LOW), ('sc_seedavg_alpha0', 'sc_seedavg')]:
+            fill = v[v.dataset.isin(implicit) & (v.strategy == source)].assign(strategy=target)
+            have = set(zip(v.dataset, v.strategy))
+            fill = fill[[(a, target) not in have for a in fill.dataset]]
+            v = pd.concat([v, fill], ignore_index=True)
+        wide = v.pivot_table(index=['dataset', 'sampling_rate'], columns='strategy', values='rpa')
+        rows = []
+        for gname, gsel in GROUPS:
+            ds_in = set(v[gsel(v)].dataset)
+            w = wide[wide.index.get_level_values('dataset').isin(ds_in)]
+            for var in VARIANTS:
+                if var not in w:
+                    continue
+                for ref_s in [SC_LOW, 'random', 'random_s43', 'random_s44', 'svd_residual']:
+                    pair = w[[var, ref_s]].dropna()
+                    if not len(pair):
+                        continue
+                    diff = (pair[var] - pair[ref_s]).to_numpy()
+                    lo, hi = boot_ci_median(diff, pair.index.get_level_values('dataset').to_numpy(), rng)
+                    rows.append(dict(group=gname, variant=VARIANTS[var], versus=NAMES[ref_s],
+                                     median_diff=np.median(diff), lo=lo, hi=hi, win_rate=(diff > 0).mean(),
+                                     n_pairs=len(pair), n_datasets=pair.index.get_level_values('dataset').nunique()))
+        t5 = pd.DataFrame(rows)
+        t5.to_csv(OUT + 'sc_variants.csv', index=False)
+        med = v[v.strategy.isin(list(VARIANTS) + [SC_LOW, 'random', 'svd_residual'])].groupby(
+            ['strategy', 'sampling_rate']).rpa.median().unstack().round(1)
+        med.index = [NAMES.get(i, i) for i in med.index]
+        print('5. SC variants, EASE: median NDCG@10 RPA (%) by rate, all pilot datasets\n' + med.to_string() + '\n')
+        for gname, _ in GROUPS:
+            g = t5[t5.group == gname].drop(columns='group')
+            if len(g):
+                print(f"5. SC variant minus strategy (EASE, NDCG@10 RPA, rates pooled), {gname}\n"
+                      + g.round(3).to_string(index=False) + '\n')
 
     # 4. noise floor
     r = sub[sub.strategy.isin(RANDOMS)].pivot_table(

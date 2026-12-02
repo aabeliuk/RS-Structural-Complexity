@@ -524,6 +524,12 @@ def build_test_dataloader_from_df(test_df, dataset, config):
 
 
 EASE_REG_WEIGHTS = [50, 250, 1000]
+# Full-ranking evaluation batches eval_batch_size // n_items users. With the old fixed
+# eval_batch_size of 4096 and catalogs above 4096 items that is one user per batch, which
+# made validation ~90% of training time. Batch EVAL_USERS_PER_BATCH users instead; every
+# run re-evaluates the test set with the old setting and checks the metrics are identical.
+EVAL_USERS_PER_BATCH = 256
+REFERENCE_EVAL_BATCH_SIZE = 4096
 
 
 def eval_catalog(catalog_df, global_test_df, valid_df=None):
@@ -596,7 +602,8 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
     # -----------------------------------------------------------
     # 2.1 Save train / valid / test and the item catalog as benchmark files
     # -----------------------------------------------------------
-    tmp_dataset = "temp_train"
+    # RS_TMP_DATASET / RS_GPU_ID let several processes run side by side (own files, own GPU)
+    tmp_dataset = os.environ.get('RS_TMP_DATASET', 'temp_train')
     dataset_dir = os.path.join('dataset', tmp_dataset)
     os.makedirs(dataset_dir, exist_ok=True)
     for stale in os.listdir(dataset_dir):          # the old single-file format must not be picked up
@@ -646,7 +653,7 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         'valid_metric': 'NDCG@10',
         'checkpoint_dir': ckpt_dir,
         'train_batch_size': 2048,
-        'eval_batch_size': 4096,
+        'eval_batch_size': EVAL_USERS_PER_BATCH * (len(catalog_items) + 1),   # +1: padding item
         'learning_rate': 0.001,
         'embedding_size': 64,
 
@@ -655,6 +662,7 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
 
         'seed': CONFIG['random_seed'] if seed is None else seed,
         'reproducibility': True,
+        'gpu_id': os.environ.get('RS_GPU_ID', '0'),
 
         'save_dataset': False,
         'save_dataloaders': False,
@@ -687,6 +695,12 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
             f"training rows {len(train_data.dataset.inter_feat)} != sample rows {len(train_df)}"
         assert len(valid_data.dataset.inter_feat) == len(valid_df)
         assert train_data._sampler is None or train_data._sampler.phase == 'train'
+        # reference test loader with the previous batching, for the per-run equality check
+        fast_ebs = config['eval_batch_size']
+        config['eval_batch_size'] = REFERENCE_EVAL_BATCH_SIZE
+        test_data.reference_loader = FullSortEvalDataLoader(config, test_data._dataset, test_data._sampler,
+                                                            shuffle=False)
+        config['eval_batch_size'] = fast_ebs
 
         model_class = get_model(model_type)
         trainer_class = get_trainer(config['MODEL_TYPE'], model_type)
@@ -1093,6 +1107,12 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
         precision, ndcg, mrr, recall = evaluate_model(
             model, config, trainer, test_data, k=CONFIG['eval_k']
         )
+        # Batching must not change any metric: re-evaluate with the previous batching
+        fast = trainer.evaluate(test_data, load_best_model=False, show_progress=False)
+        ref = trainer.evaluate(test_data.reference_loader, load_best_model=False, show_progress=False)
+        eval_check_max_diff = max(abs(float(fast[k]) - float(ref[k])) for k in ref)
+        if eval_check_max_diff > 1e-12:
+            raise RuntimeError(f"evaluation batching changed the metrics (max diff {eval_check_max_diff})")
 
         # Clear GPU memory
         del model, trainer
@@ -1118,6 +1138,8 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'n_test_pairs_in_sample': int(pd.MultiIndex.from_frame(test_df[['user_id', 'item_id']]).isin(
                 pd.MultiIndex.from_frame(train_sample_df[['user_id', 'item_id']])).sum()),
             'train_seed': config['seed'],
+            'eval_batch_users': config['eval_batch_size'] // (len(catalog_items) + 1),
+            'eval_check_max_diff': eval_check_max_diff,
             **info,
             'status': 'success'
         }
