@@ -1,0 +1,89 @@
+A. Coverage (samples with test results, per dataset x model)
+Model                            BPR  CDAE  DGCF  DMF  FISM  LightGCN  MultiDAE  NeuMF  RecVAE  SGL
+dataset                                                                                            
+Amazon_Books                       3     0     0    0     0         3         0      0       0    0
+Amazon_Digital_Music               0     3     3    3     3         3         3      3       3    3
+Amazon_Grocery_and_Gourmet_Food    0     3     3    3     3         3         3      3       3    3
+Amazon_Health_and_Personal_Care    0     3     3    3     3         3         3      3       3    3
+Amazon_Movies_and_TV               0     3     3    3     3         3         3      3       3    3
+BeerAdvocate                       0     3     3    3     3         3         3      3       3    3
+Behance                            0     3     3    3     3         3         3      3       3    3
+DianPing                           0     3     3    3     3         3         3      3       3    3
+Food                               0     3     3    3     3         3         3      3       3    3
+GoodReads                          0     3     3    3     0         3         3      3       2    3
+KDD2010-algebra2006_2007           0     3     0    3     0         3         3      3       3    3
+ModCloth                           0     3     0    3     3         3         3      3       3    3
+RateBeer                           0     3     3    3     0         3         3      3       3    3
+RentTheRunway                      0     3     3    3     3         3         3      3       3    3
+Twitch-100k                        0     3     3    3     3         3         3      3       3    3
+anime                              0     3     3    3     3         3         3      3       3    3
+book-crossing                      0     3     3    3     3         3         3      3       3    3
+douban                             0     3     0    3     3         3         3      3       3    3
+epinions                           0     3     3    3     3         3         3      3       3    3
+jester                             0     3     0    3     3         3         3      3       3    3
+lastfm                             0     3     3    3     3         3         3      3       3    3
+ml-1m                              0     3     3    3     3         3         3      3       3    3
+netflix                            0     3     3    3     3         3         3      3       3    3
+pinterest                          0     3     3    3     3         3         3      3       3    3
+steam                              0     3     3    3     3         3         3      3       3    3
+yahoo-music                        0     3     3    3     3         3         3      3       3    3
+yelp2022                           0     3     0    3     0         3         0      3       0    0
+
+          datasets_all_3_samples  datasets_some  datasets_none
+Model                                                         
+LightGCN                      27              0              0
+CDAE                          26              0              1
+DMF                           26              0              1
+NeuMF                         26              0              1
+MultiDAE                      25              0              2
+SGL                           25              0              2
+RecVAE                        24              1              2
+FISM                          22              0              5
+DGCF                          21              0              6
+BPR                            1              0             26
+
+C1 reproduces the paper (RMSE_SC and d_spec rows, rounded to 2 decimals).
+version 3 models (widest coverage, all 3 samples): ['LightGCN', 'CDAE', 'DMF']
+  LightGCN: n = 27 datasets: ['Amazon_Books', 'Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_Food', 'Amazon_Health_and_Personal_Care', 'Amazon_Movies_and_TV', 'BeerAdvocate', 'Behance', 'DianPing', 'Food', 'GoodReads', 'KDD2010-algebra2006_2007', 'ModCloth', 'RateBeer', 'RentTheRunway', 'Twitch-100k', 'anime', 'book-crossing', 'douban', 'epinions', 'jester', 'lastfm', 'ml-1m', 'netflix', 'pinterest', 'steam', 'yahoo-music', 'yelp2022']
+  CDAE: n = 26 datasets: ['Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_Food', 'Amazon_Health_and_Personal_Care', 'Amazon_Movies_and_TV', 'BeerAdvocate', 'Behance', 'DianPing', 'Food', 'GoodReads', 'KDD2010-algebra2006_2007', 'ModCloth', 'RateBeer', 'RentTheRunway', 'Twitch-100k', 'anime', 'book-crossing', 'douban', 'epinions', 'jester', 'lastfm', 'ml-1m', 'netflix', 'pinterest', 'steam', 'yahoo-music', 'yelp2022']
+  DMF: n = 26 datasets: ['Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_Food', 'Amazon_Health_and_Personal_Care', 'Amazon_Movies_and_TV', 'BeerAdvocate', 'Behance', 'DianPing', 'Food', 'GoodReads', 'KDD2010-algebra2006_2007', 'ModCloth', 'RateBeer', 'RentTheRunway', 'Twitch-100k', 'anime', 'book-crossing', 'douban', 'epinions', 'jester', 'lastfm', 'ml-1m', 'netflix', 'pinterest', 'steam', 'yahoo-music', 'yelp2022']
+version 4 common set: models ['CDAE', 'DMF', 'LightGCN', 'NeuMF']; 26 datasets: ['Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_Food', 'Amazon_Health_and_Personal_Care', 'Amazon_Movies_and_TV', 'BeerAdvocate', 'Behance', 'DianPing', 'Food', 'GoodReads', 'KDD2010-algebra2006_2007', 'ModCloth', 'RateBeer', 'RentTheRunway', 'Twitch-100k', 'anime', 'book-crossing', 'douban', 'epinions', 'jester', 'lastfm', 'ml-1m', 'netflix', 'pinterest', 'steam', 'yahoo-music', 'yelp2022']
+
+C. Table 1, four versions (Spearman rho; * p < 0.05 unadjusted)
+version           1 paper (81 samples, best of models) 2 per dataset (n=27, best of models) 3 fixed model CDAE (n=26) 3 fixed model DMF (n=26) 3 fixed model LightGCN (n=27) 4 common set (n=26)
+metric    target                                                                                                                                                                                
+RMSE_SC   MRR@10                                -0.59*                               -0.57*                     -0.10                   -0.55*                        -0.57*              -0.59*
+          NDCG@10                               -0.46*                               -0.42*                    +0.50*                   -0.41*                        -0.50*              -0.46*
+          P@10                                  -0.62*                               -0.58*                     -0.08                   -0.54*                        -0.59*              -0.61*
+          R@10                                  -0.43*                               -0.42*                    +0.47*                    -0.35                        -0.43*              -0.45*
+SVD RMSE  MRR@10                                -0.33*                                -0.35                    -0.47*                   -0.56*                         -0.34               -0.31
+          NDCG@10                               -0.23*                                -0.23                     -0.03                   -0.51*                         -0.20               -0.19
+          P@10                                  -0.48*                               -0.49*                    -0.50*                   -0.67*                        -0.49*              -0.48*
+          R@10                                   -0.07                                -0.06                     +0.16                    -0.36                         -0.08               -0.06
+d_spec    MRR@10                                +0.58*                               +0.59*                    +0.66*                   +0.60*                        +0.57*              +0.52*
+          NDCG@10                               +0.51*                               +0.50*                     +0.08                   +0.52*                        +0.46*              +0.43*
+          P@10                                  +0.71*                               +0.71*                    +0.63*                   +0.75*                        +0.68*              +0.67*
+          R@10                                  +0.31*                                +0.29                     -0.17                    +0.37                         +0.29               +0.26
+eff. rank MRR@10                                -0.41*                               -0.41*                    -0.51*                   -0.58*                        -0.39*               -0.36
+          NDCG@10                               -0.31*                                -0.28                     +0.11                   -0.51*                         -0.25               -0.25
+          P@10                                  -0.55*                               -0.52*                    -0.50*                   -0.70*                        -0.51*              -0.52*
+          R@10                                  -0.23*                                -0.18                     +0.24                   -0.40*                         -0.16               -0.18
+sparsity  MRR@10                                -0.35*                                -0.37                    -0.41*                   -0.44*                         -0.34               -0.30
+          NDCG@10                               -0.26*                                -0.25                     +0.10                    -0.34                         -0.21               -0.18
+          P@10                                  -0.53*                               -0.53*                    -0.40*                   -0.62*                        -0.50*              -0.49*
+          R@10                                   -0.12                                -0.10                     +0.29                    -0.25                         -0.10               -0.06
+
+D. Wins (NDCG@10, majority of samples) vs datasets where the model ran
+   model       regime  wins_in_regime  datasets_in_regime  ran_in_regime  wins_outside  ran_outside  odds_ratio_ran_only  fisher_p  odds_ratio_all_datasets
+     BPR all datasets               0                  27              1             0            0                  NaN       NaN                      NaN
+    CDAE all datasets               0                  27             26             0            0                  NaN       NaN                      NaN
+    DGCF all datasets               2                  27             21             0            0                  NaN       NaN                      NaN
+     DMF all datasets               2                  27             26             0            0                  NaN       NaN                      NaN
+    FISM all datasets               1                  27             22             0            0                  NaN       NaN                      NaN
+LightGCN all datasets               5                  27             27             0            0                  NaN       NaN                      NaN
+MultiDAE all datasets               3                  27             25             0            0                  NaN       NaN                      NaN
+   NeuMF all datasets               9                  27             26             0            0                  NaN       NaN                      NaN
+  RecVAE all datasets               4                  27             25             0            0                  NaN       NaN                      NaN
+     SGL all datasets               1                  27             25             0            0                  NaN       NaN                      NaN
+
+wrote plots/exp1_check_figure1_v2.*, plots/exp1_check_figure1_v3_<model>.*

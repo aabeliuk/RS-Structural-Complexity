@@ -1,0 +1,11 @@
+Model,datasets_all_3_samples,datasets_some,datasets_none
+LightGCN,27,0,0
+CDAE,26,0,1
+DMF,26,0,1
+NeuMF,26,0,1
+MultiDAE,25,0,2
+SGL,25,0,2
+RecVAE,24,1,2
+FISM,22,0,5
+DGCF,21,0,6
+BPR,1,0,26

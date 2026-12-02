@@ -1,0 +1,51 @@
+model,regime,wins_in_regime,datasets_in_regime,ran_in_regime,wins_outside,ran_outside,odds_ratio_ran_only,fisher_p,odds_ratio_all_datasets
+BPR,all datasets,0,27,1,0,0,,,
+BPR,RMSE_SC above median,0,13,0,0,1,,,
+BPR,d_spec above median,0,13,0,0,1,,,
+BPR,RMSE_SC at or below median,0,14,1,0,0,,,
+BPR,d_spec at or below median,0,14,1,0,0,,,
+CDAE,all datasets,0,27,26,0,0,,,
+CDAE,RMSE_SC above median,0,13,13,0,13,,1.0,
+CDAE,d_spec above median,0,13,13,0,13,,1.0,
+CDAE,RMSE_SC at or below median,0,14,13,0,13,,1.0,
+CDAE,d_spec at or below median,0,14,13,0,13,,1.0,
+DGCF,all datasets,2,27,21,0,0,,,
+DGCF,RMSE_SC above median,1,13,10,1,11,1.1111111111111112,1.0,1.0833333333333333
+DGCF,d_spec above median,0,13,9,2,12,0.0,0.48571428571428577,0.0
+DGCF,RMSE_SC at or below median,1,14,11,1,10,0.9,1.0,0.9230769230769231
+DGCF,d_spec at or below median,2,14,12,0,9,inf,0.4857142857142858,inf
+DMF,all datasets,2,27,26,0,0,,,
+DMF,RMSE_SC above median,1,13,13,1,13,1.0,1.0,1.0833333333333333
+DMF,d_spec above median,1,13,13,1,13,1.0,1.0,1.0833333333333333
+DMF,RMSE_SC at or below median,1,14,13,1,13,1.0,1.0,0.9230769230769231
+DMF,d_spec at or below median,1,14,13,1,13,1.0,1.0,0.9230769230769231
+FISM,all datasets,1,27,22,0,0,,,
+FISM,RMSE_SC above median,0,13,12,1,10,0.0,0.45454545454545464,0.0
+FISM,d_spec above median,0,13,10,1,12,0.0,1.0,0.0
+FISM,RMSE_SC at or below median,1,14,10,0,12,inf,0.4545454545454546,inf
+FISM,d_spec at or below median,1,14,12,0,10,inf,1.0,inf
+LightGCN,all datasets,5,27,27,0,0,,,
+LightGCN,RMSE_SC above median,2,13,13,3,14,0.6666666666666666,1.0,0.6666666666666666
+LightGCN,d_spec above median,0,13,13,5,14,0.0,0.040740740740740744,0.0
+LightGCN,RMSE_SC at or below median,3,14,14,2,13,1.5,1.0,1.5
+LightGCN,d_spec at or below median,5,14,14,0,13,inf,0.040740740740740744,inf
+MultiDAE,all datasets,3,27,25,0,0,,,
+MultiDAE,RMSE_SC above median,3,13,13,0,12,inf,0.22,inf
+MultiDAE,d_spec above median,1,13,13,2,12,0.4166666666666667,0.5930434782608696,0.5
+MultiDAE,RMSE_SC at or below median,0,14,12,3,13,0.0,0.22,0.0
+MultiDAE,d_spec at or below median,2,14,12,1,13,2.4,0.5930434782608696,2.0
+NeuMF,all datasets,9,27,26,0,0,,,
+NeuMF,RMSE_SC above median,1,13,13,8,13,0.052083333333333336,0.011167048054919908,0.0625
+NeuMF,d_spec above median,9,13,13,0,13,inf,0.0004576659038901601,inf
+NeuMF,RMSE_SC at or below median,8,14,13,1,13,19.2,0.011167048054919908,16.0
+NeuMF,d_spec at or below median,0,14,13,9,13,0.0,0.0004576659038901601,0.0
+RecVAE,all datasets,4,27,25,0,0,,,
+RecVAE,RMSE_SC above median,4,13,13,0,12,inf,0.09565217391304347,inf
+RecVAE,d_spec above median,1,13,13,3,12,0.25,0.3217391304347826,0.3055555555555556
+RecVAE,RMSE_SC at or below median,0,14,12,4,13,0.0,0.09565217391304345,0.0
+RecVAE,d_spec at or below median,3,14,12,1,13,4.0,0.3217391304347825,3.272727272727273
+SGL,all datasets,1,27,25,0,0,,,
+SGL,RMSE_SC above median,1,13,13,0,12,inf,1.0,inf
+SGL,d_spec above median,1,13,13,0,12,inf,1.0,inf
+SGL,RMSE_SC at or below median,0,14,12,1,13,0.0,1.0,0.0
+SGL,d_spec at or below median,0,14,12,1,13,0.0,1.0,0.0
