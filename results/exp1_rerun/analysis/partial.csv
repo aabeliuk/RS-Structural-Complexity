@@ -1,0 +1,721 @@
+version,metric,target,control,n,rho,partial_rho,ci_low,ci_high
+best-of (validation) | all,RMSE_SC raw (binary),P@10,mean inter/user,27,-0.3217829376522414,0.054928313511094,-0.4590246969013735,0.41042112228436745
+best-of (validation) | all,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,27,-0.3217829376522414,-0.09194934022941793,-0.6068983792073558,0.34965460379429847
+best-of (validation) | all,RMSE_SC raw (binary),NDCG@10,mean inter/user,27,-0.2026862026862027,0.051180592362260545,-0.4722208439061712,0.4109294054348353
+best-of (validation) | all,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,27,-0.2026862026862027,-0.09916203919751176,-0.6171750196362196,0.36136913706062246
+best-of (validation) | all,RMSE_SC raw (binary),MRR@10,mean inter/user,27,-0.29181929181929184,0.06564342890170709,-0.46940134400460637,0.3869072939823174
+best-of (validation) | all,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,27,-0.29181929181929184,-0.07712010077683704,-0.6025156405868732,0.34475636299069773
+best-of (validation) | all,RMSE_SC raw (binary),R@10,mean inter/user,27,-0.2313797313797314,-0.07095617109480963,-0.53198205274972,0.285985115215959
+best-of (validation) | all,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,27,-0.2313797313797314,-0.281918585889539,-0.6517248652739764,0.16785043096804786
+best-of (validation) | all,RMSE_SC norm (binary),P@10,mean inter/user,27,0.683559769832418,0.5818016854705701,0.13877211048352986,0.8429101971622975
+best-of (validation) | all,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,27,0.683559769832418,0.020612601653073766,-0.3766904026572117,0.565445547173089
+best-of (validation) | all,RMSE_SC norm (binary),NDCG@10,mean inter/user,27,0.6404151404151404,0.576174004230801,0.09544908813942803,0.8499028274963318
+best-of (validation) | all,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,27,0.6404151404151404,-0.00018910801646799567,-0.36290676582117687,0.5361363812351225
+best-of (validation) | all,RMSE_SC norm (binary),MRR@10,mean inter/user,27,0.6782661782661782,0.5822062976395469,0.11664949280667587,0.8416040322824292
+best-of (validation) | all,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,27,0.6782661782661782,0.015754396380832914,-0.38409706219919604,0.5918340517572175
+best-of (validation) | all,RMSE_SC norm (binary),R@10,mean inter/user,27,0.590964590964591,0.5478076319358675,0.04553483621994192,0.8236247537932747
+best-of (validation) | all,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,27,0.590964590964591,-0.06568030442218538,-0.4230879615553197,0.4863884048573634
+best-of (validation) | all,d_spec (binary),P@10,mean inter/user,27,0.8001831874634959,0.7192238911029355,0.36289604040499973,0.856397852312808
+best-of (validation) | all,d_spec (binary),P@10,mean inter/user + sparsity,27,0.8001831874634959,0.39554036768272327,-0.10213989178405271,0.7131321126348503
+best-of (validation) | all,d_spec (binary),NDCG@10,mean inter/user,27,0.7637362637362637,0.7321051810534329,0.41760688292677056,0.8589493584686758
+best-of (validation) | all,d_spec (binary),NDCG@10,mean inter/user + sparsity,27,0.7637362637362637,0.4195908608212498,-0.0031971358355175326,0.7305376671502812
+best-of (validation) | all,d_spec (binary),MRR@10,mean inter/user,27,0.7826617826617827,0.704473832546672,0.3864283525500606,0.8449763196842583
+best-of (validation) | all,d_spec (binary),MRR@10,mean inter/user + sparsity,27,0.7826617826617827,0.360600395230128,-0.1215998184501484,0.6876074693430605
+best-of (validation) | all,d_spec (binary),R@10,mean inter/user,27,0.7301587301587301,0.727425002570218,0.418416798273182,0.8540046611492638
+best-of (validation) | all,d_spec (binary),R@10,mean inter/user + sparsity,27,0.7301587301587301,0.41028431796289766,-0.03508231968152605,0.731089435229281
+best-of (validation) | all,RMSE_SC raw (ratings),P@10,mean inter/user,16,0.023529411764705882,0.02851040017442893,-0.5649967335214501,0.807025597122297
+best-of (validation) | all,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,16,0.023529411764705882,0.35430131365579964,-0.19433348559809777,0.8661966948882485
+best-of (validation) | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user,16,0.0029411764705882353,0.003115038072851042,-0.6056346535865917,0.7064909588145533
+best-of (validation) | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,16,0.0029411764705882353,0.28079110548010544,-0.31577206236500865,0.8048123058816572
+best-of (validation) | all,RMSE_SC raw (ratings),MRR@10,mean inter/user,16,0.03529411764705882,0.04266196462924105,-0.5193736332051536,0.8308336339914132
+best-of (validation) | all,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,16,0.03529411764705882,0.36826949479695736,-0.17889498566531623,0.8773681864079914
+best-of (validation) | all,RMSE_SC raw (ratings),R@10,mean inter/user,16,0.03529411764705882,0.03726079232237774,-0.5828428390500867,0.7624946025540682
+best-of (validation) | all,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,16,0.03529411764705882,0.34080766706440235,-0.28413285150776296,0.8080597643877976
+best-of (validation) | all,RMSE_SC norm (ratings),P@10,mean inter/user,16,0.8470588235294119,0.7924678345257202,-0.018130669463947313,0.9792039451421579
+best-of (validation) | all,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,16,0.8470588235294119,0.4724941459180082,-0.1806990581140461,0.9460638789660881
+best-of (validation) | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user,16,0.711764705882353,0.6686972356697277,-0.2580517523539418,0.9464987892868739
+best-of (validation) | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,16,0.711764705882353,0.21829607762949843,-0.49631283640649065,0.8826777269861535
+best-of (validation) | all,RMSE_SC norm (ratings),MRR@10,mean inter/user,16,0.8382352941176471,0.7803078474230127,-0.055056326795717266,0.9739442282049909
+best-of (validation) | all,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,16,0.8382352941176471,0.4514840576832159,-0.2248230005139162,0.9348695100999548
+best-of (validation) | all,RMSE_SC norm (ratings),R@10,mean inter/user,16,0.6970588235294117,0.6539857599698008,-0.25409077262616836,0.9445359119419413
+best-of (validation) | all,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,16,0.6970588235294117,0.16455679027225528,-0.46553514969184784,0.8469445506326213
+best-of (validation) | all,d_spec (ratings),P@10,mean inter/user,16,0.8176470588235294,0.7285463879867371,0.18311634747172686,0.9712442347143112
+best-of (validation) | all,d_spec (ratings),P@10,mean inter/user + sparsity,16,0.8176470588235294,0.7208606790762002,0.15700182027925977,0.9640999793648649
+best-of (validation) | all,d_spec (ratings),NDCG@10,mean inter/user,16,0.6823529411764706,0.6390601616751082,0.01131876221105827,0.9748129073601447
+best-of (validation) | all,d_spec (ratings),NDCG@10,mean inter/user + sparsity,16,0.6823529411764706,0.5618245966492708,-0.14264204631194327,0.9796866717516134
+best-of (validation) | all,d_spec (ratings),MRR@10,mean inter/user,16,0.8205882352941177,0.7337008792475691,0.20345560615474384,0.9772579000580313
+best-of (validation) | all,d_spec (ratings),MRR@10,mean inter/user + sparsity,16,0.8205882352941177,0.7244816189671821,0.24520005077009643,0.9671932076160615
+best-of (validation) | all,d_spec (ratings),R@10,mean inter/user,16,0.6764705882352942,0.6360482376357596,-0.031648883435045974,0.9672326748635367
+best-of (validation) | all,d_spec (ratings),R@10,mean inter/user + sparsity,16,0.6764705882352942,0.5595747085042424,-0.12668231978629862,0.9722857626997405
+best-of (validation) | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user,20,-0.26616541353383455,0.08757871469710048,-0.5158800372657687,0.4511668819602997
+best-of (validation) | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,20,-0.26616541353383455,0.2532072830533183,-0.4652801272595655,0.654533696915066
+best-of (validation) | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user,20,-0.21353383458646616,0.03016625323527438,-0.5907591967395665,0.44616657399060755
+best-of (validation) | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,20,-0.21353383458646616,0.1488158387150932,-0.5583610156728877,0.5523634141520929
+best-of (validation) | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user,20,-0.2556390977443609,0.08610707158328554,-0.521589647695025,0.4432812962452975
+best-of (validation) | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,20,-0.2556390977443609,0.24737481638090258,-0.4482791959027261,0.6469492260843727
+best-of (validation) | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user,20,-0.2902255639097744,-0.155236843747853,-0.635806483498378,0.22107446382973825
+best-of (validation) | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,20,-0.2902255639097744,-0.16037245383032178,-0.6889872523580265,0.32895557008163434
+best-of (validation) | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user,20,0.8180451127819548,0.7265867135416835,0.015826592822854542,0.9440884937820934
+best-of (validation) | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,20,0.8180451127819548,0.3056774435591176,-0.19063514469304735,0.8513915406208505
+best-of (validation) | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user,20,0.7368421052631579,0.6879814011445251,0.00960690545035844,0.9181643747573589
+best-of (validation) | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,20,0.7368421052631579,0.22160606731292448,-0.22654856026617587,0.7641894247923446
+best-of (validation) | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user,20,0.7894736842105263,0.6905793711037997,-0.03672163219539849,0.9357202548093726
+best-of (validation) | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,20,0.7894736842105263,0.21886884970044054,-0.3158605132405977,0.8364247257787376
+best-of (validation) | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user,20,0.6586466165413534,0.6508299634481207,-0.035069541666644055,0.8770736160110879
+best-of (validation) | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,20,0.6586466165413534,0.14303899910487666,-0.33263057425220294,0.7137829184186157
+best-of (validation) | without below-budget,d_spec (binary),P@10,mean inter/user,20,0.7714285714285714,0.6825992293936751,0.10743773116532922,0.8717129710121487
+best-of (validation) | without below-budget,d_spec (binary),P@10,mean inter/user + sparsity,20,0.7714285714285714,0.11351296487209335,-0.3794143104776728,0.5810695598043951
+best-of (validation) | without below-budget,d_spec (binary),NDCG@10,mean inter/user,20,0.7593984962406014,0.7053763679729084,0.22470496371924306,0.8796552695976386
+best-of (validation) | without below-budget,d_spec (binary),NDCG@10,mean inter/user + sparsity,20,0.7593984962406014,0.19699901441185635,-0.21552961869249515,0.6855355876150084
+best-of (validation) | without below-budget,d_spec (binary),MRR@10,mean inter/user,20,0.7624060150375939,0.6736782705027938,0.08346033056312659,0.8693807561147247
+best-of (validation) | without below-budget,d_spec (binary),MRR@10,mean inter/user + sparsity,20,0.7624060150375939,0.09762649050745101,-0.36870721077267293,0.5998056072774706
+best-of (validation) | without below-budget,d_spec (binary),R@10,mean inter/user,20,0.7037593984962407,0.6768819712537746,0.1771124591698402,0.8473538983891182
+best-of (validation) | without below-budget,d_spec (binary),R@10,mean inter/user + sparsity,20,0.7037593984962407,0.13718333376314112,-0.33919787370148724,0.6507266693652514
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user,12,0.09090909090909093,0.10341867594980737,-0.6799295120610167,0.9238015834916048
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,12,0.09090909090909093,0.40603687481115924,-0.6825443326691902,0.9538042854598091
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user,12,0.0,-0.0023184361136022753,-0.7593943655827966,0.819534649513368
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,12,0.0,0.2554721348066242,-0.6153350332274491,0.9168098406432027
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user,12,0.10489510489510491,0.11944710095543018,-0.6552257605435207,0.917700301827976
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,12,0.10489510489510491,0.421158670611074,-0.5679557981972773,0.9668428589009982
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user,12,0.04895104895104895,0.049062156994199135,-0.7231389142362301,0.8336527310499756
+best-of (validation) | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,12,0.04895104895104895,0.35904255877686014,-0.5882877146531473,0.9475320208411907
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user,12,0.9300699300699302,0.9417986554709072,0.4349902242167338,1.0
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,12,0.9300699300699302,0.8659980647998337,-0.03803849413930895,1.0
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user,12,0.8111888111888113,0.7887565465192239,-0.22247363193740805,0.9905332319544474
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,12,0.8111888111888113,0.49869348803645924,-0.6997430634131695,0.9683677126397388
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user,12,0.9230769230769231,0.9310992176536899,0.3443037880813454,1.0
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,12,0.9230769230769231,0.8439365818241269,-0.04831577484312551,0.9999999999999999
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user,12,0.7832167832167832,0.7600848945904854,-0.2675158648284942,0.9854422520962447
+best-of (validation) | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,12,0.7832167832167832,0.4108892820707956,-0.6724039368527119,0.9630305773862831
+best-of (validation) | without below-budget,d_spec (ratings),P@10,mean inter/user,12,0.7902097902097903,0.7472035313826424,0.16124100588630436,0.9928914590531971
+best-of (validation) | without below-budget,d_spec (ratings),P@10,mean inter/user + sparsity,12,0.7902097902097903,0.6703526112336431,-0.06148849499334573,0.9943963114241112
+best-of (validation) | without below-budget,d_spec (ratings),NDCG@10,mean inter/user,12,0.6363636363636365,0.5875184993043856,-0.23334430356061453,1.0
+best-of (validation) | without below-budget,d_spec (ratings),NDCG@10,mean inter/user + sparsity,12,0.6363636363636365,0.39143961467884547,-0.5588772155213649,1.0
+best-of (validation) | without below-budget,d_spec (ratings),MRR@10,mean inter/user,12,0.7972027972027973,0.755783202816701,0.2564322679728374,1.0
+best-of (validation) | without below-budget,d_spec (ratings),MRR@10,mean inter/user + sparsity,12,0.7972027972027973,0.6819836514872303,0.05936620551318563,1.0
+best-of (validation) | without below-budget,d_spec (ratings),R@10,mean inter/user,12,0.6223776223776225,0.5768400286907742,-0.2837559741287883,1.0
+best-of (validation) | without below-budget,d_spec (ratings),R@10,mean inter/user + sparsity,12,0.6223776223776225,0.36978417935497804,-0.5590917449144691,1.0
+best-of (validation) | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user,25,-0.31929217747779887,0.06570495862285944,-0.4777872395051577,0.41336410320736905
+best-of (validation) | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,25,-0.31929217747779887,0.03659148700077208,-0.5351694783702966,0.43017890788712226
+best-of (validation) | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user,25,-0.2346153846153846,0.04352597234434594,-0.5138139609794454,0.42136232999764683
+best-of (validation) | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,25,-0.2346153846153846,0.0017481250729411049,-0.5313945077003638,0.38806810962298793
+best-of (validation) | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user,25,-0.31153846153846154,0.06369286449823668,-0.47464742287246553,0.4150115301908276
+best-of (validation) | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,25,-0.31153846153846154,0.03355991350457122,-0.5103782357924619,0.43022222142703753
+best-of (validation) | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user,25,-0.26076923076923075,-0.0924519917903387,-0.5473705411743336,0.26200926768971367
+best-of (validation) | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,25,-0.26076923076923075,-0.21392790763516598,-0.6032705856352003,0.2246914712220309
+best-of (validation) | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user,25,0.7643777790944414,0.6590808537274344,0.13062109222866927,0.8827918725650433
+best-of (validation) | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,25,0.7643777790944414,0.22345345765245128,-0.2112787194164883,0.6983213400444842
+best-of (validation) | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user,25,0.7107692307692308,0.6387454088618765,0.1286529126769304,0.8779097598125969
+best-of (validation) | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,25,0.7107692307692308,0.16204908930116516,-0.2651075589428662,0.6648927587040426
+best-of (validation) | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user,25,0.7469230769230769,0.6379184989316661,0.11917833154982775,0.8765438534941951
+best-of (validation) | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,25,0.7469230769230769,0.177913061439078,-0.29521334011571315,0.6881938032888384
+best-of (validation) | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user,25,0.6630769230769231,0.627858594042085,0.07204867507204733,0.852818900353322
+best-of (validation) | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,25,0.6630769230769231,0.12667932708911922,-0.2578676399679023,0.6037147504829267
+best-of (validation) | without below-10k,d_spec (binary),P@10,mean inter/user,25,0.7882285200626626,0.6925221291149732,0.2731904229087029,0.8517752227532848
+best-of (validation) | without below-10k,d_spec (binary),P@10,mean inter/user + sparsity,25,0.7882285200626626,0.2709101482467052,-0.182121917969315,0.6391097657746763
+best-of (validation) | without below-10k,d_spec (binary),NDCG@10,mean inter/user,25,0.7738461538461539,0.7222380116191601,0.37633471538615126,0.8590090690520598
+best-of (validation) | without below-10k,d_spec (binary),NDCG@10,mean inter/user + sparsity,25,0.7738461538461539,0.3282377766117664,-0.06699164550041209,0.7135202475495588
+best-of (validation) | without below-10k,d_spec (binary),MRR@10,mean inter/user,25,0.7823076923076924,0.6876345245121857,0.27285698528836505,0.8468326084824477
+best-of (validation) | without below-10k,d_spec (binary),MRR@10,mean inter/user + sparsity,25,0.7823076923076924,0.2619665416792658,-0.18020777572831465,0.660773645159106
+best-of (validation) | without below-10k,d_spec (binary),R@10,mean inter/user,25,0.7284615384615384,0.7114107838354343,0.30492761957559844,0.8568267635041479
+best-of (validation) | without below-10k,d_spec (binary),R@10,mean inter/user + sparsity,25,0.7284615384615384,0.2932704473558962,-0.13523489795910043,0.6851168351924158
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user,14,0.04175824175824176,0.04809251284700987,-0.6554719598689421,0.8968538195515077
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,14,0.04175824175824176,0.34161477299534926,-0.49150816526339125,0.9329212824362665
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user,14,-0.032967032967032975,-0.039493561974890214,-0.6857933120566975,0.8099214251270487
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,14,-0.032967032967032975,0.16065101220305705,-0.5312717059629921,0.873020612845052
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user,14,0.054945054945054944,0.06468377573693265,-0.6151840257168409,0.888508890120038
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,14,0.054945054945054944,0.35521350499161874,-0.4283800764100183,0.9296551088906827
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user,14,0.006593406593406593,0.004260093992851322,-0.6806424878830749,0.8358657712060165
+best-of (validation) | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,14,0.006593406593406593,0.23528719084621363,-0.4831768987471423,0.8967198786632303
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user,14,0.9384615384615385,0.9340080228846844,0.25040525013164144,0.9922350320328072
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,14,0.9384615384615385,0.8205110623512247,0.0711559977305935,0.9822878238473554
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user,14,0.7934065934065934,0.7429775803711092,-0.3715557701764044,0.9743806070727553
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,14,0.7934065934065934,0.3805828859839796,-0.5252197845029909,0.9375660658007465
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user,14,0.9252747252747253,0.9138578059244535,-0.025941396239056624,0.9866690608190732
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,14,0.9252747252747253,0.7741046125747234,-0.03234475619568973,0.9859290097224339
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user,14,0.7758241758241758,0.7239100786442062,-0.44664392261186087,0.9689859083207486
+best-of (validation) | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,14,0.7758241758241758,0.30971441153394424,-0.565721258877075,0.909550377193085
+best-of (validation) | without below-10k,d_spec (ratings),P@10,mean inter/user,14,0.8637362637362638,0.8044486628287197,0.31104257145457975,0.9948327753793192
+best-of (validation) | without below-10k,d_spec (ratings),P@10,mean inter/user + sparsity,14,0.8637362637362638,0.7342090750831841,0.22048611655776262,0.9835511684832484
+best-of (validation) | without below-10k,d_spec (ratings),NDCG@10,mean inter/user,14,0.7186813186813187,0.6431423288152655,-0.16473472520514731,0.994454376597614
+best-of (validation) | without below-10k,d_spec (ratings),NDCG@10,mean inter/user + sparsity,14,0.7186813186813187,0.43929991997779705,-0.4128181543313656,0.9933137825975622
+best-of (validation) | without below-10k,d_spec (ratings),MRR@10,mean inter/user,14,0.8681318681318682,0.8109769210056273,0.3406459404258243,0.995170962013544
+best-of (validation) | without below-10k,d_spec (ratings),MRR@10,mean inter/user + sparsity,14,0.8681318681318682,0.7406998147279081,0.23058205140989757,0.9903584575367769
+best-of (validation) | without below-10k,d_spec (ratings),R@10,mean inter/user,14,0.7098901098901099,0.6365305356353848,-0.15591554154698253,0.9911363912217831
+best-of (validation) | without below-10k,d_spec (ratings),R@10,mean inter/user + sparsity,14,0.7098901098901099,0.42419602372084947,-0.4512407142270839,0.9902177775087728
+fixed LightGCN | all,RMSE_SC raw (binary),P@10,mean inter/user,27,-0.3159822964611668,0.06598043843052381,-0.4396075843296113,0.395161167163268
+fixed LightGCN | all,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,27,-0.3159822964611668,-0.08311675491676025,-0.6141733960986374,0.3482720316459146
+fixed LightGCN | all,RMSE_SC raw (binary),NDCG@10,mean inter/user,27,-0.21306471306471303,0.015188803891305011,-0.46518981450839536,0.38527934264617186
+fixed LightGCN | all,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,27,-0.21306471306471303,-0.15237448758704467,-0.6243704972317677,0.3330051373185273
+fixed LightGCN | all,RMSE_SC raw (binary),MRR@10,mean inter/user,27,-0.2982750759831498,0.03455993199230475,-0.46947556710873545,0.38662633776824046
+fixed LightGCN | all,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,27,-0.2982750759831498,-0.1242703132896455,-0.6220952897998214,0.3333627853408287
+fixed LightGCN | all,RMSE_SC raw (binary),R@10,mean inter/user,27,-0.24542124542124538,-0.13147151328141657,-0.5315985145466913,0.21761802773943997
+fixed LightGCN | all,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,27,-0.24542124542124538,-0.35176964074868955,-0.6715931819115148,0.0821823355944804
+fixed LightGCN | all,RMSE_SC norm (binary),P@10,mean inter/user,27,0.7021828810248152,0.6062499540926457,0.10556826337219746,0.8525600034250915
+fixed LightGCN | all,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,27,0.7021828810248152,0.04192595305019663,-0.33298248040458406,0.5578327386293191
+fixed LightGCN | all,RMSE_SC norm (binary),NDCG@10,mean inter/user,27,0.6275946275946276,0.5679894999249956,0.0687146299897524,0.8334931184504384
+fixed LightGCN | all,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,27,0.6275946275946276,-0.016386938364532207,-0.4261341896382447,0.5415704027258982
+fixed LightGCN | all,RMSE_SC norm (binary),MRR@10,mean inter/user,27,0.6710425967358886,0.5776355405013107,0.09156909240842957,0.8292650057367981
+fixed LightGCN | all,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,27,0.6710425967358886,0.002639675327538146,-0.3947644862831545,0.5480431650099199
+fixed LightGCN | all,RMSE_SC norm (binary),R@10,mean inter/user,27,0.5616605616605617,0.5313604776001076,0.035307662045842965,0.8049956838541135
+fixed LightGCN | all,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,27,0.5616605616605617,-0.05324852733789374,-0.4221430996539251,0.48591103967643373
+fixed LightGCN | all,d_spec (binary),P@10,mean inter/user,27,0.8145321419887857,0.7390898893924601,0.4013158429401341,0.8683117236963895
+fixed LightGCN | all,d_spec (binary),P@10,mean inter/user + sparsity,27,0.8145321419887857,0.42026519145207936,-0.08347624419857028,0.7429124312749257
+fixed LightGCN | all,d_spec (binary),NDCG@10,mean inter/user,27,0.7619047619047619,0.7387716989254959,0.451881425235128,0.868977375953532
+fixed LightGCN | all,d_spec (binary),NDCG@10,mean inter/user + sparsity,27,0.7619047619047619,0.43553809673174315,-0.020181654496453174,0.7496953514221246
+fixed LightGCN | all,d_spec (binary),MRR@10,mean inter/user,27,0.8056785317497771,0.742134660747846,0.4079421250016055,0.8697972385296091
+fixed LightGCN | all,d_spec (binary),MRR@10,mean inter/user + sparsity,27,0.8056785317497771,0.4410284706861987,-0.03514727543317837,0.7515963726488539
+fixed LightGCN | all,d_spec (binary),R@10,mean inter/user,27,0.699023199023199,0.71070145153918,0.41062084727777054,0.8490421855472089
+fixed LightGCN | all,d_spec (binary),R@10,mean inter/user + sparsity,27,0.699023199023199,0.39956653524565017,-0.038893822436948194,0.7236860298513681
+fixed LightGCN | all,RMSE_SC raw (ratings),P@10,mean inter/user,16,-0.011764705882352941,-0.013867504905630716,-0.5963405032111982,0.729199333459271
+fixed LightGCN | all,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,16,-0.011764705882352941,0.2988508226267511,-0.3196603265316853,0.8659442714427903
+fixed LightGCN | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user,16,-0.023529411764705882,-0.02497513480219043,-0.6603721726435056,0.6345644597005453
+fixed LightGCN | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,16,-0.023529411764705882,0.22976982753841207,-0.41524099913253976,0.7967695355855443
+fixed LightGCN | all,RMSE_SC raw (ratings),MRR@10,mean inter/user,16,0.0029411764705882353,0.0034375832549775817,-0.5562683572924536,0.7390155782116172
+fixed LightGCN | all,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,16,0.0029411764705882353,0.3051799550332285,-0.3090084089593774,0.8684148763772707
+fixed LightGCN | all,RMSE_SC raw (ratings),R@10,mean inter/user,16,0.06470588235294117,0.06757373783994858,-0.5780425352735136,0.7368202545892735
+fixed LightGCN | all,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,16,0.06470588235294117,0.3552314448013745,-0.2828845440610939,0.8075191301690096
+fixed LightGCN | all,RMSE_SC norm (ratings),P@10,mean inter/user,16,0.823529411764706,0.7625337313683485,-0.16219775202623207,0.9704982962496462
+fixed LightGCN | all,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,16,0.823529411764706,0.3778812533555372,-0.295124467654036,0.8760960390859114
+fixed LightGCN | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user,16,0.6852941176470588,0.6343916223113072,-0.2616946485618091,0.9341486880583759
+fixed LightGCN | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,16,0.6852941176470588,0.15740697398232903,-0.4959801999791127,0.799962013980477
+fixed LightGCN | all,RMSE_SC norm (ratings),MRR@10,mean inter/user,16,0.8029411764705883,0.7362193223005864,-0.13351513166929235,0.9554589429902307
+fixed LightGCN | all,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,16,0.8029411764705883,0.34223811400986354,-0.2932413296277568,0.8477013094780422
+fixed LightGCN | all,RMSE_SC norm (ratings),R@10,mean inter/user,16,0.6411764705882352,0.5989772106460987,-0.31635340206125123,0.9061716143032135
+fixed LightGCN | all,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,16,0.6411764705882352,0.09237132990291409,-0.5249055276857243,0.7393683588612538
+fixed LightGCN | all,d_spec (ratings),P@10,mean inter/user,16,0.7970588235294117,0.708682118317321,0.10402410525789174,0.9521045851826417
+fixed LightGCN | all,d_spec (ratings),P@10,mean inter/user + sparsity,16,0.7970588235294117,0.6952999594107832,0.14909208553479214,0.9459575219911834
+fixed LightGCN | all,d_spec (ratings),NDCG@10,mean inter/user,16,0.6647058823529411,0.612951850197267,-0.04917337058848251,0.9673875277281269
+fixed LightGCN | all,d_spec (ratings),NDCG@10,mean inter/user + sparsity,16,0.6647058823529411,0.5193032613088212,-0.21230960050051711,0.9616858435625344
+fixed LightGCN | all,d_spec (ratings),MRR@10,mean inter/user,16,0.8058823529411765,0.725230152723449,0.23420057465137284,0.9725395329075244
+fixed LightGCN | all,d_spec (ratings),MRR@10,mean inter/user + sparsity,16,0.8058823529411765,0.7094284262859969,0.20950010850523787,0.9628296029281295
+fixed LightGCN | all,d_spec (ratings),R@10,mean inter/user,16,0.6617647058823529,0.6344912473425782,-0.02462855368275719,0.9533536094255628
+fixed LightGCN | all,d_spec (ratings),R@10,mean inter/user + sparsity,16,0.6617647058823529,0.5504120597474341,-0.1478692722289585,0.9482959281222774
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user,20,-0.26917293233082706,0.09317560744746044,-0.5453855216224331,0.4588638141774773
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,20,-0.26917293233082706,0.2920949125568752,-0.4844180855325042,0.66716154699667
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user,20,-0.19849624060150375,0.027197000647802977,-0.5437562010262735,0.3956278081485598
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,20,-0.19849624060150375,0.14831297874452537,-0.5885952371092433,0.5701897167693663
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user,20,-0.23759398496240602,0.09560250882226402,-0.5248481939269567,0.45384253013812614
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,20,-0.23759398496240602,0.2738937695642655,-0.4952947151112321,0.6508294969020904
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user,20,-0.29473684210526313,-0.20404560519687703,-0.6516231425162418,0.1501121951282725
+fixed LightGCN | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,20,-0.29473684210526313,-0.23149243930602048,-0.656642737550138,0.3104087981774551
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user,20,0.8406015037593983,0.7576979119875306,0.05855389863804426,0.9449465832735597
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,20,0.8406015037593983,0.3516944554346982,-0.10348439518208699,0.8185450481296322
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user,20,0.7308270676691728,0.697431316054152,0.017539979718414415,0.9274493008405782
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,20,0.7308270676691728,0.23229943243344006,-0.25287520563316807,0.7539206812329778
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user,20,0.806015037593985,0.7255844901599364,0.03452763074335974,0.9267015327287431
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,20,0.806015037593985,0.2925438675324186,-0.17230432347467864,0.7595677851925269
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user,20,0.6105263157894737,0.6284224541750225,-0.023361729346218652,0.881673766561244
+fixed LightGCN | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,20,0.6105263157894737,0.12872193597979378,-0.37128395234680606,0.7059268279215796
+fixed LightGCN | without below-budget,d_spec (binary),P@10,mean inter/user,20,0.793984962406015,0.7124258543916328,0.03380446492968567,0.8900258002350168
+fixed LightGCN | without below-budget,d_spec (binary),P@10,mean inter/user + sparsity,20,0.793984962406015,0.13477094756400246,-0.390329731682367,0.6372693969907212
+fixed LightGCN | without below-budget,d_spec (binary),NDCG@10,mean inter/user,20,0.7609022556390977,0.7167107262080094,0.20582419120406978,0.8853787185078721
+fixed LightGCN | without below-budget,d_spec (binary),NDCG@10,mean inter/user + sparsity,20,0.7609022556390977,0.21173273378365684,-0.2678703456681205,0.7011489313841798
+fixed LightGCN | without below-budget,d_spec (binary),MRR@10,mean inter/user,20,0.8045112781954886,0.7347773207829461,0.1849676908710029,0.9101625543959523
+fixed LightGCN | without below-budget,d_spec (binary),MRR@10,mean inter/user + sparsity,20,0.8045112781954886,0.24577527002634988,-0.31021947569659286,0.7365689437050148
+fixed LightGCN | without below-budget,d_spec (binary),R@10,mean inter/user,20,0.6541353383458646,0.6433749025572092,0.17220168615468742,0.8392689883593345
+fixed LightGCN | without below-budget,d_spec (binary),R@10,mean inter/user + sparsity,20,0.6541353383458646,0.09713330089438157,-0.39620467113012686,0.6218092627228541
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user,12,0.0,-0.00392573870654049,-0.7302962147929495,0.8754464017459348
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,12,0.0,0.2834313501056459,-0.8512440447382932,0.9632573823154745
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user,12,-0.06993006993006995,-0.07698891773342031,-0.8148605644980873,0.7271768335190002
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,12,-0.06993006993006995,0.13732011631101118,-0.8254715992089736,0.8996106242880042
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user,12,0.02097902097902098,0.020038569205113852,-0.6557652490585145,0.8525237532391964
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,12,0.02097902097902098,0.2983836863228704,-0.7601133318910465,0.9616540639403971
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user,12,0.06293706293706294,0.06308495107813034,-0.6638755837790082,0.8050363989802485
+fixed LightGCN | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,12,0.06293706293706294,0.3538900518355167,-0.5725819582825648,0.9091621784939697
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user,12,0.9090909090909092,0.9049684286309033,0.15791513961391498,1.0
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,12,0.9090909090909092,0.7671833653473027,-0.07395836395135505,1.0
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user,12,0.7832167832167832,0.7543772163120569,-0.33910470616548594,0.9847354109210766
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,12,0.7832167832167832,0.4137529654953893,-0.713771217141919,0.9454866762107667
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user,12,0.8881118881118882,0.8766244303916637,0.08390994419610963,0.9897595242513483
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,12,0.8881118881118882,0.7044970952730366,-0.062410012978395234,0.9871427818714832
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user,12,0.7132867132867133,0.6923857010257121,-0.3058255229126828,0.9700892573691674
+fixed LightGCN | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,12,0.7132867132867133,0.27787681707788714,-0.6645504401558198,0.8417777195418774
+fixed LightGCN | without below-budget,d_spec (ratings),P@10,mean inter/user,12,0.7202797202797203,0.6587917024507122,0.058343889830644056,0.9673043490134199
+fixed LightGCN | without below-budget,d_spec (ratings),P@10,mean inter/user + sparsity,12,0.7202797202797203,0.5259375744964916,-0.21353105060883032,0.9680206244748745
+fixed LightGCN | without below-budget,d_spec (ratings),NDCG@10,mean inter/user,12,0.5734265734265735,0.5081270850897861,-0.30974654829624443,0.995879212854965
+fixed LightGCN | without below-budget,d_spec (ratings),NDCG@10,mean inter/user + sparsity,12,0.5734265734265735,0.2481244383234932,-0.6083742202347967,0.9999999999999998
+fixed LightGCN | without below-budget,d_spec (ratings),MRR@10,mean inter/user,12,0.7412587412587414,0.6861684719497545,0.12640900380582662,0.9925305432411512
+fixed LightGCN | without below-budget,d_spec (ratings),MRR@10,mean inter/user + sparsity,12,0.7412587412587414,0.5698945669355713,-0.13336147116036734,0.98747266209748
+fixed LightGCN | without below-budget,d_spec (ratings),R@10,mean inter/user,12,0.5664335664335665,0.5295956914129829,-0.24854556170532044,0.9786065911830812
+fixed LightGCN | without below-budget,d_spec (ratings),R@10,mean inter/user + sparsity,12,0.5664335664335665,0.28982830719056973,-0.6203279629676137,0.9887447332025968
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user,25,-0.3242931392937162,0.06910681534430113,-0.46235874619809236,0.40518135834214064
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,25,-0.3242931392937162,0.04162297181328038,-0.5356746148632207,0.4270849011429255
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user,25,-0.24769230769230768,0.0013984964001122803,-0.5322925866432753,0.36088841865797683
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,25,-0.24769230769230768,-0.0633840951405326,-0.5841740330991873,0.4079975642354435
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user,25,-0.31769230769230766,0.03069455085777402,-0.4890842192041809,0.3905899875164017
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,25,-0.31769230769230766,-0.01687169148261398,-0.5394011139814406,0.4061667797572915
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user,25,-0.2869230769230769,-0.1497037797407462,-0.5748529259806254,0.19282576584837305
+fixed LightGCN | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,25,-0.2869230769230769,-0.28340923704089227,-0.6576146949644447,0.1497334770428681
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user,25,0.7747643920967312,0.6713249735550324,0.1132264826575435,0.8748756773052521
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,25,0.7747643920967312,0.22464715579678338,-0.18771664423785075,0.6626380694515382
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user,25,0.6953846153846154,0.6293637629043938,0.06087646664618823,0.87211007325544
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,25,0.6953846153846154,0.14493729584550638,-0.2774220929811487,0.666047273087222
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user,25,0.7415384615384616,0.6375711222070604,0.06501235085066806,0.854668986453155
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,25,0.7415384615384616,0.17628469591230284,-0.27888866083392355,0.6564599793451205
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user,25,0.6284615384615384,0.5969516567927285,0.02893073500056591,0.851853595344291
+fixed LightGCN | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,25,0.6284615384615384,0.1078106214577443,-0.3079720356930058,0.6227569851953841
+fixed LightGCN | without below-10k,d_spec (binary),P@10,mean inter/user,25,0.8074629885854215,0.7179643730681338,0.29898612399000574,0.8773318074878935
+fixed LightGCN | without below-10k,d_spec (binary),P@10,mean inter/user + sparsity,25,0.8074629885854215,0.3050478396086064,-0.13430982564793018,0.7008003357193281
+fixed LightGCN | without below-10k,d_spec (binary),NDCG@10,mean inter/user,25,0.7715384615384615,0.7291707450556398,0.39074758138295385,0.8651584282877423
+fixed LightGCN | without below-10k,d_spec (binary),NDCG@10,mean inter/user + sparsity,25,0.7715384615384615,0.34888208112950914,-0.09557644419354192,0.7249653117171566
+fixed LightGCN | without below-10k,d_spec (binary),MRR@10,mean inter/user,25,0.8061538461538461,0.7280109146997387,0.3180365301392956,0.8752681223845334
+fixed LightGCN | without below-10k,d_spec (binary),MRR@10,mean inter/user + sparsity,25,0.8061538461538461,0.3566791367678055,-0.15807860649143365,0.7231123925213442
+fixed LightGCN | without below-10k,d_spec (binary),R@10,mean inter/user,25,0.7053846153846153,0.6944328449867798,0.3340922906343365,0.8376475290599358
+fixed LightGCN | without below-10k,d_spec (binary),R@10,mean inter/user + sparsity,25,0.7053846153846153,0.29788241599793985,-0.153294847616362,0.6958326375095789
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user,14,-0.006593406593406593,-0.012667034240520519,-0.6719266001860403,0.8573809227700857
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,14,-0.006593406593406593,0.2519624545312772,-0.5987943731322347,0.9158966776405009
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user,14,-0.06813186813186813,-0.07875235251609143,-0.679634474148683,0.7380475872945409
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,14,-0.06813186813186813,0.09400920597674021,-0.6156030885474228,0.8249139342535514
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user,14,0.01098901098901099,0.008807057234262228,-0.6367623438398856,0.8264023484127202
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,14,0.01098901098901099,0.2566817968928564,-0.43513910799528116,0.9199452350507566
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user,14,0.03736263736263736,0.03756514865485188,-0.658416522314798,0.8070108666603901
+fixed LightGCN | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,14,0.03736263736263736,0.2527988044950485,-0.4857849819776616,0.8688925301580277
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user,14,0.9120879120879121,0.8879801361468195,-0.006525369219410402,0.9885114291069733
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,14,0.9120879120879121,0.6820664816619563,-0.03963491499416487,0.9602332251163774
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user,14,0.7626373626373627,0.7024543403633832,-0.4752766493565155,0.9573602672928979
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,14,0.7626373626373627,0.3092535514299452,-0.5825906403644078,0.8742570581581149
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user,14,0.8813186813186813,0.8446281951644217,-0.24804622182944172,0.9770871520617525
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,14,0.8813186813186813,0.5986592056547164,-0.14646378466498974,0.9392387670830613
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user,14,0.7098901098901099,0.6543697439841758,-0.49746147085626113,0.928447759965344
+fixed LightGCN | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,14,0.7098901098901099,0.21512882086425555,-0.5475754558498324,0.7922404231979764
+fixed LightGCN | without below-10k,d_spec (ratings),P@10,mean inter/user,14,0.8241758241758241,0.7489340716670292,0.23140959380833934,0.9834749273409891
+fixed LightGCN | without below-10k,d_spec (ratings),P@10,mean inter/user + sparsity,14,0.8241758241758241,0.6320107517784066,0.02536106445554287,0.9668200868890556
+fixed LightGCN | without below-10k,d_spec (ratings),NDCG@10,mean inter/user,14,0.6835164835164835,0.5940350100579473,-0.23137619708707002,0.9927751157405942
+fixed LightGCN | without below-10k,d_spec (ratings),NDCG@10,mean inter/user + sparsity,14,0.6835164835164835,0.3622796703686144,-0.43516871872953355,0.9916436810453582
+fixed LightGCN | without below-10k,d_spec (ratings),MRR@10,mean inter/user,14,0.8373626373626375,0.7694393765868585,0.3275065493090604,0.9999999999999999
+fixed LightGCN | without below-10k,d_spec (ratings),MRR@10,mean inter/user + sparsity,14,0.8373626373626375,0.6609982511741173,0.14306458614165238,0.9999999999999998
+fixed LightGCN | without below-10k,d_spec (ratings),R@10,mean inter/user,14,0.6791208791208792,0.6143357351641665,-0.12406821798724338,0.9837020175559335
+fixed LightGCN | without below-10k,d_spec (ratings),R@10,mean inter/user + sparsity,14,0.6791208791208792,0.4008397623818016,-0.39843062265609036,0.977663938087112
+fixed NeuMF | all,RMSE_SC raw (binary),P@10,mean inter/user,27,-0.3724053724053724,0.10549240011106523,-0.4121023872115544,0.4281117838824498
+fixed NeuMF | all,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,27,-0.3724053724053724,-0.02315477051090704,-0.5125845074250135,0.3267574392720268
+fixed NeuMF | all,RMSE_SC raw (binary),NDCG@10,mean inter/user,27,-0.26800976800976806,0.05640775214401369,-0.42261737141284583,0.396480349212476
+fixed NeuMF | all,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,27,-0.26800976800976806,-0.11108400742339854,-0.5028144874218341,0.3040587528027013
+fixed NeuMF | all,RMSE_SC raw (binary),MRR@10,mean inter/user,27,-0.35958485958485964,0.07192298251843549,-0.4277310330859119,0.3947808970341399
+fixed NeuMF | all,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,27,-0.35958485958485964,-0.072750430778227,-0.5278280775695455,0.31756290540792725
+fixed NeuMF | all,RMSE_SC raw (binary),R@10,mean inter/user,27,-0.33943833943833945,-0.10905614547499311,-0.5405543241935336,0.3051462515582255
+fixed NeuMF | all,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,27,-0.33943833943833945,-0.3442243467485588,-0.6837526284970935,0.20871582827533303
+fixed NeuMF | all,RMSE_SC norm (binary),P@10,mean inter/user,27,0.7173382173382172,0.6136931658809303,0.1371391647956237,0.8399523572516618
+fixed NeuMF | all,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,27,0.7173382173382172,0.053559995076624935,-0.335585461585166,0.5184094877751348
+fixed NeuMF | all,RMSE_SC norm (binary),NDCG@10,mean inter/user,27,0.6709401709401709,0.5835863058466754,0.08788313803997164,0.8386766373211509
+fixed NeuMF | all,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,27,0.6709401709401709,-0.07318320766308396,-0.4348991506800203,0.4410804333717454
+fixed NeuMF | all,RMSE_SC norm (binary),MRR@10,mean inter/user,27,0.7112332112332113,0.6084502173038211,0.1463836329726924,0.8430049667900832
+fixed NeuMF | all,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,27,0.7112332112332113,0.05309893552013238,-0.3253110432363294,0.5509425272652096
+fixed NeuMF | all,RMSE_SC norm (binary),R@10,mean inter/user,27,0.6147741147741148,0.5308275890126819,0.03569428918815471,0.813679492266912
+fixed NeuMF | all,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,27,0.6147741147741148,-0.11913406065800276,-0.4943092373277693,0.3878425170388749
+fixed NeuMF | all,d_spec (binary),P@10,mean inter/user,27,0.826007326007326,0.736002240421334,0.34635332294581395,0.8770934579526606
+fixed NeuMF | all,d_spec (binary),P@10,mean inter/user + sparsity,27,0.826007326007326,0.4101362733022688,-0.12292463753237445,0.7521324501513615
+fixed NeuMF | all,d_spec (binary),NDCG@10,mean inter/user,27,0.8150183150183149,0.7621605394374139,0.43543858548744724,0.8923954823974973
+fixed NeuMF | all,d_spec (binary),NDCG@10,mean inter/user + sparsity,27,0.8150183150183149,0.448102408855146,-0.11730733180637312,0.7710019280377547
+fixed NeuMF | all,d_spec (binary),MRR@10,mean inter/user,27,0.8253968253968252,0.7407869002524294,0.37274245298127107,0.8892271008334098
+fixed NeuMF | all,d_spec (binary),MRR@10,mean inter/user + sparsity,27,0.8253968253968252,0.4268710339209059,-0.1030006439029366,0.7939410480947546
+fixed NeuMF | all,d_spec (binary),R@10,mean inter/user,27,0.7649572649572649,0.7164888085235528,0.38773219446537993,0.8640855883003242
+fixed NeuMF | all,d_spec (binary),R@10,mean inter/user + sparsity,27,0.7649572649572649,0.3804097335495093,-0.11711378621663371,0.7376307420551802
+fixed NeuMF | all,RMSE_SC raw (ratings),P@10,mean inter/user,16,0.05294117647058824,0.07569241478645097,-0.5656911480281172,0.8251323044620947
+fixed NeuMF | all,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,16,0.05294117647058824,0.4169332690016173,-0.29153575624766764,0.9037165168502601
+fixed NeuMF | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user,16,0.05294117647058824,0.06309965784595427,-0.5448998954509968,0.8362795914668549
+fixed NeuMF | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,16,0.05294117647058824,0.4113504778637229,-0.047163128127925204,0.9137274887628783
+fixed NeuMF | all,RMSE_SC raw (ratings),MRR@10,mean inter/user,16,0.08823529411764705,0.12025134749488009,-0.5012762979272771,0.8173854158811918
+fixed NeuMF | all,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,16,0.08823529411764705,0.44780703081303425,-0.11502228509698803,0.9016037987529157
+fixed NeuMF | all,RMSE_SC raw (ratings),R@10,mean inter/user,16,-0.008823529411764706,-0.01044617891206842,-0.664918727713607,0.7571337048944765
+fixed NeuMF | all,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,16,-0.008823529411764706,0.33382325240848315,-0.23718134161369292,0.8726985617375704
+fixed NeuMF | all,RMSE_SC norm (ratings),P@10,mean inter/user,16,0.8588235294117647,0.8334576302843225,-0.0005129178470432117,0.9748192998380432
+fixed NeuMF | all,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,16,0.8588235294117647,0.5898081762936757,-0.07120255707038231,0.9349576750712684
+fixed NeuMF | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user,16,0.8205882352941177,0.757128984480923,-0.2171951385749572,0.9643271870723026
+fixed NeuMF | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,16,0.8205882352941177,0.3779649525075721,-0.20668883174617939,0.9008851564984377
+fixed NeuMF | all,RMSE_SC norm (ratings),MRR@10,mean inter/user,16,0.8411764705882352,0.7939733666273472,-0.000776224750648321,0.9632161175112339
+fixed NeuMF | all,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,16,0.8411764705882352,0.5310394187834677,-0.07371879542438153,0.9105546043006021
+fixed NeuMF | all,RMSE_SC norm (ratings),R@10,mean inter/user,16,0.7970588235294117,0.7259688768454539,-0.2231027415425055,0.9620791556320586
+fixed NeuMF | all,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,16,0.7970588235294117,0.2348812817791132,-0.41444045200960894,0.8407090269972288
+fixed NeuMF | all,d_spec (ratings),P@10,mean inter/user,16,0.85,0.7629232352886169,0.28218692790870215,0.9470235700214127
+fixed NeuMF | all,d_spec (ratings),P@10,mean inter/user + sparsity,16,0.85,0.7704881070471576,0.3751645306121339,0.9254687665670647
+fixed NeuMF | all,d_spec (ratings),NDCG@10,mean inter/user,16,0.8352941176470589,0.7600872838047079,0.27649853265381474,0.9623994574362457
+fixed NeuMF | all,d_spec (ratings),NDCG@10,mean inter/user + sparsity,16,0.8352941176470589,0.7745784315015235,0.3435289871195558,0.9699935324524402
+fixed NeuMF | all,d_spec (ratings),MRR@10,mean inter/user,16,0.8647058823529412,0.7863373771010214,0.36087556159445744,0.9726264622675832
+fixed NeuMF | all,d_spec (ratings),MRR@10,mean inter/user + sparsity,16,0.8647058823529412,0.7872593875905451,0.365969704950405,0.9673799393332299
+fixed NeuMF | all,d_spec (ratings),R@10,mean inter/user,16,0.7294117647058823,0.6082808389370523,-0.18701762149830728,0.9323723039486086
+fixed NeuMF | all,d_spec (ratings),R@10,mean inter/user + sparsity,16,0.7294117647058823,0.5363207096253194,-0.15852782753990338,0.9225509066758713
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user,20,-0.3203007518796992,0.06198098907579709,-0.511760548825308,0.40590075560398853
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,20,-0.3203007518796992,0.21146134588170054,-0.5071089810839798,0.6225656900711316
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user,20,-0.2270676691729323,-0.01456091530463913,-0.5911794266259637,0.3611069235708584
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,20,-0.2270676691729323,0.09422705155647572,-0.5644138564354209,0.501288435851782
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user,20,-0.30225563909774433,0.057719729744974364,-0.5552479928359451,0.4177885341708617
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,20,-0.30225563909774433,0.19479752102170622,-0.5149279639813746,0.6121150458286406
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user,20,-0.38345864661654133,-0.2988263713808496,-0.6883227975889824,0.04885221737035648
+fixed NeuMF | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,20,-0.38345864661654133,-0.4033879342139711,-0.7584735050112612,0.3879792865576779
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user,20,0.8300751879699247,0.7202253133029144,0.01581946738905852,0.9086607686068572
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,20,0.8300751879699247,0.2844926024096008,-0.17983981233741958,0.7586684993393477
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user,20,0.7112781954887217,0.6724805476843015,-0.12357825833755495,0.9149044526294988
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,20,0.7112781954887217,0.08691908448883894,-0.3669654772417135,0.687816020438517
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user,20,0.8180451127819548,0.7147212989641519,0.10468415989149886,0.9051219788318505
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,20,0.8180451127819548,0.2897829792687464,-0.12013640534876206,0.7557706930306052
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user,20,0.5984962406015037,0.5918817910505866,-0.13110189984956835,0.8711222255174697
+fixed NeuMF | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,20,0.5984962406015037,-0.019914025621966643,-0.4805104902261501,0.581100230751801
+fixed NeuMF | without below-budget,d_spec (binary),P@10,mean inter/user,20,0.7999999999999999,0.7158284980416101,0.12785712964595145,0.9127022969441404
+fixed NeuMF | without below-budget,d_spec (binary),P@10,mean inter/user + sparsity,20,0.7999999999999999,0.20008151435735375,-0.3854535041787906,0.7628404232210908
+fixed NeuMF | without below-budget,d_spec (binary),NDCG@10,mean inter/user,20,0.7774436090225564,0.7389565462840567,0.2022138294753206,0.90077331791282
+fixed NeuMF | without below-budget,d_spec (binary),NDCG@10,mean inter/user + sparsity,20,0.7774436090225564,0.19322494212973418,-0.34435806592640816,0.7656302041289118
+fixed NeuMF | without below-budget,d_spec (binary),MRR@10,mean inter/user,20,0.7954887218045112,0.7125238218111165,0.1554500485759576,0.9126893351015266
+fixed NeuMF | without below-budget,d_spec (binary),MRR@10,mean inter/user + sparsity,20,0.7954887218045112,0.21739486420136236,-0.3610832483094046,0.7616475432492895
+fixed NeuMF | without below-budget,d_spec (binary),R@10,mean inter/user,20,0.6842105263157895,0.667314785875633,0.15371809674111067,0.8622758388766215
+fixed NeuMF | without below-budget,d_spec (binary),R@10,mean inter/user + sparsity,20,0.6842105263157895,0.0942770363773663,-0.39701298213788266,0.6492212245947271
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user,12,0.17482517482517487,0.21095289810050324,-0.5365804881154721,0.9202068196755141
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,12,0.17482517482517487,0.5335105399103517,-0.4602885560356033,0.9717129730642797
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user,12,0.10489510489510491,0.10841022633423567,-0.6087251196790091,0.8963145758577221
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,12,0.10489510489510491,0.49763854083641695,-0.14716294118322526,0.9661490636803263
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user,12,0.18181818181818185,0.21704124888459872,-0.5873903626399759,0.8831359686049167
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,12,0.18181818181818185,0.5211554372725458,-0.3445453198806126,0.9737953141684066
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user,12,0.07692307692307693,0.07858572544503444,-0.6687869994793676,0.8457050898054125
+fixed NeuMF | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,12,0.07692307692307693,0.44810102129703144,-0.3582025276617022,0.9410223113215261
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user,12,0.8881118881118882,0.9033754165236176,0.31095086426638713,0.9999999999999999
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,12,0.8881118881118882,0.7911055755408964,-0.0387809626847904,1.0
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user,12,0.8531468531468532,0.8351868376987249,-0.12059440294036265,0.9999999999999999
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,12,0.8531468531468532,0.5817144825346959,-0.30316320936216945,0.9999999999999998
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user,12,0.8741258741258742,0.8804374337229286,0.2356600474994007,0.9934723820147389
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,12,0.8741258741258742,0.7518375519025565,-0.0816076557761163,0.9889295580899947
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user,12,0.8111888111888113,0.789538984060814,-0.19005882277306244,0.9797282913869745
+fixed NeuMF | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,12,0.8111888111888113,0.45943087472323235,-0.5833158819386567,0.9503500341577568
+fixed NeuMF | without below-budget,d_spec (ratings),P@10,mean inter/user,12,0.7902097902097903,0.7522635075045763,0.26511555384689156,0.9926029322170468
+fixed NeuMF | without below-budget,d_spec (ratings),P@10,mean inter/user + sparsity,12,0.7902097902097903,0.6697345951113629,0.007301209369932043,0.9904645570470447
+fixed NeuMF | without below-budget,d_spec (ratings),NDCG@10,mean inter/user,12,0.7342657342657343,0.6982043240009798,0.09970153030936099,0.9928565198038546
+fixed NeuMF | without below-budget,d_spec (ratings),NDCG@10,mean inter/user + sparsity,12,0.7342657342657343,0.6084496447444672,-0.16900341909191977,0.9954214990706508
+fixed NeuMF | without below-budget,d_spec (ratings),MRR@10,mean inter/user,12,0.8041958041958043,0.7689284737746713,0.2726093891397814,0.9933043726203109
+fixed NeuMF | without below-budget,d_spec (ratings),MRR@10,mean inter/user + sparsity,12,0.8041958041958043,0.6926112835462581,0.04866664597603944,0.9999999999999999
+fixed NeuMF | without below-budget,d_spec (ratings),R@10,mean inter/user,12,0.6643356643356644,0.6211825907054044,-0.15864653812958948,0.9784157900605366
+fixed NeuMF | without below-budget,d_spec (ratings),R@10,mean inter/user + sparsity,12,0.6643356643356644,0.45620178978106063,-0.6171008057029758,0.9860505387063774
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user,25,-0.3469230769230769,0.08125719305142916,-0.46329427688324326,0.4115842483147954
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,25,-0.3469230769230769,0.06153173286695599,-0.4859036652062725,0.45868867819052295
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user,25,-0.2623076923076923,0.013021979729313406,-0.5035286831579515,0.3676015160030722
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,25,-0.2623076923076923,-0.05681403778345393,-0.5275020071534948,0.3552521482965254
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user,25,-0.35846153846153844,0.030439532745264942,-0.48391727463495465,0.3695357672771558
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,25,-0.35846153846153844,-0.018546267031350244,-0.5477536428307147,0.4175055280062976
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user,25,-0.3253846153846154,-0.15961170919829848,-0.5963433517987358,0.2347649852996308
+fixed NeuMF | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,25,-0.3253846153846154,-0.3396887466556609,-0.7042571952771748,0.3171276780236822
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user,25,0.78,0.6688684222457173,0.1549236114961055,0.8777789156382065
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,25,0.78,0.19763334126077056,-0.21580623468938875,0.6480685945207614
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user,25,0.7038461538461539,0.6253092214962642,-0.03578341701282614,0.8831473722522243
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,25,0.7038461538461539,0.04247734555773304,-0.3703520791640068,0.5888256324193383
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user,25,0.7561538461538462,0.6400180273948346,0.11710108092665986,0.8625737922869462
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,25,0.7561538461538462,0.1666765266573226,-0.25343514945892737,0.6078410230084504
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user,25,0.6492307692307692,0.5972259373106275,-0.000575545270245015,0.8606331998539816
+fixed NeuMF | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,25,0.6492307692307692,0.010933301262744631,-0.41107954323133367,0.5423209255762426
+fixed NeuMF | without below-10k,d_spec (binary),P@10,mean inter/user,25,0.8207692307692308,0.7292127620190743,0.30144703963245106,0.8815887281065359
+fixed NeuMF | without below-10k,d_spec (binary),P@10,mean inter/user + sparsity,25,0.8207692307692308,0.3132419036172577,-0.2022906975927557,0.731925014806983
+fixed NeuMF | without below-10k,d_spec (binary),NDCG@10,mean inter/user,25,0.8015384615384615,0.7551670630088317,0.392483332896206,0.8927221849645551
+fixed NeuMF | without below-10k,d_spec (binary),NDCG@10,mean inter/user + sparsity,25,0.8015384615384615,0.3463105208389684,-0.18593895080510742,0.7590968749163309
+fixed NeuMF | without below-10k,d_spec (binary),MRR@10,mean inter/user,25,0.8184615384615385,0.7309172469277952,0.34650773822654135,0.8938111580752767
+fixed NeuMF | without below-10k,d_spec (binary),MRR@10,mean inter/user + sparsity,25,0.8184615384615385,0.3506413210510979,-0.1839380797381202,0.7611888041078904
+fixed NeuMF | without below-10k,d_spec (binary),R@10,mean inter/user,25,0.74,0.7137171885906236,0.3521287528413068,0.8736364818499986
+fixed NeuMF | without below-10k,d_spec (binary),R@10,mean inter/user + sparsity,25,0.74,0.2650482671537712,-0.22538181891639536,0.7112820835584319
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user,14,0.0945054945054945,0.12079812126223413,-0.6150261632706996,0.8982833182666556
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,14,0.0945054945054945,0.4423695252092045,-0.3811892457771084,0.9469307516357219
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user,14,0.07692307692307693,0.08319191221821141,-0.5522435614247933,0.8905046378045623
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,14,0.07692307692307693,0.39419685051965764,-0.18598209036062724,0.932285365675856
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user,14,0.12967032967032965,0.16394372182465372,-0.4978569305540384,0.8697566174987076
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,14,0.12967032967032965,0.43784581000737843,-0.24245103911451615,0.9393829144126621
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user,14,0.02857142857142857,0.028716211638582737,-0.6323154066899541,0.8300036185606109
+fixed NeuMF | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,14,0.02857142857142857,0.3492202974707376,-0.3291355893716493,0.9068318844097429
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user,14,0.9076923076923077,0.9019715450427263,-0.13608939826636993,0.9966263176689114
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,14,0.9076923076923077,0.7437255402295814,-0.11550436631425817,0.9810376172834412
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user,14,0.8505494505494505,0.8092331765980467,-0.38698375793091977,0.9784990542099747
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,14,0.8505494505494505,0.4789245521028602,-0.31675465302286215,0.9368544423811834
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user,14,0.8725274725274725,0.8427595594255876,-0.2614537672698322,0.9774568814446769
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,14,0.8725274725274725,0.6590715375556409,-0.13065785650623157,0.9547971924185616
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user,14,0.8373626373626375,0.7930244283552993,-0.36023432831339036,0.9763474151346486
+fixed NeuMF | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,14,0.8373626373626375,0.37478131028442335,-0.5122951442875335,0.89796481544221
+fixed NeuMF | without below-10k,d_spec (ratings),P@10,mean inter/user,14,0.8549450549450549,0.7936855889739153,0.32528494513453904,0.9790505676834586
+fixed NeuMF | without below-10k,d_spec (ratings),P@10,mean inter/user + sparsity,14,0.8549450549450549,0.7078430863065304,0.16644644157375485,0.9687151647249108
+fixed NeuMF | without below-10k,d_spec (ratings),NDCG@10,mean inter/user,14,0.832967032967033,0.7826492814079782,0.2687427359476264,0.9999999999999999
+fixed NeuMF | without below-10k,d_spec (ratings),NDCG@10,mean inter/user + sparsity,14,0.832967032967033,0.6910572173254581,0.1042938182312522,0.9970114998515985
+fixed NeuMF | without below-10k,d_spec (ratings),MRR@10,mean inter/user,14,0.8769230769230769,0.8257280356623087,0.4012338424408444,0.9999999999999999
+fixed NeuMF | without below-10k,d_spec (ratings),MRR@10,mean inter/user + sparsity,14,0.8769230769230769,0.7480298851678743,0.25932222803756916,0.9999999999999998
+fixed NeuMF | without below-10k,d_spec (ratings),R@10,mean inter/user,14,0.7582417582417583,0.6848168947488888,-0.08549996752307629,0.9586944086464696
+fixed NeuMF | without below-10k,d_spec (ratings),R@10,mean inter/user + sparsity,14,0.7582417582417583,0.5095569167899563,-0.49053953715122717,0.9648481780690131
+fixed CDAE | all,RMSE_SC raw (binary),P@10,mean inter/user,27,-0.17887667887667885,0.20270806665206056,-0.2527536478239402,0.5024991061411425
+fixed CDAE | all,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,27,-0.17887667887667885,0.14548214486480276,-0.3334959211515125,0.5291273360490568
+fixed CDAE | all,RMSE_SC raw (binary),NDCG@10,mean inter/user,27,-0.06043956043956044,0.20973969878588417,-0.2576987381043305,0.5212297660510297
+fixed CDAE | all,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,27,-0.06043956043956044,0.16211709066191363,-0.33817103732967224,0.5417913072929142
+fixed CDAE | all,RMSE_SC raw (binary),MRR@10,mean inter/user,27,-0.1568986568986569,0.21435572817622273,-0.24549740680541923,0.5231485736111722
+fixed CDAE | all,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,27,-0.1568986568986569,0.16156498076454137,-0.3711441611135926,0.5345343244458219
+fixed CDAE | all,RMSE_SC raw (binary),R@10,mean inter/user,27,0.009768009768009768,0.19331737722923203,-0.227527850577226,0.522076206490152
+fixed CDAE | all,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,27,0.009768009768009768,0.14866187510678686,-0.3170911975940396,0.5290199478823814
+fixed CDAE | all,RMSE_SC norm (binary),P@10,mean inter/user,27,0.7362637362637362,0.6644497604049221,0.29506503889553165,0.859717707954418
+fixed CDAE | all,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,27,0.7362637362637362,0.5218056399862352,0.12841932424558616,0.7892844311382347
+fixed CDAE | all,RMSE_SC norm (binary),NDCG@10,mean inter/user,27,0.6648351648351648,0.6213711601500994,0.27790048228009107,0.8395479936098561
+fixed CDAE | all,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,27,0.6648351648351648,0.545470114734485,0.18649219209153123,0.7827711623101244
+fixed CDAE | all,RMSE_SC norm (binary),MRR@10,mean inter/user,27,0.7264957264957265,0.656430554386772,0.2774937574641334,0.8605677195575341
+fixed CDAE | all,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,27,0.7264957264957265,0.5403985396585846,0.15974241061827682,0.7874163769861148
+fixed CDAE | all,RMSE_SC norm (binary),R@10,mean inter/user,27,0.6068376068376069,0.5979768520966238,0.24611323336518054,0.8114252165725861
+fixed CDAE | all,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,27,0.6068376068376069,0.5520011563045902,0.17905130504776293,0.7853413458946819
+fixed CDAE | all,d_spec (binary),P@10,mean inter/user,27,0.7582417582417582,0.6825743775599107,0.2033990313550688,0.8640328323040283
+fixed CDAE | all,d_spec (binary),P@10,mean inter/user + sparsity,27,0.7582417582417582,0.5487069175839481,0.00644874966644325,0.7915851216568385
+fixed CDAE | all,d_spec (binary),NDCG@10,mean inter/user,27,0.6788766788766789,0.6450353783709252,0.19078439361439906,0.8482001277347979
+fixed CDAE | all,d_spec (binary),NDCG@10,mean inter/user + sparsity,27,0.6788766788766789,0.5681987245283483,0.057430893099696054,0.798691287551098
+fixed CDAE | all,d_spec (binary),MRR@10,mean inter/user,27,0.7344322344322345,0.6576943744204297,0.15982475489153716,0.8568435534472716
+fixed CDAE | all,d_spec (binary),MRR@10,mean inter/user + sparsity,27,0.7344322344322345,0.5341542340518479,0.05025309705910678,0.7871495088381154
+fixed CDAE | all,d_spec (binary),R@10,mean inter/user,27,0.5976800976800977,0.6042346014651212,0.15587425482883407,0.815356230942509
+fixed CDAE | all,d_spec (binary),R@10,mean inter/user + sparsity,27,0.5976800976800977,0.5423248121464107,0.03144997247248293,0.7705936929899652
+fixed CDAE | all,RMSE_SC raw (ratings),P@10,mean inter/user,16,-0.01764705882352941,-0.02080125735844611,-0.5885268866530977,0.7373077020179385
+fixed CDAE | all,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,16,-0.01764705882352941,0.1638350605135131,-0.38424535140059723,0.7675746111940048
+fixed CDAE | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user,16,-0.014705882352941175,-0.01531589335482566,-0.5540884891494137,0.8130502520896659
+fixed CDAE | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,16,-0.014705882352941175,0.10525020083353431,-0.5131331127088019,0.8198114065069156
+fixed CDAE | all,RMSE_SC raw (ratings),MRR@10,mean inter/user,16,-0.014705882352941175,-0.017297103631468108,-0.5818950138065151,0.7533269047149951
+fixed CDAE | all,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,16,-0.014705882352941175,0.15932880083618928,-0.38594510372492485,0.7689724871368552
+fixed CDAE | all,RMSE_SC raw (ratings),R@10,mean inter/user,16,0.0411764705882353,0.04202555931245648,-0.5089318181324505,0.8124612846929956
+fixed CDAE | all,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,16,0.0411764705882353,0.14454978274975938,-0.4663482591058677,0.8087483517856313
+fixed CDAE | all,RMSE_SC norm (ratings),P@10,mean inter/user,16,0.7617647058823529,0.6789523552251183,-0.18572129981093777,0.9401640186600336
+fixed CDAE | all,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,16,0.7617647058823529,0.44136438655217425,-0.25618635366753134,0.8837700810029069
+fixed CDAE | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user,16,0.6382352941176471,0.5990131532092076,-0.14420755218231793,0.9152860807903862
+fixed CDAE | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,16,0.6382352941176471,0.49181203630874987,-0.11572802057590031,0.8389315052119514
+fixed CDAE | all,RMSE_SC norm (ratings),MRR@10,mean inter/user,16,0.7470588235294118,0.6595854499644777,-0.16966658854833255,0.9372520258484274
+fixed CDAE | all,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,16,0.7470588235294118,0.42655118213100174,-0.21744404681519008,0.8777120076697627
+fixed CDAE | all,RMSE_SC norm (ratings),R@10,mean inter/user,16,0.5588235294117647,0.5396710356880492,-0.1790659155622916,0.875416701757551
+fixed CDAE | all,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,16,0.5588235294117647,0.47424745746214847,-0.1280992520535703,0.8031188433678355
+fixed CDAE | all,d_spec (ratings),P@10,mean inter/user,16,0.8323529411764706,0.7598577473922706,0.2701896718857915,0.9338381446495372
+fixed CDAE | all,d_spec (ratings),P@10,mean inter/user + sparsity,16,0.8323529411764706,0.712205437220078,0.20290482182596922,0.923765441509124
+fixed CDAE | all,d_spec (ratings),NDCG@10,mean inter/user,16,0.7441176470588236,0.7448535890105106,0.2919419260171203,0.9478571037604282
+fixed CDAE | all,d_spec (ratings),NDCG@10,mean inter/user + sparsity,16,0.7441176470588236,0.6962845585890485,0.18907446273230546,0.938717012705632
+fixed CDAE | all,d_spec (ratings),MRR@10,mean inter/user,16,0.8470588235294119,0.7819791828412629,0.3530471044244301,0.9490984915792617
+fixed CDAE | all,d_spec (ratings),MRR@10,mean inter/user + sparsity,16,0.8470588235294119,0.7394841058722982,0.23101966260499546,0.9417448653891181
+fixed CDAE | all,d_spec (ratings),R@10,mean inter/user,16,0.6852941176470588,0.7141435912975734,0.27006601448088674,0.9369316469082829
+fixed CDAE | all,d_spec (ratings),R@10,mean inter/user + sparsity,16,0.6852941176470588,0.6711694970221699,0.05396283343152457,0.9246060992858594
+fixed CDAE | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user,20,-0.08872180451127819,0.2629032373827137,-0.28118343372600235,0.5808055490265893
+fixed CDAE | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,20,-0.08872180451127819,0.42146383056701386,-0.12842715331379126,0.7310167693286603
+fixed CDAE | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user,20,0.04360902255639097,0.26391393605139857,-0.2750982707473929,0.6325798976144368
+fixed CDAE | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,20,0.04360902255639097,0.38705400155216574,-0.16012881999421283,0.7143971496837871
+fixed CDAE | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user,20,-0.08270676691729321,0.26836302113882005,-0.2804221285952185,0.6017277264216023
+fixed CDAE | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,20,-0.08270676691729321,0.4220271011549955,-0.06877387144060948,0.7183652510539064
+fixed CDAE | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user,20,0.11729323308270674,0.2178713455281028,-0.24336269764618051,0.6305011286016505
+fixed CDAE | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,20,0.11729323308270674,0.30051640975902777,-0.23531121868785998,0.6982825090869359
+fixed CDAE | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user,20,0.875187969924812,0.853753844596018,0.5293918465190517,0.9403389093497344
+fixed CDAE | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,20,0.875187969924812,0.7151084451846084,0.3723988685031124,0.8960431274278688
+fixed CDAE | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user,20,0.7894736842105263,0.8428564757707372,0.5713447555222861,0.940631388638607
+fixed CDAE | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,20,0.7894736842105263,0.7397870138581263,0.42126559405169,0.8977710826435935
+fixed CDAE | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user,20,0.8781954887218045,0.8596949747910011,0.5527482849461037,0.9479155129742377
+fixed CDAE | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,20,0.8781954887218045,0.7343642012199917,0.3675810004389318,0.9040433068590666
+fixed CDAE | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user,20,0.6646616541353383,0.8016049109868857,0.5337328213431392,0.9035721968296989
+fixed CDAE | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,20,0.6646616541353383,0.7270566006024486,0.32936246685512516,0.8821842713218928
+fixed CDAE | without below-budget,d_spec (binary),P@10,mean inter/user,20,0.77593984962406,0.7070882939217079,0.09401383886846756,0.8756905724751273
+fixed CDAE | without below-budget,d_spec (binary),P@10,mean inter/user + sparsity,20,0.77593984962406,0.39018318125671647,-0.16322684313266234,0.7632272932953358
+fixed CDAE | without below-budget,d_spec (binary),NDCG@10,mean inter/user,20,0.7097744360902255,0.6910929390422951,0.16642525892400187,0.8762942655468836
+fixed CDAE | without below-budget,d_spec (binary),NDCG@10,mean inter/user + sparsity,20,0.7097744360902255,0.43886856572964533,-0.1384313508570335,0.803231324681822
+fixed CDAE | without below-budget,d_spec (binary),MRR@10,mean inter/user,20,0.7699248120300751,0.6999619792908232,0.12523314765578958,0.880090359303175
+fixed CDAE | without below-budget,d_spec (binary),MRR@10,mean inter/user + sparsity,20,0.7699248120300751,0.3887907645989172,-0.11137056895915054,0.7445954577338493
+fixed CDAE | without below-budget,d_spec (binary),R@10,mean inter/user,20,0.5624060150375939,0.6008529239098429,-0.03294679656475683,0.8257787724140974
+fixed CDAE | without below-budget,d_spec (binary),R@10,mean inter/user + sparsity,20,0.5624060150375939,0.36177479319931205,-0.2319675178757703,0.7694281577674035
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user,12,-0.14685314685314685,-0.16316679567227335,-0.7587576197187741,0.8485389280876058
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,12,-0.14685314685314685,-0.028392080401358193,-0.6973607388970173,0.9397638975386415
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user,12,-0.06993006993006995,-0.07051169953368236,-0.7422743011925639,0.8547865617764285
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,12,-0.06993006993006995,0.05304487919786849,-0.6954475838855334,0.9314749166230529
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user,12,-0.14685314685314685,-0.16316679567227335,-0.7631569029688616,0.8370977557453262
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,12,-0.14685314685314685,-0.028392080401358193,-0.7038352563881664,0.9033871436322045
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user,12,0.0,0.0006879516808442412,-0.7047770820216903,0.8534964493557985
+fixed CDAE | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,12,0.0,0.10808558635121672,-0.6734411478480988,0.9011587828657923
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user,12,0.8951048951048951,0.8803614828186693,0.22683302508265948,0.9959522532954238
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,12,0.8951048951048951,0.7612637180656047,-0.07824811664384268,0.9991847669024286
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user,12,0.7762237762237763,0.8048843447832807,0.15442599094629514,0.9694174726961248
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,12,0.7762237762237763,0.7139480956815762,-0.16791383737006724,0.9475978324903045
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user,12,0.8951048951048951,0.8803614828186693,0.18704991010009203,0.9959211555527859
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,12,0.8951048951048951,0.7612637180656047,-0.11029686986264571,0.9969021003880663
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user,12,0.6643356643356644,0.7464404802696336,0.1357500108110596,0.9456438990606348
+fixed CDAE | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,12,0.6643356643356644,0.6935644675956901,-0.16404783723120062,0.941971978802559
+fixed CDAE | without below-budget,d_spec (ratings),P@10,mean inter/user,12,0.7062937062937064,0.6519897027429473,0.0068910734109642645,0.927182049500198
+fixed CDAE | without below-budget,d_spec (ratings),P@10,mean inter/user + sparsity,12,0.7062937062937064,0.5072967888281217,-0.30960834302916407,0.9224150279721252
+fixed CDAE | without below-budget,d_spec (ratings),NDCG@10,mean inter/user,12,0.6293706293706295,0.658519871083329,0.08245147812765821,0.930000450533073
+fixed CDAE | without below-budget,d_spec (ratings),NDCG@10,mean inter/user + sparsity,12,0.6293706293706295,0.5403208315544161,-0.2654596559126456,0.9312613373726056
+fixed CDAE | without below-budget,d_spec (ratings),MRR@10,mean inter/user,12,0.7062937062937064,0.6519897027429473,0.10891036728114964,0.9364866089866276
+fixed CDAE | without below-budget,d_spec (ratings),MRR@10,mean inter/user + sparsity,12,0.7062937062937064,0.5072967888281217,-0.3804314175482422,0.9125492521379984
+fixed CDAE | without below-budget,d_spec (ratings),R@10,mean inter/user,12,0.49650349650349657,0.584073317009478,-0.1159110987810466,0.9028199632407674
+fixed CDAE | without below-budget,d_spec (ratings),R@10,mean inter/user + sparsity,12,0.49650349650349657,0.4708016039003367,-0.44157272306751055,0.9136924057210601
+fixed CDAE | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user,25,-0.1376923076923077,0.23688201221836983,-0.2201621283695805,0.5285884162194985
+fixed CDAE | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,25,-0.1376923076923077,0.2434995648333518,-0.26840874109781615,0.5867041766482214
+fixed CDAE | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user,25,-0.02846153846153846,0.23634459245482425,-0.23981946842748278,0.5583102926044291
+fixed CDAE | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,25,-0.02846153846153846,0.23624477116885031,-0.2939146245626287,0.5893467539518854
+fixed CDAE | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user,25,-0.11846153846153845,0.2491976168006487,-0.20614786179302363,0.5423195876336234
+fixed CDAE | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,25,-0.11846153846153845,0.25558232529327984,-0.300008799843594,0.6171466705275477
+fixed CDAE | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user,25,0.05692307692307692,0.2229389475191101,-0.20132642999595876,0.5612201387525393
+fixed CDAE | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,25,0.05692307692307692,0.2193066972384473,-0.2517968117176328,0.586726227180546
+fixed CDAE | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user,25,0.8184615384615385,0.7638844354609121,0.46599744144858396,0.9011582120588784
+fixed CDAE | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,25,0.8184615384615385,0.6643490710396748,0.34946415185517465,0.8612977654706968
+fixed CDAE | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user,25,0.7361538461538463,0.7165575038313942,0.3846161591771253,0.8837327396023975
+fixed CDAE | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,25,0.7361538461538463,0.6508094153254257,0.3458967803705396,0.857359787351832
+fixed CDAE | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user,25,0.8092307692307691,0.7562292664382101,0.43057383810836836,0.9006423256695908
+fixed CDAE | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,25,0.8092307692307691,0.6685835004392362,0.3530774419506676,0.8637701637498251
+fixed CDAE | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user,25,0.6676923076923077,0.7022302386039555,0.35623746223995795,0.8518738597324058
+fixed CDAE | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,25,0.6676923076923077,0.6628372171559758,0.34722231543688836,0.8479774911772756
+fixed CDAE | without below-10k,d_spec (binary),P@10,mean inter/user,25,0.7653846153846153,0.6917366790387613,0.20098035633148612,0.8700286070647325
+fixed CDAE | without below-10k,d_spec (binary),P@10,mean inter/user + sparsity,25,0.7653846153846153,0.5394692032900958,0.026817482404648412,0.7868508673057903
+fixed CDAE | without below-10k,d_spec (binary),NDCG@10,mean inter/user,25,0.6953846153846154,0.665660124569547,0.2061812959712867,0.8537050832747918
+fixed CDAE | without below-10k,d_spec (binary),NDCG@10,mean inter/user + sparsity,25,0.6953846153846154,0.5722445161142622,0.07221441209453862,0.8039674522307604
+fixed CDAE | without below-10k,d_spec (binary),MRR@10,mean inter/user,25,0.7476923076923078,0.6733418763410195,0.194652679413383,0.8552336588487681
+fixed CDAE | without below-10k,d_spec (binary),MRR@10,mean inter/user + sparsity,25,0.7476923076923078,0.527718827550314,0.06364802584762955,0.7688416124748647
+fixed CDAE | without below-10k,d_spec (binary),R@10,mean inter/user,25,0.5976923076923077,0.6179673196938298,0.1482827041259538,0.8258737219630484
+fixed CDAE | without below-10k,d_spec (binary),R@10,mean inter/user + sparsity,25,0.5976923076923077,0.53203585598281,0.03809438742497379,0.7878812160051085
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user,14,-0.09010989010989012,-0.10708687199680465,-0.6527798682891839,0.8063085716117236
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,14,-0.09010989010989012,0.04225439247660327,-0.499133985203397,0.850776914275007
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user,14,-0.04615384615384615,-0.04891732229250046,-0.630643267119217,0.8596865344721031
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,14,-0.04615384615384615,0.0683608823500033,-0.5675229204167226,0.8962112746552845
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user,14,-0.09010989010989012,-0.10708687199680465,-0.6686002742473722,0.7927708646323409
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,14,-0.09010989010989012,0.04225439247660327,-0.4914523774327104,0.8476545270713388
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user,14,0.01098901098901099,0.010291266489249528,-0.5870753847191442,0.8306369214716007
+fixed CDAE | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,14,0.01098901098901099,0.11405880788293359,-0.5513384361882139,0.8575463268546275
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user,14,0.8593406593406594,0.8171613948760412,-0.1950964464096355,0.9721656147453487
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,14,0.8593406593406594,0.6253955880207901,-0.12295497896749326,0.9514901794839601
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user,14,0.7274725274725276,0.7228304913992487,-0.23154038311830694,0.951731551234489
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,14,0.7274725274725276,0.6051291128656615,-0.1681725872294228,0.9103240464711202
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user,14,0.8593406593406594,0.8171613948760412,-0.14773629421243073,0.9701913062760006
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,14,0.8593406593406594,0.6253955880207901,-0.17777367863472984,0.9554468545155803
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user,14,0.6395604395604396,0.6677799204256464,-0.28332052497318605,0.9243111063514844
+fixed CDAE | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,14,0.6395604395604396,0.5942908153234172,-0.14312859531243766,0.8775202201358046
+fixed CDAE | without below-10k,d_spec (ratings),P@10,mean inter/user,14,0.7978021978021977,0.7279484134301504,0.13803125935058372,0.9367066656681503
+fixed CDAE | without below-10k,d_spec (ratings),P@10,mean inter/user + sparsity,14,0.7978021978021977,0.5889141423084603,-0.04559273975648092,0.9130670782577952
+fixed CDAE | without below-10k,d_spec (ratings),NDCG@10,mean inter/user,14,0.7186813186813187,0.7247506888903584,0.2210310917194504,0.9463955368976381
+fixed CDAE | without below-10k,d_spec (ratings),NDCG@10,mean inter/user + sparsity,14,0.7186813186813187,0.6190226165886814,-0.05023410227758729,0.9384836227501432
+fixed CDAE | without below-10k,d_spec (ratings),MRR@10,mean inter/user,14,0.7978021978021977,0.7279484134301504,0.15448791878804055,0.9371175722950873
+fixed CDAE | without below-10k,d_spec (ratings),MRR@10,mean inter/user + sparsity,14,0.7978021978021977,0.5889141423084603,-0.04862454523246464,0.9143922533426567
+fixed CDAE | without below-10k,d_spec (ratings),R@10,mean inter/user,14,0.6307692307692307,0.6755121107350803,0.10519779473801916,0.9195830774742036
+fixed CDAE | without below-10k,d_spec (ratings),R@10,mean inter/user + sparsity,14,0.6307692307692307,0.5799515256801998,-0.20228231512406775,0.9129142066530005
+most-popular reference | all,RMSE_SC raw (binary),P@10,mean inter/user,27,-0.2503052503052503,0.17361209437714104,-0.28399817108210235,0.4875905115322972
+most-popular reference | all,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,27,-0.2503052503052503,0.08792549101872585,-0.35246253356578167,0.4326453266389439
+most-popular reference | all,RMSE_SC raw (binary),NDCG@10,mean inter/user,27,-0.152014652014652,0.14585113464013696,-0.31555485285625967,0.44824680476164347
+most-popular reference | all,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,27,-0.152014652014652,0.04254632541306476,-0.36959392322669415,0.40142725545240304
+most-popular reference | all,RMSE_SC raw (binary),MRR@10,mean inter/user,27,-0.21978021978021978,0.1772418557048901,-0.2949505138888905,0.4679262403245926
+most-popular reference | all,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,27,-0.21978021978021978,0.09110119232437994,-0.3693016333548481,0.4368080080757446
+most-popular reference | all,RMSE_SC raw (binary),R@10,mean inter/user,27,-0.21245421245421242,-0.05340730202477858,-0.461873831701172,0.37273443286447794
+most-popular reference | all,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,27,-0.21245421245421242,-0.1955343559011415,-0.5715578320671904,0.38695504197941466
+most-popular reference | all,RMSE_SC norm (binary),P@10,mean inter/user,27,0.78998778998779,0.7228403035858325,0.3449503455798513,0.8938278015595726
+most-popular reference | all,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,27,0.78998778998779,0.3874982543398729,-0.1277976217425446,0.7623075355306206
+most-popular reference | all,RMSE_SC norm (binary),NDCG@10,mean inter/user,27,0.796092796092796,0.7593799946443869,0.3896395312395882,0.9078494260175032
+most-popular reference | all,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,27,0.796092796092796,0.4313346394244782,-0.059480907838629735,0.7790360294549686
+most-popular reference | all,RMSE_SC norm (binary),MRR@10,mean inter/user,27,0.8137973137973138,0.7584614918855316,0.4078686054546277,0.8984326374758866
+most-popular reference | all,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,27,0.8137973137973138,0.44419233837485234,-0.06867020327600915,0.7802278096127474
+most-popular reference | all,RMSE_SC norm (binary),R@10,mean inter/user,27,0.6721611721611721,0.6469436375329835,0.2469280231478791,0.8692351190646135
+most-popular reference | all,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,27,0.6721611721611721,0.3338858931936924,-0.11655210085283745,0.7281183141741694
+most-popular reference | all,d_spec (binary),P@10,mean inter/user,27,0.7503052503052503,0.6477423025499093,0.15151247279171906,0.8243324909385062
+most-popular reference | all,d_spec (binary),P@10,mean inter/user + sparsity,27,0.7503052503052503,0.27359027058401253,-0.2702434173326305,0.6215350803141008
+most-popular reference | all,d_spec (binary),NDCG@10,mean inter/user,27,0.7423687423687424,0.6961859324543833,0.301663711997085,0.8312924917688467
+most-popular reference | all,d_spec (binary),NDCG@10,mean inter/user + sparsity,27,0.7423687423687424,0.3390587032682135,-0.1856762149203384,0.6600828401739953
+most-popular reference | all,d_spec (binary),MRR@10,mean inter/user,27,0.7533577533577533,0.6644276823955194,0.2582245645353801,0.8209081702440473
+most-popular reference | all,d_spec (binary),MRR@10,mean inter/user + sparsity,27,0.7533577533577533,0.28478609389812304,-0.21747492659292628,0.6206762291718597
+most-popular reference | all,d_spec (binary),R@10,mean inter/user,27,0.6092796092796092,0.5815562920730146,0.1020187803086334,0.7801193627826322
+most-popular reference | all,d_spec (binary),R@10,mean inter/user + sparsity,27,0.6092796092796092,0.242299319664137,-0.3164132290298494,0.6057552955103943
+most-popular reference | all,RMSE_SC raw (ratings),P@10,mean inter/user,16,0.023529411764705882,0.030373055864079936,-0.5821101306220765,0.7867044708391773
+most-popular reference | all,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,16,0.023529411764705882,0.31072183832902095,-0.3083073791875789,0.8792382626919987
+most-popular reference | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user,16,0.0823529411764706,0.09707253433941511,-0.5243579736200183,0.8221297217323484
+most-popular reference | all,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,16,0.0823529411764706,0.4886248387805917,-0.019220858847505056,0.907200893181423
+most-popular reference | all,RMSE_SC raw (ratings),MRR@10,mean inter/user,16,0.014705882352941175,0.018485077843821227,-0.589395052801883,0.7603277000612204
+most-popular reference | all,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,16,0.014705882352941175,0.36850930035093893,-0.274477568412269,0.9150325848928574
+most-popular reference | all,RMSE_SC raw (ratings),R@10,mean inter/user,16,0.07941176470588236,0.09187766761925266,-0.5049154827680417,0.8141129902161351
+most-popular reference | all,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,16,0.07941176470588236,0.362922721123732,-0.16838516064598502,0.8628587213487624
+most-popular reference | all,RMSE_SC norm (ratings),P@10,mean inter/user,16,0.8029411764705883,0.7296224876490969,-0.17804894215507125,0.9293578276658699
+most-popular reference | all,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,16,0.8029411764705883,0.38435695530408504,-0.33592509335371773,0.8297136774579752
+most-popular reference | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user,16,0.8088235294117646,0.7426334037151985,-0.14679777062687283,0.9291226762118177
+most-popular reference | all,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,16,0.8088235294117646,0.3127839773333965,-0.2668308044604964,0.78160961736247
+most-popular reference | all,RMSE_SC norm (ratings),MRR@10,mean inter/user,16,0.8588235294117647,0.8098819159515999,0.1145968699020859,0.9506578155878993
+most-popular reference | all,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,16,0.8588235294117647,0.4842307220881513,-0.11559025822840843,0.8501340464918462
+most-popular reference | all,RMSE_SC norm (ratings),R@10,mean inter/user,16,0.7058823529411764,0.6094628599076941,-0.3006446977266973,0.8981655149828728
+most-popular reference | all,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,16,0.7058823529411764,0.17187577374034743,-0.5141051868741536,0.7110107749536106
+most-popular reference | all,d_spec (ratings),P@10,mean inter/user,16,0.7794117647058825,0.6528764542335699,-0.032868520989899334,0.904233851022276
+most-popular reference | all,d_spec (ratings),P@10,mean inter/user + sparsity,16,0.7794117647058825,0.580329499768776,-0.021919158956637437,0.8337218174711126
+most-popular reference | all,d_spec (ratings),NDCG@10,mean inter/user,16,0.7852941176470588,0.6916235752923378,-0.020402023600535335,0.9250718686162822
+most-popular reference | all,d_spec (ratings),NDCG@10,mean inter/user + sparsity,16,0.7852941176470588,0.6713853680567584,0.025357139145560523,0.9302139883319732
+most-popular reference | all,d_spec (ratings),MRR@10,mean inter/user,16,0.7823529411764706,0.6641294151956694,0.07876032458377864,0.9105528257998268
+most-popular reference | all,d_spec (ratings),MRR@10,mean inter/user + sparsity,16,0.7823529411764706,0.6284661162018499,0.1286672000149551,0.8874024970189857
+most-popular reference | all,d_spec (ratings),R@10,mean inter/user,16,0.6911764705882353,0.5668459762026085,-0.20078737894178889,0.8948176769979307
+most-popular reference | all,d_spec (ratings),R@10,mean inter/user + sparsity,16,0.6911764705882353,0.44903121177861044,-0.2813382306725756,0.8528325225390692
+most-popular reference | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user,20,-0.22105263157894736,0.12665308935790165,-0.4010469858685356,0.5005872723070375
+most-popular reference | without below-budget,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,20,-0.22105263157894736,0.2875504453122015,-0.2957435549223017,0.6500309880534564
+most-popular reference | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user,20,-0.16541353383458643,0.08518559919163733,-0.4593225507187277,0.43972933168982853
+most-popular reference | without below-budget,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,20,-0.16541353383458643,0.23167729543639337,-0.29503681009104865,0.575185425557542
+most-popular reference | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user,20,-0.20150375939849624,0.13776938628586713,-0.3856945561171611,0.5040996425834167
+most-popular reference | without below-budget,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,20,-0.20150375939849624,0.2972042326960294,-0.3114142532945353,0.6340427894334848
+most-popular reference | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user,20,-0.2706766917293233,-0.22588557710501372,-0.6033903743874081,0.24319395987320805
+most-popular reference | without below-budget,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,20,-0.2706766917293233,-0.23316851179907347,-0.6778969838497544,0.5369566182072009
+most-popular reference | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user,20,0.8721804511278194,0.8244300721374735,0.37112361211675043,0.9436695130467031
+most-popular reference | without below-budget,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,20,0.8721804511278194,0.5862774937283968,0.009976442504324655,0.8884344586630024
+most-popular reference | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user,20,0.8526315789473683,0.8619776189008884,0.482227127578614,0.9440491260665897
+most-popular reference | without below-budget,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,20,0.8526315789473683,0.6673139737236974,0.18528817684297566,0.8985148647613284
+most-popular reference | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user,20,0.8676691729323308,0.8255056521160038,0.35055569852080715,0.9432458131619124
+most-popular reference | without below-budget,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,20,0.8676691729323308,0.5965344320933774,0.030648511776644433,0.8888794635681773
+most-popular reference | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user,20,0.6300751879699248,0.7105897784026948,0.3086161492479698,0.9019305012577947
+most-popular reference | without below-budget,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,20,0.6300751879699248,0.4594851955535813,-0.1450088491261442,0.818930427706016
+most-popular reference | without below-budget,d_spec (binary),P@10,mean inter/user,20,0.7654135338345864,0.680059752798372,0.0002790158010124858,0.8591181905333497
+most-popular reference | without below-budget,d_spec (binary),P@10,mean inter/user + sparsity,20,0.7654135338345864,0.1837535936092932,-0.42111643939176907,0.6654822358637451
+most-popular reference | without below-budget,d_spec (binary),NDCG@10,mean inter/user,20,0.7654135338345864,0.7168863533748263,0.0575582506750859,0.8743660477154737
+most-popular reference | without below-budget,d_spec (binary),NDCG@10,mean inter/user + sparsity,20,0.7654135338345864,0.2526247246639672,-0.33778778247577684,0.6588198472841429
+most-popular reference | without below-budget,d_spec (binary),MRR@10,mean inter/user,20,0.7624060150375939,0.6801083678089602,0.015296145070650847,0.8637285766411985
+most-popular reference | without below-budget,d_spec (binary),MRR@10,mean inter/user + sparsity,20,0.7624060150375939,0.20308499147873357,-0.35283086118620915,0.6495511039435952
+most-popular reference | without below-budget,d_spec (binary),R@10,mean inter/user,20,0.5398496240601504,0.5439324520177152,-0.03146481843837224,0.798326013279247
+most-popular reference | without below-budget,d_spec (binary),R@10,mean inter/user + sparsity,20,0.5398496240601504,0.09023303425175801,-0.44759624939690984,0.567227751761639
+most-popular reference | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user,12,0.034965034965034975,0.03587014598042498,-0.6399309239649582,0.8660458965813541
+most-popular reference | without below-budget,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,12,0.034965034965034975,0.32421829189608936,-0.7660585420759917,0.9617501627916255
+most-popular reference | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user,12,0.10489510489510491,0.10863446968307104,-0.618061357218238,0.8917453576792773
+most-popular reference | without below-budget,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,12,0.10489510489510491,0.5389224415168781,-0.26717214134412737,0.9623854942605437
+most-popular reference | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user,12,0.034965034965034975,0.03587014598042498,-0.647691469998916,0.8670827240266632
+most-popular reference | without below-budget,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,12,0.034965034965034975,0.32421829189608936,-0.7489602906276617,0.9614766935352959
+most-popular reference | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user,12,0.1398601398601399,0.14154637252592112,-0.6060727521784606,0.8553185319975434
+most-popular reference | without below-budget,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,12,0.1398601398601399,0.4599305071603116,-0.27901351194350177,0.9430122862962582
+most-popular reference | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user,12,0.8881118881118882,0.8766244303916637,0.04585963930801725,0.990428775835019
+most-popular reference | without below-budget,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,12,0.8881118881118882,0.7044970952730364,-0.06400853295468206,0.983497641886466
+most-popular reference | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user,12,0.8531468531468532,0.8346126524802465,-0.04236169621061634,0.979515721805013
+most-popular reference | without below-budget,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,12,0.8531468531468532,0.5686184842659461,-0.4395807954642688,0.9428104112907661
+most-popular reference | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user,12,0.8881118881118882,0.8766244303916637,0.0498388143781622,0.9903431082342012
+most-popular reference | without below-budget,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,12,0.8881118881118882,0.7044970952730364,-0.07546517827670773,0.9756508772163709
+most-popular reference | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user,12,0.7552447552447553,0.7439503020935124,-0.14979156776866634,0.9766091754259284
+most-popular reference | without below-budget,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,12,0.7552447552447553,0.4152664912621503,-0.48899631935664567,0.9178052912374571
+most-popular reference | without below-budget,d_spec (ratings),P@10,mean inter/user,12,0.7132867132867133,0.6517577788097179,0.04008730975201191,0.9620940669937457
+most-popular reference | without below-budget,d_spec (ratings),P@10,mean inter/user + sparsity,12,0.7132867132867133,0.5073774324434298,-0.21985138032068705,0.9306873921445347
+most-popular reference | without below-budget,d_spec (ratings),NDCG@10,mean inter/user,12,0.6853146853146854,0.6405012767129444,-0.15347278602688197,0.9519110090673969
+most-popular reference | without below-budget,d_spec (ratings),NDCG@10,mean inter/user + sparsity,12,0.6853146853146854,0.5022685039283471,-0.678400204032962,0.9596044839821886
+most-popular reference | without below-budget,d_spec (ratings),MRR@10,mean inter/user,12,0.7132867132867133,0.6517577788097179,0.033625817845129774,0.9709733937947901
+most-popular reference | without below-budget,d_spec (ratings),MRR@10,mean inter/user + sparsity,12,0.7132867132867133,0.5073774324434298,-0.20288230366236343,0.9324327260968703
+most-popular reference | without below-budget,d_spec (ratings),R@10,mean inter/user,12,0.5944055944055945,0.5693844388716045,-0.2463644003232771,0.9371869302388718
+most-popular reference | without below-budget,d_spec (ratings),R@10,mean inter/user + sparsity,12,0.5944055944055945,0.3632199353649407,-0.656112111927253,0.9436617600928704
+most-popular reference | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user,25,-0.22384615384615386,0.15827750003354932,-0.31403049224073387,0.46758846997106474
+most-popular reference | without below-10k,RMSE_SC raw (binary),P@10,mean inter/user + sparsity,25,-0.22384615384615386,0.1757164566315845,-0.33263352102764554,0.5022335954966832
+most-popular reference | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user,25,-0.13,0.11815126664891633,-0.3576801345456565,0.43417155549082914
+most-popular reference | without below-10k,RMSE_SC raw (binary),NDCG@10,mean inter/user + sparsity,25,-0.13,0.11799394464522375,-0.31160678406609715,0.4694023180371222
+most-popular reference | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user,25,-0.21923076923076923,0.140215997778488,-0.31402318149702046,0.46788718123387646
+most-popular reference | without below-10k,RMSE_SC raw (binary),MRR@10,mean inter/user + sparsity,25,-0.21923076923076923,0.14391426284333875,-0.3708675192702406,0.47155354095864166
+most-popular reference | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user,25,-0.18307692307692305,-0.07469507672884675,-0.4662154610826949,0.37980402853925577
+most-popular reference | without below-10k,RMSE_SC raw (binary),R@10,mean inter/user + sparsity,25,-0.18307692307692305,-0.15177900230139119,-0.5457468308778926,0.468725391702856
+most-popular reference | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user,25,0.8492307692307692,0.7930130968776203,0.41777222699292765,0.9301999244747693
+most-popular reference | without below-10k,RMSE_SC norm (binary),P@10,mean inter/user + sparsity,25,0.8492307692307692,0.5378330046039521,-0.013657445887142537,0.8464789346439431
+most-popular reference | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user,25,0.8315384615384616,0.8273808727618256,0.48885586645581103,0.9329568575964605
+most-popular reference | without below-10k,RMSE_SC norm (binary),NDCG@10,mean inter/user + sparsity,25,0.8315384615384616,0.6018769874555533,0.1515565574694909,0.8542976113852624
+most-popular reference | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user,25,0.8361538461538461,0.7810614102697223,0.3941781742171188,0.9139235099624531
+most-popular reference | without below-10k,RMSE_SC norm (binary),MRR@10,mean inter/user + sparsity,25,0.8361538461538461,0.5368716148818611,0.04406168820164576,0.8369556643460453
+most-popular reference | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user,25,0.7161538461538461,0.7464492088164548,0.40367281019101137,0.911037438435288
+most-popular reference | without below-10k,RMSE_SC norm (binary),R@10,mean inter/user + sparsity,25,0.7161538461538461,0.4975891546067286,0.08685277665898807,0.8144415442720773
+most-popular reference | without below-10k,d_spec (binary),P@10,mean inter/user,25,0.7607692307692308,0.6689715035789352,0.20071948555066887,0.8297137349261791
+most-popular reference | without below-10k,d_spec (binary),P@10,mean inter/user + sparsity,25,0.7607692307692308,0.23198361624386685,-0.23220146918187523,0.6115556700004006
+most-popular reference | without below-10k,d_spec (binary),NDCG@10,mean inter/user,25,0.74,0.7112270373837226,0.3090417514191972,0.8395387660802414
+most-popular reference | without below-10k,d_spec (binary),NDCG@10,mean inter/user + sparsity,25,0.74,0.3044665351366761,-0.13194729547345066,0.6290832830811042
+most-popular reference | without below-10k,d_spec (binary),MRR@10,mean inter/user,25,0.7561538461538462,0.6706660512531606,0.2209627960470398,0.8270114652920324
+most-popular reference | without below-10k,d_spec (binary),MRR@10,mean inter/user + sparsity,25,0.7561538461538462,0.27872543315958936,-0.1653610408684469,0.6431415976820208
+most-popular reference | without below-10k,d_spec (binary),R@10,mean inter/user,25,0.6076923076923076,0.6142574494388149,0.08145858888057689,0.7921636162225563
+most-popular reference | without below-10k,d_spec (binary),R@10,mean inter/user + sparsity,25,0.6076923076923076,0.20790539138206537,-0.2819714447679435,0.5748772557074018
+most-popular reference | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user,14,0.02417582417582418,0.024477510821629328,-0.5817289061238483,0.8180047428188194
+most-popular reference | without below-10k,RMSE_SC raw (ratings),P@10,mean inter/user + sparsity,14,0.02417582417582418,0.31027525861616423,-0.40012421920804503,0.93372607892206
+most-popular reference | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user,14,0.11208791208791209,0.12093368647775328,-0.5432400349589905,0.8912616681674983
+most-popular reference | without below-10k,RMSE_SC raw (ratings),NDCG@10,mean inter/user + sparsity,14,0.11208791208791209,0.49497400851199197,-0.0600726597106138,0.9304983461398293
+most-popular reference | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user,14,0.05054945054945055,0.05547977132581736,-0.5775212851700129,0.8264161836953421
+most-popular reference | without below-10k,RMSE_SC raw (ratings),MRR@10,mean inter/user + sparsity,14,0.05054945054945055,0.3382371949096786,-0.41308975994970853,0.9172667056661447
+most-popular reference | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user,14,0.1076923076923077,0.11317318907711399,-0.554948370308191,0.8403320865162305
+most-popular reference | without below-10k,RMSE_SC raw (ratings),R@10,mean inter/user + sparsity,14,0.1076923076923077,0.41284640214003787,-0.22378724979251763,0.9085809761472203
+most-popular reference | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user,14,0.8769230769230769,0.8382047911897582,-0.04113610557359049,0.9729042362560915
+most-popular reference | without below-10k,RMSE_SC norm (ratings),P@10,mean inter/user + sparsity,14,0.8769230769230769,0.5448419293249513,-0.33753112562777654,0.9183863740938606
+most-popular reference | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user,14,0.8373626373626375,0.7972749764414416,-0.1476523373950956,0.9490319790449285
+most-popular reference | without below-10k,RMSE_SC norm (ratings),NDCG@10,mean inter/user + sparsity,14,0.8373626373626375,0.4050853007232772,-0.31783399860884193,0.833639371180667
+most-popular reference | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user,14,0.8681318681318682,0.8265135355136023,-0.03545286188338368,0.9641512718313101
+most-popular reference | without below-10k,RMSE_SC norm (ratings),MRR@10,mean inter/user + sparsity,14,0.8681318681318682,0.5398186932984915,-0.1284376406922256,0.9077324329932598
+most-popular reference | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user,14,0.7758241758241758,0.7347960631394433,-0.2607932576125943,0.9510793109089457
+most-popular reference | without below-10k,RMSE_SC norm (ratings),R@10,mean inter/user + sparsity,14,0.7758241758241758,0.31814598928228044,-0.42643146804656656,0.84270914954038
+most-popular reference | without below-10k,d_spec (ratings),P@10,mean inter/user,14,0.7714285714285714,0.6802785106168049,0.026778594638670213,0.9145860638573257
+most-popular reference | without below-10k,d_spec (ratings),P@10,mean inter/user + sparsity,14,0.7714285714285714,0.49799245091910643,-0.11393540932769121,0.8714224889021744
+most-popular reference | without below-10k,d_spec (ratings),NDCG@10,mean inter/user,14,0.767032967032967,0.7046718856534127,-0.030330588264893616,0.9503221402286754
+most-popular reference | without below-10k,d_spec (ratings),NDCG@10,mean inter/user + sparsity,14,0.767032967032967,0.547776261478936,-0.28655587169226165,0.9455716815848485
+most-popular reference | without below-10k,d_spec (ratings),MRR@10,mean inter/user,14,0.7890109890109891,0.7067354173380598,0.18379969897436244,0.9645894007117695
+most-popular reference | without below-10k,d_spec (ratings),MRR@10,mean inter/user + sparsity,14,0.7890109890109891,0.5473055147438406,-0.059453248699916514,0.9478823511602346
+most-popular reference | without below-10k,d_spec (ratings),R@10,mean inter/user,14,0.6967032967032967,0.6366200066593393,-0.18060422741206286,0.9120075281715933
+most-popular reference | without below-10k,d_spec (ratings),R@10,mean inter/user + sparsity,14,0.6967032967032967,0.4213735267751276,-0.3694866270269436,0.9050566651508644

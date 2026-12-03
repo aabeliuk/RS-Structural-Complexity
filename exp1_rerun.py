@@ -217,8 +217,15 @@ def prepare(names):
         ref = most_popular_reference(tr, va, te, items)
         info.update({f'mostpop_{k}@10': v for k, v in ref.items()})
         info['prepare_seconds'] = time.time() - t0
-        row = pd.DataFrame([info])
-        row.to_csv(mpath, mode='a', header=not os.path.exists(mpath), index=False)
+        # fixed column set: rows without the ratings variant must not shift the columns
+        for c in ['sc_rmse_raw_ratings', 'svd_rmse_ratings', 'sc_rmse_norm_ratings', 'd_spec_ratings']:
+            info.setdefault(c, np.nan)
+        if os.path.exists(mpath):
+            cols = list(pd.read_csv(mpath, nrows=0).columns)
+            assert set(cols) == set(info), f'column mismatch: {set(cols) ^ set(info)}'
+        else:
+            cols = list(info)
+        pd.DataFrame([info])[cols].to_csv(mpath, mode='a', header=not os.path.exists(mpath), index=False)
         print(f"{name}: {info['n_users']} users, {info['n_items_catalog']} items, train/valid/test "
               f"{info['n_train']}/{info['n_valid']}/{info['n_test']}, dup {info['duplicates_dropped']}, "
               f"{info['prepare_seconds']:.0f}s", flush=True)
