@@ -167,10 +167,9 @@ def structural(tr):
     return out
 
 
-def most_popular_reference(tr, va, te, items):
+def most_popular_reference(tr, va, te, items, K=10):
     """Most-popular ranking on the test rows: items ranked by training interactions, ties
     in catalog order, the user's training and validation items skipped; exact P/R/NDCG/MRR@10."""
-    K = 10
     disc = 1.0 / np.log2(np.arange(2, K + 2))
     pop = tr['item_id'].value_counts().reindex(items, fill_value=0)
     order = pop.index[np.argsort(-pop.to_numpy(), kind='stable')]
@@ -266,15 +265,55 @@ def train(names, models):
                   f"best_epoch={res.get('best_epoch')} epochs_run={counter['n']} {res['seconds']:.0f}s", flush=True)
 
 
+BEST_SET = ['BPR', 'CDAE', 'DMF', 'ItemKNN', 'LightGCN', 'MultiDAE', 'NeuMF', 'RecVAE', 'SGL']
+RUNS20 = OUT + 'runs_k20/'
+
+
+def retrain20(names):
+    """Retrain, with every top-k stored, the best-of model of each instance (highest
+    validation NDCG@10 among BEST_SET in the stored runs) plus LightGCN and NeuMF. The
+    stored @10 values must be reproduced; the deviation is recorded."""
+    os.makedirs(RUNS20, exist_ok=True)
+    rx.CONFIG['epochs'] = MAX_EPOCHS
+    runs = pd.DataFrame([json.load(open(f)) for f in glob.glob(RUNS + '*.json')])
+    ok = runs[(runs.status == 'success') & runs.model.isin(BEST_SET)]
+    best = ok.loc[ok.groupby('instance').valid_ndcg10.idxmax()].set_index('instance').model
+    for name in names:
+        with open(SPLITS + f'{name}.pkl', 'rb') as f:
+            sp = pickle.load(f)
+        for model in dict.fromkeys([best[name], 'LightGCN', 'NeuMF']):
+            path = RUNS20 + f'{name}__{model}.json'
+            if os.path.exists(path) and json.load(open(path)).get('status') == 'success':
+                continue
+            t0 = time.time()
+            res = rx.run_single_experiment(sp['train'], sp['test'], model, 'full', 100, len(sp['train']),
+                                           catalog_df=sp['train'], valid_df=sp['valid'])
+            res = {k: (float(v) if isinstance(v, (np.floating, np.integer)) else v) for k, v in res.items()}
+            stored = json.load(open(RUNS + f'{name}__{model}.json'))
+            if res['status'] == 'success':
+                res['dev_at10_vs_stored'] = max(abs(res[m] - stored[m]) for m in ['precision', 'ndcg', 'mrr', 'recall'])
+                res['same_best_epoch'] = res.get('best_epoch') == stored.get('best_epoch')
+            res.update(instance=name, model=model, is_best_of=model == best[name], seconds=time.time() - t0)
+            with open(path, 'w') as f:
+                json.dump(res, f, indent=1, default=str)
+            if res['status'] != 'success':
+                with open(OUT + 'failures.log', 'a') as f:
+                    f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} retrain20 {name} {model}: {res.get('error')}\n")
+            print(f"  {name} {model}: {res['status']} ndcg@20={res.get('test_ndcg@20', float('nan')):.4f} "
+                  f"dev@10={res.get('dev_at10_vs_stored')} {res['seconds']:.0f}s", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('step', choices=['prepare', 'train'])
+    ap.add_argument('step', choices=['prepare', 'train', 'retrain20'])
     ap.add_argument('instances', nargs='*')
     ap.add_argument('--models', nargs='*', default=MODELS)
     a = ap.parse_args()
     names = a.instances or instances()
     if a.step == 'prepare':
         prepare(names)
+    elif a.step == 'retrain20':
+        retrain20(names)
     else:
         train(names, a.models)
 

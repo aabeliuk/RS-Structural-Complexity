@@ -1165,6 +1165,8 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'train_seed': config['seed'],
             'eval_batch_users': config['eval_batch_size'] // (len(catalog_items) + 1),
             'eval_check_max_diff': eval_check_max_diff,
+            # every metric RecBole computed on test (topk 5, 10, 20), e.g. 'ndcg@20'
+            **{f'test_{k}': float(v) for k, v in fast.items()},
             **info,
             'status': 'success'
         }

@@ -37,11 +37,14 @@ from scipy.stats import rankdata, spearmanr
 from exp1_rerun import BELOW_BUDGET
 from exp1_statistics import holm, spearman
 
-OUT = 'results/exp1_rerun/relative/'
-K = 10
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--k', type=int, default=10, choices=[10, 20])
+K = _ap.parse_known_args()[0].k
+OUT = 'results/exp1_rerun/relative/' if K == 10 else f'results/exp1_rerun/relative_k{K}/'
 DISC = 1.0 / np.log2(np.arange(2, K + 2))
 METRICS = ['precision', 'ndcg', 'mrr', 'recall']
-MLAB = {'precision': 'P@10', 'ndcg': 'NDCG@10', 'mrr': 'MRR@10', 'recall': 'R@10'}
+MLAB = {'precision': f'P@{K}', 'ndcg': f'NDCG@{K}', 'mrr': f'MRR@{K}', 'recall': f'R@{K}'}
 BEST_SET = ['BPR', 'CDAE', 'DMF', 'ItemKNN', 'LightGCN', 'MultiDAE', 'NeuMF', 'RecVAE', 'SGL']
 OURS = {'sc_rmse_raw_binary': 'RMSE_SC raw (binary)', 'sc_rmse_norm_binary': 'RMSE_SC norm (binary)',
         'd_spec_binary': 'd_spec (binary)', 'sc_rmse_raw_ratings': 'RMSE_SC raw (ratings)',
@@ -172,12 +175,28 @@ def main():
         with open(f'results/exp1_rerun/splits/{inst}.pkl', 'rb') as f:
             rnd[inst], floor[inst] = random_reference(pickle.load(f))
     rnd, floor = pd.DataFrame(rnd).T, pd.DataFrame(floor).T
-    mostpop = met[[f'mostpop_{m}@10' for m in METRICS]].rename(columns=lambda c: c[8:-3])
     perf = {}
-    b = ok[ok.model.isin(BEST_SET)]
-    perf['best-of'] = b.loc[b.groupby('instance').valid_ndcg10.idxmax()].set_index('instance')[METRICS]
-    for mdl in ['LightGCN', 'NeuMF']:
-        perf[f'fixed {mdl}'] = ok[ok.model == mdl].set_index('instance')[METRICS]
+    if K == 10:
+        mostpop = met[[f'mostpop_{m}@10' for m in METRICS]].rename(columns=lambda c: c[8:-3])
+        b = ok[ok.model.isin(BEST_SET)]
+        perf['best-of'] = b.loc[b.groupby('instance').valid_ndcg10.idxmax()].set_index('instance')[METRICS]
+        for mdl in ['LightGCN', 'NeuMF']:
+            perf[f'fixed {mdl}'] = ok[ok.model == mdl].set_index('instance')[METRICS]
+    else:
+        from exp1_rerun import most_popular_reference
+        mp = {}
+        for inst in met.index:
+            with open(f'results/exp1_rerun/splits/{inst}.pkl', 'rb') as f:
+                sp = pickle.load(f)
+            mp[inst] = most_popular_reference(sp['train'], sp['valid'], sp['test'], pd.Index(sp['items']), K=K)
+        mostpop = pd.DataFrame(mp).T[METRICS]
+        r20 = pd.DataFrame([json.load(open(f)) for f in glob.glob('results/exp1_rerun/runs_k20/*.json')])
+        r20 = r20[r20.status == 'success']
+        r20 = r20.rename(columns={f'test_{m}@{K}': f'{m}_k' for m in METRICS})
+        cols = {f'{m}_k': m for m in METRICS}
+        perf['best-of'] = r20[r20.is_best_of].set_index('instance')[list(cols)].rename(columns=cols)
+        for mdl in ['LightGCN', 'NeuMF']:
+            perf[f'fixed {mdl}'] = r20[r20.model == mdl].set_index('instance')[list(cols)].rename(columns=cols)
 
     lines, jobs, inst_tables = [], [], {}
     xcols = list(OURS) + list(BASELINES)
@@ -206,7 +225,7 @@ def main():
             jobs.append((per_ds, f'{vname} | {sname}', 100 + len(jobs)))
             if vname == 'best-of':
                 figure(per_ds, f"Figure 1, relative performance: best-of models, {sname}, one point per dataset, "
-                       f"n = {len(per_ds)}", f"plots/exp1_relative_figure1_bestof_{sname.replace(' ', '_')}")
+                       f"n = {len(per_ds)}", f"plots/exp1_relative_figure1_bestof_{sname.replace(' ', '_')}" + ('' if K == 10 else f'_k{K}'))
     with Pool(6) as pool:
         res = pool.map(table, jobs)
     corr = pd.concat([r[0] for r in res]); part = pd.concat([r[1] for r in res]); vs = pd.concat([r[2] for r in res])
@@ -223,7 +242,7 @@ def main():
     pdt.to_csv(OUT + 'per_dataset_ndcg.csv')
     for vname, inst in inst_tables.items():
         inst.to_csv(OUT + f"per_instance_{vname.replace(' ', '_')}.csv")
-    lines.append('per-dataset NDCG@10 (best-of), sorted by log(best/mostpop):\n' + pdt.round(4).to_string())
+    lines.append(f'per-dataset NDCG@{K} (best-of), sorted by log(best/mostpop):\n' + pdt.round(4).to_string())
     with open(OUT + 'report.txt', 'w') as f:
         f.write('\n\n'.join(lines) + '\n')
     print('\n\n'.join(lines))
