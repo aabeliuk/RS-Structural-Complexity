@@ -1,0 +1,57 @@
+ml-1m 1207u_s0: 198908 rows, 3455 items, train/valid/test 160182/19363/19363, most-popular NDCG@10 0.0666 Recall@10 0.0400
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  1207u_s0 LightGCN: success NDCG@10 0.0770 Recall@10 0.0541 64s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s0 BPR: success NDCG@10 0.0749 Recall@10 0.0585 27s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s0 ItemKNN: success NDCG@10 0.0693 Recall@10 0.0568 6s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s0 EASE: success NDCG@10 0.0817 Recall@10 0.0636 13s 
+ml-1m 1207u_s1: 204052 rows, 3511 items, train/valid/test 164306/19873/19873, most-popular NDCG@10 0.0642 Recall@10 0.0379
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s1 LightGCN: success NDCG@10 0.0782 Recall@10 0.0519 85s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s1 BPR: success NDCG@10 0.0731 Recall@10 0.0467 19s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s1 ItemKNN: success NDCG@10 0.0690 Recall@10 0.0535 6s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s1 EASE: success NDCG@10 0.0804 Recall@10 0.0648 11s 
+ml-1m 1207u_s2: 193787 rows, 3527 items, train/valid/test 156085/18851/18851, most-popular NDCG@10 0.0616 Recall@10 0.0387
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s2 LightGCN: success NDCG@10 0.0726 Recall@10 0.0509 72s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s2 BPR: success NDCG@10 0.0724 Recall@10 0.0505 25s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s2 ItemKNN: success NDCG@10 0.0721 Recall@10 0.0564 6s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  1207u_s2 EASE: success NDCG@10 0.0820 Recall@10 0.0638 13s 
+ml-1m 2400u_s0: 396236 rows, 3566 items, train/valid/test 319060/38588/38588, most-popular NDCG@10 0.0627 Recall@10 0.0374
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s0 LightGCN: success NDCG@10 0.0792 Recall@10 0.0555 181s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s0 BPR: success NDCG@10 0.0791 Recall@10 0.0585 44s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s0 ItemKNN: success NDCG@10 0.0722 Recall@10 0.0548 12s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s0 EASE: success NDCG@10 0.0835 Recall@10 0.0670 19s 
+ml-1m 2400u_s1: 404480 rows, 3628 items, train/valid/test 325698/39391/39391, most-popular NDCG@10 0.0629 Recall@10 0.0390
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s1 LightGCN: success NDCG@10 0.0840 Recall@10 0.0589 249s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s1 BPR: success NDCG@10 0.0814 Recall@10 0.0572 48s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s1 ItemKNN: success NDCG@10 0.0729 Recall@10 0.0562 16s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s1 EASE: success NDCG@10 0.0820 Recall@10 0.0657 26s 
+ml-1m 2400u_s2: 396144 rows, 3615 items, train/valid/test 319026/38559/38559, most-popular NDCG@10 0.0612 Recall@10 0.0361
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s2 LightGCN: success NDCG@10 0.0770 Recall@10 0.0540 155s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s2 BPR: success NDCG@10 0.0778 Recall@10 0.0580 43s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s2 ItemKNN: success NDCG@10 0.0716 Recall@10 0.0567 12s 
+command line args [ml-1m --users 1207 2400] will not be used in RecBole
+  2400u_s2 EASE: success NDCG@10 0.0828 Recall@10 0.0650 15s 
+EXIT 0

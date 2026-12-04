@@ -1,0 +1,115 @@
+yelp2022: raw 6990280 rows / 1987929 users / 150346 items; 5-core 4250483 rows / 277631 users / 112394 items (22s)
+yelp2022 5core_200k_s0: 88278 rows, 8612 items, train/valid/test 64379/9055/9069, most-popular NDCG@10 0.0072 Recall@10 0.0144
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  5core_200k_s0 LightGCN: success NDCG@10 0.0304 Recall@10 0.0556 42s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 BPR: success NDCG@10 0.0300 Recall@10 0.0570 23s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 ItemKNN: success NDCG@10 0.0170 Recall@10 0.0337 10s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 EASE: success NDCG@10 0.0309 Recall@10 0.0573 38s 
+yelp2022 5core_200k_s1: 88572 rows, 8666 items, train/valid/test 64890/9063/9077, most-popular NDCG@10 0.0059 Recall@10 0.0116
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 LightGCN: success NDCG@10 0.0282 Recall@10 0.0536 42s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 BPR: success NDCG@10 0.0256 Recall@10 0.0520 18s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 ItemKNN: success NDCG@10 0.0164 Recall@10 0.0331 10s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 EASE: success NDCG@10 0.0289 Recall@10 0.0529 37s 
+yelp2022 5core_200k_s2: 89189 rows, 8459 items, train/valid/test 65382/9087/9092, most-popular NDCG@10 0.0074 Recall@10 0.0142
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 LightGCN: success NDCG@10 0.0257 Recall@10 0.0489 15s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 BPR: success NDCG@10 0.0280 Recall@10 0.0541 20s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 ItemKNN: success NDCG@10 0.0170 Recall@10 0.0330 10s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 EASE: success NDCG@10 0.0280 Recall@10 0.0521 35s 
+yelp2022 5core_400k_s0: 254512 rows, 19413 items, train/valid/test 188370/25924/25945, most-popular NDCG@10 0.0050 Recall@10 0.0100
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 LightGCN: success NDCG@10 0.0243 Recall@10 0.0459 179s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 BPR: success NDCG@10 0.0204 Recall@10 0.0382 56s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 ItemKNN: success NDCG@10 0.0131 Recall@10 0.0260 35s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 EASE: success NDCG@10 0.0249 Recall@10 0.0470 343s 
+yelp2022 5core_400k_s1: 251686 rows, 19214 items, train/valid/test 186693/25644/25671, most-popular NDCG@10 0.0048 Recall@10 0.0093
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 LightGCN: success NDCG@10 0.0236 Recall@10 0.0437 174s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 BPR: success NDCG@10 0.0219 Recall@10 0.0413 97s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 ItemKNN: success NDCG@10 0.0130 Recall@10 0.0260 35s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 EASE: success NDCG@10 0.0242 Recall@10 0.0435 341s 
+yelp2022 5core_400k_s2: 253396 rows, 19064 items, train/valid/test 188045/25689/25704, most-popular NDCG@10 0.0049 Recall@10 0.0093
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 LightGCN: success NDCG@10 0.0200 Recall@10 0.0378 43s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 BPR: success NDCG@10 0.0221 Recall@10 0.0416 74s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 ItemKNN: success NDCG@10 0.0140 Recall@10 0.0264 33s 
+command line args [yelp2022 --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 EASE: success NDCG@10 0.0254 Recall@10 0.0449 309s 
+yelp2022: raw 6990280 rows / 1987929 users / 150346 items; 10-core 2762098 rows / 99011 users / 56441 items (13s)
+yelp2022 10core_200k_s0: 29526 rows, 1740 items, train/valid/test 22525/2317/2317, most-popular NDCG@10 0.0116 Recall@10 0.0225
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  10core_200k_s0 LightGCN: success NDCG@10 0.0407 Recall@10 0.0799 6s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s0 BPR: success NDCG@10 0.0440 Recall@10 0.0823 4s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s0 ItemKNN: success NDCG@10 0.0434 Recall@10 0.0781 2s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s0 EASE: success NDCG@10 0.0479 Recall@10 0.0824 1s 
+yelp2022 10core_200k_s1: 31555 rows, 1789 items, train/valid/test 24277/2516/2517, most-popular NDCG@10 0.0155 Recall@10 0.0262
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s1 LightGCN: success NDCG@10 0.0441 Recall@10 0.0778 2s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s1 BPR: success NDCG@10 0.0465 Recall@10 0.0858 6s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s1 ItemKNN: success NDCG@10 0.0469 Recall@10 0.0828 2s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s1 EASE: success NDCG@10 0.0499 Recall@10 0.0901 1s 
+yelp2022 10core_200k_s2: 26328 rows, 1559 items, train/valid/test 20108/2069/2071, most-popular NDCG@10 0.0129 Recall@10 0.0263
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s2 LightGCN: success NDCG@10 0.0397 Recall@10 0.0713 3s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s2 BPR: success NDCG@10 0.0447 Recall@10 0.0841 6s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s2 ItemKNN: success NDCG@10 0.0395 Recall@10 0.0740 1s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_200k_s2 EASE: success NDCG@10 0.0481 Recall@10 0.0894 1s 
+yelp2022 10core_400k_s0: 171419 rows, 7919 items, train/valid/test 132453/13870/13870, most-popular NDCG@10 0.0049 Recall@10 0.0092
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s0 LightGCN: success NDCG@10 0.0281 Recall@10 0.0508 79s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s0 BPR: success NDCG@10 0.0299 Recall@10 0.0533 36s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s0 ItemKNN: success NDCG@10 0.0283 Recall@10 0.0503 13s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s0 EASE: success NDCG@10 0.0325 Recall@10 0.0565 30s 
+yelp2022 10core_400k_s1: 175735 rows, 8116 items, train/valid/test 135529/14264/14266, most-popular NDCG@10 0.0063 Recall@10 0.0107
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s1 LightGCN: success NDCG@10 0.0250 Recall@10 0.0401 16s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s1 BPR: success NDCG@10 0.0261 Recall@10 0.0437 15s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s1 ItemKNN: success NDCG@10 0.0272 Recall@10 0.0487 13s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s1 EASE: success NDCG@10 0.0356 Recall@10 0.0620 32s 
+yelp2022 10core_400k_s2: 172427 rows, 7898 items, train/valid/test 133489/13961/13961, most-popular NDCG@10 0.0060 Recall@10 0.0101
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s2 LightGCN: success NDCG@10 0.0301 Recall@10 0.0539 80s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s2 BPR: success NDCG@10 0.0276 Recall@10 0.0490 26s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s2 ItemKNN: success NDCG@10 0.0285 Recall@10 0.0496 13s 
+command line args [yelp2022 --kcore 10 --budgets 200000 400000] will not be used in RecBole
+  10core_400k_s2 EASE: success NDCG@10 0.0347 Recall@10 0.0606 30s 
+EXIT 2026-12-04T11:13:52-03:00

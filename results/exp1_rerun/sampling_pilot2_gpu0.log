@@ -1,0 +1,118 @@
+ml-1m: raw 1000209 rows / 6040 users / 3706 items; 5-core 999611 rows / 6040 users / 3416 items (2s)
+ml-1m 5core_200k_s0: 199375 rows, 2907 items, train/valid/test 160585/19395/19395, most-popular NDCG@10 0.0649 Recall@10 0.0383
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  5core_200k_s0 LightGCN: success NDCG@10 0.0706 Recall@10 0.0468 57s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 BPR: success NDCG@10 0.0738 Recall@10 0.0542 25s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 ItemKNN: success NDCG@10 0.0687 Recall@10 0.0555 7s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s0 EASE: success NDCG@10 0.0800 Recall@10 0.0627 14s 
+ml-1m 5core_200k_s1: 198998 rows, 2957 items, train/valid/test 160248/19375/19375, most-popular NDCG@10 0.0632 Recall@10 0.0363
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 LightGCN: success NDCG@10 0.0823 Recall@10 0.0547 83s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 BPR: success NDCG@10 0.0792 Recall@10 0.0563 28s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 ItemKNN: success NDCG@10 0.0715 Recall@10 0.0559 7s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s1 EASE: success NDCG@10 0.0820 Recall@10 0.0647 16s 
+ml-1m 5core_200k_s2: 199449 rows, 2963 items, train/valid/test 160619/19415/19415, most-popular NDCG@10 0.0619 Recall@10 0.0388
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 LightGCN: success NDCG@10 0.0736 Recall@10 0.0505 74s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 BPR: success NDCG@10 0.0720 Recall@10 0.0525 30s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 ItemKNN: success NDCG@10 0.0734 Recall@10 0.0583 6s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_200k_s2 EASE: success NDCG@10 0.0833 Recall@10 0.0638 16s 
+ml-1m 5core_400k_s0: 399752 rows, 3188 items, train/valid/test 321910/38921/38921, most-popular NDCG@10 0.0631 Recall@10 0.0378
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 LightGCN: success NDCG@10 0.0801 Recall@10 0.0602 262s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 BPR: success NDCG@10 0.0793 Recall@10 0.0580 57s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 ItemKNN: success NDCG@10 0.0713 Recall@10 0.0562 15s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s0 EASE: success NDCG@10 0.0823 Recall@10 0.0654 21s 
+ml-1m 5core_400k_s1: 399479 rows, 3226 items, train/valid/test 321683/38898/38898, most-popular NDCG@10 0.0625 Recall@10 0.0382
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 LightGCN: success NDCG@10 0.0833 Recall@10 0.0583 186s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 BPR: success NDCG@10 0.0818 Recall@10 0.0570 33s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 ItemKNN: success NDCG@10 0.0735 Recall@10 0.0581 11s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s1 EASE: success NDCG@10 0.0818 Recall@10 0.0663 32s 
+ml-1m 5core_400k_s2: 399493 rows, 3191 items, train/valid/test 321741/38876/38876, most-popular NDCG@10 0.0618 Recall@10 0.0376
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 LightGCN: success NDCG@10 0.0783 Recall@10 0.0565 191s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 BPR: success NDCG@10 0.0768 Recall@10 0.0584 43s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 ItemKNN: success NDCG@10 0.0707 Recall@10 0.0565 15s 
+command line args [ml-1m --kcore 5 --budgets 200000 400000] will not be used in RecBole
+  5core_400k_s2 EASE: success NDCG@10 0.0830 Recall@10 0.0652 14s 
+anime: raw 7813737 rows / 73515 users / 11200 items; 5-core 7793926 rows / 66870 users / 8519 items (6s)
+anime 5core_400k_s0: 394837 rows, 4712 items, train/valid/test 318565/38136/38136, most-popular NDCG@10 0.1108 Recall@10 0.0993
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  5core_400k_s0 LightGCN: success NDCG@10 0.2328 Recall@10 0.2003 264s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 BPR: success NDCG@10 0.2391 Recall@10 0.2175 68s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 ItemKNN: success NDCG@10 0.2673 Recall@10 0.2304 14s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 EASE: success NDCG@10 0.3667 Recall@10 0.3113 16s 
+anime 5core_400k_s1: 395094 rows, 4606 items, train/valid/test 318754/38170/38170, most-popular NDCG@10 0.1085 Recall@10 0.1014
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 LightGCN: success NDCG@10 0.2281 Recall@10 0.1962 283s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 BPR: success NDCG@10 0.2377 Recall@10 0.2123 93s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 ItemKNN: success NDCG@10 0.2633 Recall@10 0.2245 19s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 EASE: success NDCG@10 0.3560 Recall@10 0.2989 21s 
+anime 5core_400k_s2: 395266 rows, 4647 items, train/valid/test 318914/38176/38176, most-popular NDCG@10 0.1056 Recall@10 0.0969
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 LightGCN: success NDCG@10 0.2364 Recall@10 0.2018 256s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 BPR: success NDCG@10 0.2440 Recall@10 0.2182 81s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 ItemKNN: success NDCG@10 0.2683 Recall@10 0.2271 19s 
+command line args [anime --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 EASE: success NDCG@10 0.3680 Recall@10 0.3129 22s 
+Amazon_Books: raw 29139329 rows / 10297355 users / 4446065 items; 5-core 9488297 rows / 776370 users / 495063 items (163s)
+Amazon_Books 5core_400k_s0: 45804 rows, 3907 items, train/valid/test 35038/5383/5383, most-popular NDCG@10 0.0102 Recall@10 0.0193
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  5core_400k_s0 LightGCN: success NDCG@10 0.0209 Recall@10 0.0397 11s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 BPR: success NDCG@10 0.0285 Recall@10 0.0547 28s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 ItemKNN: success NDCG@10 0.0366 Recall@10 0.0634 7s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s0 EASE: success NDCG@10 0.0374 Recall@10 0.0682 8s 
+Amazon_Books 5core_400k_s1: 44560 rows, 4011 items, train/valid/test 34048/5256/5256, most-popular NDCG@10 0.0112 Recall@10 0.0216
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 LightGCN: success NDCG@10 0.0238 Recall@10 0.0473 6s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 BPR: success NDCG@10 0.0286 Recall@10 0.0552 19s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 ItemKNN: success NDCG@10 0.0336 Recall@10 0.0599 7s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s1 EASE: success NDCG@10 0.0383 Recall@10 0.0707 8s 
+Amazon_Books 5core_400k_s2: 42816 rows, 3884 items, train/valid/test 32486/5165/5165, most-popular NDCG@10 0.0087 Recall@10 0.0148
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 LightGCN: success NDCG@10 0.0257 Recall@10 0.0472 6s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 BPR: success NDCG@10 0.0291 Recall@10 0.0543 20s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 ItemKNN: success NDCG@10 0.0354 Recall@10 0.0644 6s 
+command line args [Amazon_Books --kcore 5 --budgets 400000] will not be used in RecBole
+  5core_400k_s2 EASE: success NDCG@10 0.0357 Recall@10 0.0654 7s 
+EXIT 2026-12-04T10:59:56-03:00

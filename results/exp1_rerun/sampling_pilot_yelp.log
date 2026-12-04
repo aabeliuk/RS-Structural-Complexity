@@ -1,0 +1,50 @@
+yelp2022 15392u_s0: 53726 rows, 30465 items, train/valid/test 38997/5224/7647, most-popular NDCG@10 0.0043 Recall@10 0.0092
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+  15392u_s0 LightGCN: success NDCG@10 0.0085 Recall@10 0.0170 15s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s0 BPR: success NDCG@10 0.0037 Recall@10 0.0073 23s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s0 ItemKNN: success NDCG@10 0.0013 Recall@10 0.0031 14s 
+yelp2022 15392u_s1: 51782 rows, 29537 items, train/valid/test 37583/5031/7515, most-popular NDCG@10 0.0044 Recall@10 0.0085
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s1 LightGCN: success NDCG@10 0.0070 Recall@10 0.0133 18s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s1 BPR: success NDCG@10 0.0054 Recall@10 0.0094 12s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s1 ItemKNN: success NDCG@10 0.0014 Recall@10 0.0028 13s 
+yelp2022 15392u_s2: 52018 rows, 29563 items, train/valid/test 37643/5010/7511, most-popular NDCG@10 0.0043 Recall@10 0.0100
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s2 LightGCN: success NDCG@10 0.0092 Recall@10 0.0166 14s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s2 BPR: success NDCG@10 0.0049 Recall@10 0.0081 17s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  15392u_s2 ItemKNN: success NDCG@10 0.0025 Recall@10 0.0042 12s 
+yelp2022 30784u_s0: 109075 rows, 47935 items, train/valid/test 79377/10470/15379, most-popular NDCG@10 0.0046 Recall@10 0.0094
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s0 LightGCN: success NDCG@10 0.0132 Recall@10 0.0242 36s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s0 BPR: success NDCG@10 0.0072 Recall@10 0.0135 23s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s0 ItemKNN: success NDCG@10 0.0010 Recall@10 0.0021 35s 
+yelp2022 30784u_s1: 107668 rows, 47406 items, train/valid/test 78342/10418/15310, most-popular NDCG@10 0.0052 Recall@10 0.0104
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s1 LightGCN: success NDCG@10 0.0120 Recall@10 0.0228 30s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s1 BPR: success NDCG@10 0.0075 Recall@10 0.0139 25s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s1 ItemKNN: success NDCG@10 0.0014 Recall@10 0.0023 35s 
+yelp2022 30784u_s2: 106044 rows, 46878 items, train/valid/test 76737/10219/15201, most-popular NDCG@10 0.0054 Recall@10 0.0111
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s2 LightGCN: success NDCG@10 0.0121 Recall@10 0.0236 31s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s2 BPR: success NDCG@10 0.0073 Recall@10 0.0140 23s 
+command line args [yelp2022 --users 15392 30784 --models LightGCN BPR ItemKNN] will not be used in RecBole
+  30784u_s2 ItemKNN: success NDCG@10 0.0018 Recall@10 0.0034 32s 
+yelp2022 15392u_s0: 53726 rows, 30465 items, train/valid/test 38997/5224/7647, most-popular NDCG@10 0.0043 Recall@10 0.0092
+command line args [yelp2022 --users 15392 --seeds 0 --models EASE] will not be used in RecBole
+  15392u_s0 EASE: success NDCG@10 0.0045 Recall@10 0.0085 1649s 
+command line args [train yelp2022_sample1 --models EASE] will not be used in RecBole
+  yelp2022_sample1 EASE: success ndcg@10=0.0074 best_epoch=nan epochs_run=0 1587s
+EXIT 0
