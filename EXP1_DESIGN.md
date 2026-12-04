@@ -112,3 +112,16 @@ rankings between sizes for each metric.
   detected.
 - All models use default hyperparameters; this applies equally to every
   dataset and is a stated limitation.
+
+## Clarification (2026-12-04, before any correlation with performance was computed)
+Recency weighting. Following the paper, time-weighted sampling applies only to
+value-shuffled entries; relocated entries are sampled uniformly.
+- Primary predictors (binary training matrix, alpha = 0): uniform sampling for every
+  dataset, with or without timestamps (time_sampling off).
+- The recency-weighted binary values are kept as a secondary column (*_binary_recency).
+  In the Experiment 1 code the recency probabilities are used only to choose the
+  value-shuffled entries; with alpha = 0 there are none, relocated entries are drawn
+  uniformly and the probabilities consume no random numbers, so the two are expected to be
+  identical (checked bitwise on two instances; equality is checked on every instance).
+- Ratings variant (alpha = 0.7): time-weighting kept for the value-shuffled part, relocated
+  part uniform, as the paper describes.
