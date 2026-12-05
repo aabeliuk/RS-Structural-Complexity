@@ -1,0 +1,299 @@
+START 2026-12-04T14:44:46-03:00
+  Loading from: dataset/Amazon_Digital_Music/Amazon_Digital_Music.inter
+  Loaded 128,763 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Digital_Music b400k s0: 0 rows, users sampled 0, full=True
+  Amazon_Digital_Music b200k s0: 0 rows, users sampled 0, full=True
+Amazon_Digital_Music: done in 1s
+  Loading from: dataset/Amazon_Health_and_Personal_Care/Amazon_Health_and_Personal_Care.inter
+  Loaded 488,188 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Health_and_Personal_Care b400k s0: 0 rows, users sampled 0, full=True
+  Amazon_Health_and_Personal_Care b200k s0: 0 rows, users sampled 0, full=True
+Amazon_Health_and_Personal_Care: done in 4s
+  Loading from: dataset/BeerAdvocate/BeerAdvocate.inter
+  Loaded 1,586,614 interactions
+  Columns: ['user_id', 'item_id', 'timestamp', 'appearance', 'aroma', 'palate', 'taste', 'overall']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  BeerAdvocate b400k s0: 400158 rows, users sampled 4275, full=False
+  Loading from: dataset/Behance/Behance.inter
+  Loaded 1,000,000 interactions
+  Columns: ['user_id', 'item_id', 'timestamp']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  Behance b400k s0: 400009 rows, users sampled 15188, full=False
+  BeerAdvocate b400k s1: 400107 rows, users sampled 4477, full=False
+  Loading from: dataset/DianPing/DianPing.inter
+  Loaded 4,422,473 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp', 'flavor', 'environment', 'service', 'cost', 'stage', 'waiting']
+  Removed 1,128,580 rows with NaN/infinite ratings
+  DianPing b400k s0: 400010 rows, users sampled 26122, full=False
+  Behance b400k s1: 400000 rows, users sampled 14869, full=False
+  BeerAdvocate b400k s2: 400073 rows, users sampled 4192, full=False
+  Loading from: dataset/Amazon_Grocery_and_Gourmet_Food/Amazon_Grocery_and_Gourmet_Food.inter
+  Loaded 14,081,170 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Grocery_and_Gourmet_Food b400k s0: 400001 rows, users sampled 69482, full=False
+  Behance b400k s2: 400002 rows, users sampled 15074, full=False
+  Loading from: dataset/Amazon_Movies_and_TV/Amazon_Movies_and_TV.inter
+  Loaded 17,158,519 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Movies_and_TV b400k s0: 400002 rows, users sampled 60502, full=False
+  BeerAdvocate b200k s0: 200277 rows, users sampled 2306, full=False
+  DianPing b400k s1: 400014 rows, users sampled 26179, full=False
+  Behance b200k s0: 200011 rows, users sampled 8823, full=False
+  BeerAdvocate b200k s1: 200011 rows, users sampled 2336, full=False
+  Behance b200k s1: 200474 rows, users sampled 8182, full=False
+  BeerAdvocate b200k s2: 200060 rows, users sampled 2149, full=False
+  Amazon_Grocery_and_Gourmet_Food b400k s1: 400029 rows, users sampled 69687, full=False
+  Amazon_Movies_and_TV b400k s1: 400031 rows, users sampled 60386, full=False
+  Behance b200k s2: 200031 rows, users sampled 8425, full=False
+  DianPing b400k s2: 400002 rows, users sampled 26242, full=False
+  Loading from: dataset/Amazon_Books/Amazon_Books.inter
+  Loaded 29,139,329 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Books b400k s0: 400086 rows, users sampled 99758, full=False
+BeerAdvocate: done in 1123s
+Behance: done in 1130s
+  Amazon_Grocery_and_Gourmet_Food b400k s2: 400001 rows, users sampled 69935, full=False
+  DianPing b200k s0: 200070 rows, users sampled 15915, full=False
+  Amazon_Movies_and_TV b400k s2: 400004 rows, users sampled 60475, full=False
+  Loading from: dataset/Food/Food.inter
+  Loaded 1,132,367 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Food b400k s0: 400108 rows, users sampled 14329, full=False
+  Amazon_Grocery_and_Gourmet_Food b200k s0: 200007 rows, users sampled 45849, full=False
+  DianPing b200k s1: 200064 rows, users sampled 16086, full=False
+  Amazon_Books b400k s1: 400302 rows, users sampled 96757, full=False
+  Amazon_Movies_and_TV b200k s0: 200002 rows, users sampled 38628, full=False
+  Food b400k s1: 401564 rows, users sampled 14178, full=False
+  DianPing b200k s2: 200037 rows, users sampled 16089, full=False
+DianPing: done in 1663s
+  Loading from: dataset/KDD2010-algebra2006_2007/KDD2010-algebra2006_2007.inter
+  Loaded 2,289,726 interactions
+  Columns: ['raw', 'student_id', 'problem_hierarchy', 'problem_step_name', 'problem_view', 'step_start_time', 'first_transaction_time', 'correct_transcation_time', 'step_end_time', 'step_duration', 'correct_step_duration', 'error_step_duration', 'correct_first_attempt', 'incorrects', 'hints', 'corrects', 'kc', 'opportunity']
+  Mapping 'student_id' → 'user_id'
+  Mapping 'problem_hierarchy' → 'item_id'
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  No timestamp column found - using sequential order
+  KDD2010-algebra2006_2007 b400k s0: 40349 rows, users sampled 1525, full=True
+  KDD2010-algebra2006_2007 b200k s0: 40349 rows, users sampled 1525, full=True
+KDD2010-algebra2006_2007: done in 42s
+  Loading from: dataset/ModCloth/ModCloth.inter
+  Loaded 82,790 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'length', 'fit']
+  No timestamp column found - using sequential order
+  Removed 68 rows with NaN/infinite ratings
+  ModCloth b400k s0: 15798 rows, users sampled 2238, full=True
+  ModCloth b200k s0: 15798 rows, users sampled 2238, full=True
+ModCloth: done in 0s
+/home/aabeliuk/RS-Structural-Complexity/run_experiments.py:1893: DtypeWarning: Columns (1) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(inter_file, sep='\t')
+  Amazon_Grocery_and_Gourmet_Food b200k s1: 200011 rows, users sampled 45801, full=False
+  Food b400k s2: 400224 rows, users sampled 13752, full=False
+  Amazon_Movies_and_TV b200k s1: 200001 rows, users sampled 38586, full=False
+  Loading from: dataset/RateBeer/RateBeer.inter
+  Loaded 2,924,163 interactions
+  Columns: ['user_id', 'item_id', 'timestamp', 'appearance', 'aroma', 'palate', 'taste', 'overall']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  RateBeer b400k s0: 400003 rows, users sampled 2111, full=False
+  Amazon_Grocery_and_Gourmet_Food b200k s2: 200012 rows, users sampled 45777, full=False
+Amazon_Grocery_and_Gourmet_Food: done in 1989s
+  Food b200k s0: 200036 rows, users sampled 8990, full=False
+  Loading from: dataset/RentTheRunway/RentTheRunway.inter
+  Loaded 192,544 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp', 'fit', 'rented_for']
+  Removed 82 rows with NaN/infinite ratings
+  RentTheRunway b400k s0: 42380 rows, users sampled 4911, full=True
+  RateBeer b400k s1: 402771 rows, users sampled 2143, full=False
+  Amazon_Movies_and_TV b200k s2: 200007 rows, users sampled 38846, full=False
+Amazon_Movies_and_TV: done in 2134s
+  RentTheRunway b200k s0: 42380 rows, users sampled 4911, full=True
+  Amazon_Books b400k s2: 400041 rows, users sampled 97737, full=False
+  Food b200k s1: 200000 rows, users sampled 8799, full=False
+  RateBeer b400k s2: 402576 rows, users sampled 2210, full=False
+RentTheRunway: done in 268s
+  Food b200k s2: 200105 rows, users sampled 8603, full=False
+  RateBeer b200k s0: 201020 rows, users sampled 1177, full=False
+  Loading from: dataset/Twitch-100k/Twitch-100k.inter
+  Loaded 3,051,732 interactions
+  Columns: ['user_id', 'item_id', 'streamer_name', 'time_start', 'time_stop']
+  Mapping 'time_start' → 'timestamp'
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  Twitch-100k b400k s0: 400053 rows, users sampled 20545, full=False
+  RateBeer b200k s1: 200003 rows, users sampled 1157, full=False
+  Loading from: dataset/anime/anime.inter
+  Loaded 7,813,737 interactions
+  Columns: ['user_id', 'item_id', 'rating']
+  No timestamp column found - using sequential order
+  anime b400k s0: 400128 rows, users sampled 3626, full=False
+Food: done in 1394s
+  RateBeer b200k s2: 200017 rows, users sampled 1201, full=False
+RateBeer: done in 825s
+  Loading from: dataset/douban/douban.inter
+  Loaded 2,125,056 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp', 'likes_num']
+  douban b400k s0: 400009 rows, users sampled 44779, full=False
+  Amazon_Books b200k s0: 200002 rows, users sampled 69010, full=False
+  douban b400k s1: 400016 rows, users sampled 45041, full=False
+  Twitch-100k b400k s1: 400079 rows, users sampled 20811, full=False
+  douban b400k s2: 400019 rows, users sampled 44954, full=False
+  douban b200k s0: 200003 rows, users sampled 22326, full=False
+  douban b200k s1: 200015 rows, users sampled 22519, full=False
+  anime b400k s1: 400138 rows, users sampled 3610, full=False
+  douban b200k s2: 200003 rows, users sampled 22507, full=False
+douban: done in 43s
+  Loading from: dataset/epinions/epinions.inter
+  Loaded 188,478 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp', 'price']
+  epinions b400k s0: 0 rows, users sampled 0, full=True
+  epinions b200k s0: 0 rows, users sampled 0, full=True
+epinions: done in 1s
+  Loading from: dataset/jester/jester.inter
+  Loaded 4,136,360 interactions
+  Columns: ['user_id', 'item_id', 'rating']
+  No timestamp column found - using sequential order
+  jester b400k s0: 400090 rows, users sampled 7072, full=False
+  jester b400k s1: 400032 rows, users sampled 7060, full=False
+  jester b400k s2: 400008 rows, users sampled 7102, full=False
+  jester b200k s0: 200028 rows, users sampled 3521, full=False
+  jester b200k s1: 200046 rows, users sampled 3552, full=False
+  jester b200k s2: 200038 rows, users sampled 3577, full=False
+jester: done in 32s
+  Loading from: dataset/lastfm/lastfm.inter
+  Loaded 92,834 interactions
+  Columns: ['user_id', 'artist_id', 'weight', 'tag_value']
+  Mapping 'artist_id' → 'item_id'
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  No timestamp column found - using sequential order
+  lastfm b400k s0: 71355 rows, users sampled 1859, full=True
+  Loading from: dataset/book-crossing/book-crossing.inter
+  Loaded 1,149,780 interactions
+  Columns: ['user_id', 'item_id', 'rating']
+  No timestamp column found - using sequential order
+  book-crossing b400k s0: 400086 rows, users sampled 11568, full=False
+  lastfm b200k s0: 71355 rows, users sampled 1859, full=True
+  anime b400k s2: 400227 rows, users sampled 3598, full=False
+  Twitch-100k b400k s2: 400016 rows, users sampled 20703, full=False
+lastfm: done in 131s
+  anime b200k s0: 200055 rows, users sampled 1805, full=False
+  book-crossing b400k s1: 400204 rows, users sampled 11742, full=False
+  Twitch-100k b200k s0: 200034 rows, users sampled 12270, full=False
+  anime b200k s1: 200185 rows, users sampled 1803, full=False
+  Loading from: dataset/ml-1m/ml-1m.inter
+  Loaded 1,000,209 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  ml-1m b400k s0: 400056 rows, users sampled 2428, full=False
+  Amazon_Books b200k s1: 200039 rows, users sampled 67530, full=False
+  book-crossing b400k s2: 400008 rows, users sampled 11739, full=False
+  Twitch-100k b200k s1: 200075 rows, users sampled 12456, full=False
+  anime b200k s2: 200774 rows, users sampled 1837, full=False
+anime: done in 747s
+  book-crossing b200k s0: 200041 rows, users sampled 6952, full=False
+  ml-1m b400k s1: 400036 rows, users sampled 2376, full=False
+  Twitch-100k b200k s2: 200051 rows, users sampled 12343, full=False
+Twitch-100k: done in 974s
+  book-crossing b200k s1: 200029 rows, users sampled 7100, full=False
+  Loading from: dataset/pinterest/pinterest.inter
+  Loaded 1,445,622 interactions
+  Columns: ['user_id', 'item_id']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  No timestamp column found - using sequential order
+  pinterest b400k s0: 400002 rows, users sampled 15788, full=False
+  ml-1m b400k s2: 400502 rows, users sampled 2442, full=False
+  Amazon_Books b200k s2: 200004 rows, users sampled 69215, full=False
+Amazon_Books: done in 3264s
+  pinterest b400k s1: 400020 rows, users sampled 15747, full=False
+  book-crossing b200k s2: 200015 rows, users sampled 6990, full=False
+  pinterest b400k s2: 400013 rows, users sampled 15763, full=False
+  ml-1m b200k s0: 200001 rows, users sampled 1220, full=False
+  Loading from: dataset/steam/steam.inter
+  Loaded 3,043,145 interactions
+  Columns: ['user_id', 'play_hours', 'products', 'product_id', 'page_order', 'timestamp', 'early_access', 'page', 'found_funny', 'compensation', 'times']
+  Mapping 'product_id' → 'item_id'
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  steam b400k s0: 312642 rows, users sampled 25117, full=True
+book-crossing: done in 905s
+  pinterest b200k s0: 200017 rows, users sampled 7994, full=False
+  ml-1m b200k s1: 200057 rows, users sampled 1196, full=False
+  pinterest b200k s1: 200008 rows, users sampled 7981, full=False
+  steam b200k s0: 200003 rows, users sampled 16448, full=False
+  pinterest b200k s2: 200005 rows, users sampled 7975, full=False
+  ml-1m b200k s2: 200042 rows, users sampled 1227, full=False
+  steam b200k s1: 200026 rows, users sampled 16367, full=False
+pinterest: done in 638s
+  steam b200k s2: 200030 rows, users sampled 16182, full=False
+steam: done in 635s
+ml-1m: done in 1170s
+  Loading from: dataset/yelp2022/yelp2022.inter
+  Loaded 6,990,280 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp', 'useful', 'funny', 'cool', 'review_id']
+  yelp2022 b400k s0: 400032 rows, users sampled 38187, full=False
+  yelp2022 b400k s1: 400016 rows, users sampled 37629, full=False
+  yelp2022 b400k s2: 400010 rows, users sampled 38109, full=False
+  yelp2022 b200k s0: 200000 rows, users sampled 22721, full=False
+  Loading from: dataset/yahoo-music/yahoo-music.inter
+  Loaded 115,579,440 interactions
+  Columns: ['anonymous_user_id', 'artist_id', 'rating']
+  Mapping 'artist_id' → 'item_id'
+  Mapping 'anonymous_user_id' → 'user_id'
+  No timestamp column found - using sequential order
+  yahoo-music b400k s0: 400077 rows, users sampled 5676, full=False
+  yelp2022 b200k s1: 200000 rows, users sampled 22255, full=False
+  Loading from: dataset/netflix/netflix.inter
+  Loaded 100,480,507 interactions
+  Columns: ['item_id', 'user_id', 'rating', 'timestamp']
+  netflix b400k s0: 400694 rows, users sampled 1960, full=False
+  yelp2022 b200k s2: 200025 rows, users sampled 23423, full=False
+yelp2022: done in 1076s
+  yahoo-music b400k s1: 400026 rows, users sampled 5625, full=False
+  yahoo-music b400k s2: 400018 rows, users sampled 5509, full=False
+  netflix b400k s1: 400265 rows, users sampled 1956, full=False
+  Loading from: dataset/GoodReads/GoodReads.inter
+  Loaded 228,648,342 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'is_read', 'is_reviewed']
+  No timestamp column found - using sequential order
+  GoodReads b400k s0: 400694 rows, users sampled 2548, full=False
+  yahoo-music b200k s0: 200920 rows, users sampled 3011, full=False
+  yahoo-music b200k s1: 200051 rows, users sampled 2804, full=False
+  netflix b400k s2: 400866 rows, users sampled 1884, full=False
+  yahoo-music b200k s2: 200040 rows, users sampled 2924, full=False
+yahoo-music: done in 2733s
+  netflix b200k s0: 200221 rows, users sampled 1009, full=False
+  GoodReads b400k s1: 400248 rows, users sampled 2699, full=False
+  netflix b200k s1: 200666 rows, users sampled 1022, full=False
+  netflix b200k s2: 200248 rows, users sampled 925, full=False
+netflix: done in 4396s
+  GoodReads b400k s2: 400189 rows, users sampled 2625, full=False
+  GoodReads b200k s0: 200047 rows, users sampled 1425, full=False
+  GoodReads b200k s1: 200023 rows, users sampled 1556, full=False
+  GoodReads b200k s2: 200422 rows, users sampled 1454, full=False
+GoodReads: done in 8454s
+                        dataset  raw_rows_dedup  raw_users  raw_items  core_rows  core_users  core_items  has_timestamp  has_ratings  arm1  build_seconds
+                   Amazon_Books        29139329   10297355    4446065    9488297      776370      495063           True         True False    3263.776010
+           Amazon_Digital_Music          128763     100952      70511          0           0           0           True         True  True       0.879843
+Amazon_Grocery_and_Gourmet_Food        14081170    7034393     603182    3948741      404760      132865           True         True False    1989.094359
+Amazon_Health_and_Personal_Care          488188     461656      60274          0           0           0           True         True  True       3.717555
+           Amazon_Movies_and_TV        17158519    6503429     747764    7441129      657203      197943           True         True False    2133.600419
+                   BeerAdvocate         1571808      33388      66055    1461753       14635       22013           True        False  True    1123.423787
+                        Behance         1000000      63497     178788     687070       23724       29794           True        False  True    1130.135919
+                       DianPing         3293893     412216     213241    2590265      132697       86205           True         True False    1662.627564
+                           Food         1132367     226570     231637     555618       17813       41240           True         True  True    1394.432449
+                      GoodReads       228648342     876145    2360650  226822545      810976     1566343          False         True False    8454.387672
+       KDD2010-algebra2006_2007           41116       1840        154      40349        1525         151          False        False  True      42.331977
+                       ModCloth           82340      47910       1376      15798        2238         301          False         True  True       0.360863
+                       RateBeer         2855232      29265     110369    2713208       12520       53439           True        False False     825.044766
+                  RentTheRunway          192198     105508       5850      42380        4911        3166           True         True  True     268.060500
+                    Twitch-100k         3051732     100000     739991    2089742       79433       93162           True        False False     973.573068
+                          anime         7813730      73515      11200    7793919       66870        8519          False         True False     747.413966
+                  book-crossing         1149780     105283     340556     585579       15798       38093          False         True  True     905.290009
+                         douban         1932952     738701         28     967682      108663          28           True         True  True      42.757722
+                       epinions          188128     116260      41269          0           0           0           True         True  True       0.989428
+                         jester         4136360      73421        100    4136360       73421         100          False         True False      32.140074
+                         lastfm           92834       1892      17632      71355        1859        2823          False        False  True     130.959312
+                          ml-1m         1000209       6040       3706     999611        6040        3416           True         True  True    1169.955549
+                        netflix       100480507     480189      17770  100461928      472987       17769           True         True False    4395.854382
+                      pinterest         1408394      55187       9911    1407635       55186        9607          False        False  True     637.827931
+                          steam         3027515    2567538      14430     312642       25117        4083           True        False  True     634.949128
+                    yahoo-music       115579440    1948882      98213  114687883     1539941       38879          False         True False    2732.624737
+                       yelp2022         6745760    1987929     150346    3999684      268658      109340           True         True False    1076.312172
+EXIT 0 2026-12-04T17:24:57-03:00

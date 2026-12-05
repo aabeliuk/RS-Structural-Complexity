@@ -151,14 +151,22 @@ def structural(tr):
     R = R.astype('float32')
     out['sparsity'] = float(exp1.sparsity(R))
     out['effective_rank_k50'] = float(exp1.effective_rank(R, k=50))
-    variants = [('binary', base.assign(rating=1.0), 0.0)]
+    # binary (alpha = 0): uniform sampling is the primary value (EXP1_DESIGN clarification
+    # of 2026-12-04); the recency-weighted run is kept as *_binary_recency where the data has
+    # timestamps. ratings (alpha = 0.7): time-weighting for the value-shuffled part.
+    variants = [('binary', base.assign(rating=1.0), 0.0, False)]
+    if has_ts:
+        variants.append(('binary_recency', base.assign(rating=1.0), 0.0, True))
     if 'rating' in tr.columns and tr['rating'].notna().all() and tr['rating'].nunique() > 1:
-        variants.append(('ratings', base.assign(rating=tr['rating'].astype(float)), 0.7))
-    for vname, d, alpha in variants:
+        variants.append(('ratings', base.assign(rating=tr['rating'].astype(float)), 0.7, has_ts))
+    for vname, d, alpha, ts in variants:
         rmse, _, s_dist, _, rmse_svd, _, _, _ = exp1.analytical_structural_perturbation_v2(
-            d, p=0.1, n_iterations=5, n_components=50, alpha=alpha, time_sampling=has_ts)
+            d, p=0.1, n_iterations=5, n_components=50, alpha=alpha, time_sampling=ts)
         out.update({f'sc_rmse_raw_{vname}': float(rmse), f'svd_rmse_{vname}': float(rmse_svd),
                     f'sc_rmse_norm_{vname}': float(rmse / rmse_svd), f'd_spec_{vname}': float(s_dist)})
+    if has_ts:
+        out['binary_recency_identical'] = all(out[f'{m}_binary'] == out[f'{m}_binary_recency'] for m in
+                                              ['sc_rmse_raw', 'svd_rmse', 'd_spec'])
     per_user = tr.groupby('user_id').size()
     pop = tr.groupby('item_id').size().to_numpy()
     p = pop / pop.sum()
