@@ -125,3 +125,27 @@ value-shuffled entries; relocated entries are sampled uniformly.
   identical (checked bitwise on two instances; equality is checked on every instance).
 - Ratings variant (alpha = 0.7): time-weighting kept for the value-shuffled part, relocated
   part uniform, as the paper describes.
+
+## Amendment (2026-12-05, before any correlation with performance was computed)
+Additional datasets, chosen for domain coverage and practical size, without any
+performance information: Gowalla, Foursquare, Tmall, Retailrocket, Ta Feng, MIND and
+Amazon_Electronics. Same protocol, size rule and exclusion rule as the original 27.
+- Where a dataset has several variants, the one with the most interactions is used. The
+  RecBole download server (S3) refuses every request (HTTP 403, checked 2026-12-05), so
+  the choice is among the copies on the server:
+  gowalla (RecBole gowalla.inter, 3.98M rows);
+  foursquare_TKY (the NYC variant is smaller and not obtainable);
+  tmall-buy (tmall-click, which would be larger, cannot be obtained);
+  retailrocket-view (RecBole merged view file, 2.13M user-item pairs; checked against the
+  raw Retailrocket events: same pairs, counts sum to all 2,664,312 views; after dropping
+  duplicate pairs the merged and not-merged variants give the same pairs);
+  ta-feng; mind (the copy already on the server); Amazon_Electronics (43.4M rows).
+- Interactions: MIND keeps clicked impressions only (label = 1); shown-but-not-clicked
+  impressions (label = 0) are not interactions. Other additions: every row is an
+  interaction (count / amount / click_times / num_repeat columns are not used as ratings).
+  Only Amazon_Electronics has ratings (ratings variant computed for it).
+- Column mapping: ta-feng customer_id -> user, product_id -> item, transaction_date ->
+  timestamp (day resolution; ties broken by the seeded shuffle); foursquare venue_id ->
+  item; retailrocket visitor_id -> user.
+- Backups, in order, used only if an addition cannot be obtained or fails the size rule:
+  KGRec-music, Amazon_Clothing_Shoes_and_Jewelry, Alibaba-iFashion.
