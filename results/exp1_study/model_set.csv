@@ -1,0 +1,17 @@
+family,model
+neighbourhood,ItemKNN
+latent factor,BPR
+latent factor,DMF
+latent factor,ENMF
+neural,NeuMF
+neural,CDAE
+neural,EASE
+graph,SpectralCF
+graph,NGCF
+graph,LightGCN
+graph,SGL
+graph,SimpleX
+VAE,MultiDAE
+VAE,MultiVAE
+VAE,RecVAE
+other,NCEPLRec

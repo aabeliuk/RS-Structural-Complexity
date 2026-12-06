@@ -1,0 +1,23 @@
+model,family,lastfm__b400k_s0,GoodReads__b400k_s1,DianPing__b400k_s1,kept
+ItemKNN,neighbourhood,7,31,67,True
+BPR,latent factor,17,40,95,True
+FISM,latent factor,24,out of GPU memory,992,False
+DMF,latent factor,21,71,306,True
+ENMF,latent factor,8,46,211,True
+NeuMF,neural,17,62,1342,True
+NNCF,neural,out of GPU memory,out of GPU memory,out of GPU memory,False
+ConvNCF,neural,out of GPU memory,out of GPU memory,out of GPU memory,False
+CDAE,neural,6,11,56,True
+EASE,neural,4,539,2269,True
+GCMC,graph,40,299,timeout >45 min,False
+SpectralCF,graph,7,110,581,True
+NGCF,graph,32,440,755,True
+DGCF,graph,179,timeout >45 min,timeout >45 min,False
+LightGCN,graph,26,282,538,True
+SGL,graph,55,1105,1569,True
+SimpleX,graph,22,74,327,True
+MultiDAE,VAE,11,58,147,True
+MultiVAE,VAE,11,57,215,True
+MacridVAE,VAE,20,100,out of GPU memory,False
+RecVAE,VAE,14,64,218,True
+NCEPLRec,other,19,106,451,True

@@ -156,3 +156,12 @@ Amazon_Electronics. Same protocol, size rule and exclusion rule as the original 
    on every instance of the 27 datasets. Both model lists are reported.
 2. In the full runs (main, additions, arm 1), a single model run that exceeds 90 minutes counts as a
    failure of that model on that instance, and is logged with its time.
+
+## Note (2026-12-05, before any correlation with performance was computed)
+Reuse of timing runs. The timing-run results of the 16 surviving models on lastfm__b400k_s0,
+GoodReads__b400k_s1 and DianPing__b400k_s1 are reused as their main-run results (copied from
+runs_timing/ to runs/). They were produced with the same code, splits, settings and seed as the main
+run; their only difference, the 45-minute limit, was not reached by any of them (longest 2,269 s).
+Main run started 2026-12-05 on the 20 main datasets (largest catalogs first), then the additions,
+then arm 1. Projection re-checked after 10 complete instances; the run stops only if the projected
+main-run total exceeds 36 hours.
