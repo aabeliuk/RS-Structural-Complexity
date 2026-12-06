@@ -1,0 +1,11 @@
+command line args [train gowalla__b400k_s0 --models BPR --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  gowalla__b400k_s0 BPR: success test ndcg@10=0.0739 best_epoch=64 epochs_run=75 115s
+TIMING gowalla__b400k_s0 BPR rc=0 wall=117s
+command line args [train gowalla__b400k_s0 --models DMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:213: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:216: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  torch.sparse.FloatTensor(i, data, torch.Size(interaction_matrix.shape))
+  gowalla__b400k_s0 DMF: success test ndcg@10=0.0428 best_epoch=18 epochs_run=29 124s
+TIMING gowalla__b400k_s0 DMF rc=0 wall=127s
+command line args [train gowalla__b400k_s0 --models NeuMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole

@@ -14,3 +14,19 @@ or exceeds 45 minutes on any of them). The three original instances are kept, no
 Why: the additions arrived while the timing run was in progress; replacing finished timings would
 discard information, and applying the rule to all five is the stricter reading. Decided before any
 timing result on the two new instances and before any correlation with performance.
+
+## 2026-12-05 21:40 -03: five-instance timing rule withdrawn
+The entry above (21:12) proposed extending the timing run to mind__b400k_s0 and gowalla__b400k_s0
+and applying the drop rule over five instances. That proposal is withdrawn (decision of the study
+owner, 2026-12-05). The model set is decided on the three original timing instances only
+(lastfm__b400k_s0, GoodReads__b400k_s1, DianPing__b400k_s1), as the amendment states: the
+additions use the set of models that survived the timing run of the main study. The extension was
+stopped; the mind/gowalla timings already run (gowalla: ItemKNN, FISM, BPR, DMF, ENMF, CDAE, NNCF;
+mind: none) are kept as information only and play no role in any decision.
+
+## 2026-12-05 21:50 -03: Step 2 result (record, not a deviation)
+Dropped on the three original timing instances: ConvNCF, NNCF (GPU out of memory on all three),
+FISM (out of memory on GoodReads), MacridVAE (out of memory on DianPing; 7.19 GB allocated by the
+process itself, not contention), GCMC (over 45 min on DianPing), DGCF (over 45 min on GoodReads and
+DianPing). 16 models survive; every family is represented. Projected main run 26.2 h on 2 GPUs
+(over the 24 h threshold): stopped and reported, main run not started.

@@ -1,0 +1,296 @@
+command line args [train DianPing__b400k_s1 --models BPR --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  DianPing__b400k_s1 BPR: success test ndcg@10=0.0077 best_epoch=36 epochs_run=47 95s
+TIMING DianPing__b400k_s1 BPR rc=0 wall=98s
+command line args [train DianPing__b400k_s1 --models DMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:213: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:216: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  torch.sparse.FloatTensor(i, data, torch.Size(interaction_matrix.shape))
+  DianPing__b400k_s1 DMF: success test ndcg@10=0.0025 best_epoch=63 epochs_run=74 306s
+TIMING DianPing__b400k_s1 DMF rc=0 wall=309s
+command line args [train DianPing__b400k_s1 --models NeuMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  DianPing__b400k_s1 NeuMF: success test ndcg@10=0.0076 best_epoch=39 epochs_run=50 1342s
+TIMING DianPing__b400k_s1 NeuMF rc=0 wall=1345s
+command line args [train DianPing__b400k_s1 --models ConvNCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+      ERROR: CUDA out of memory. Tried to allocate 30.34 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.31 GiB is free. Including non-PyTorch memory, this process has 1.29 GiB memory in use. Of the allocated memory 1.05 GiB is allocated by PyTorch, and 98.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 525, in _full_sort_batch_eval
+    scores = self.model.full_sort_predict(interaction.to(self.device))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/abstract_recommender.py", line 65, in full_sort_predict
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 464, in fit
+    valid_score, valid_result = self._valid_epoch(
+                                ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/exp1_study.py", line 210, in counting
+    return orig(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 283, in _valid_epoch
+    valid_result = self.evaluate(
+                   ^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 616, in evaluate
+    interaction, scores, positive_u, positive_i = eval_func(batched_data)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 532, in _full_sort_batch_eval
+    scores = self.model.predict(new_inter)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 148, in predict
+    return self.forward(user, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 102, in forward
+    interaction_map = torch.bmm(user_e.unsqueeze(2), item_e.unsqueeze(1))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 30.34 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.31 GiB is free. Including non-PyTorch memory, this process has 1.29 GiB memory in use. Of the allocated memory 1.05 GiB is allocated by PyTorch, and 98.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  DianPing__b400k_s1 ConvNCF: failed test ndcg@10=0.0000 best_epoch=None epochs_run=1 9s
+TIMING DianPing__b400k_s1 ConvNCF rc=0 wall=12s
+command line args [train DianPing__b400k_s1 --models EASE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  DianPing__b400k_s1 EASE: success test ndcg@10=0.0144 best_epoch=nan epochs_run=0 2269s
+TIMING DianPing__b400k_s1 EASE rc=0 wall=2272s
+command line args [train DianPing__b400k_s1 --models SpectralCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:154: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:639.)
+  return torch.sparse.FloatTensor(i, val)
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:135: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  A_tilde = torch.sparse.FloatTensor(i, data, torch.Size(A_tilde.shape))
+  DianPing__b400k_s1 SpectralCF: success test ndcg@10=0.0020 best_epoch=63 epochs_run=74 581s
+TIMING DianPing__b400k_s1 SpectralCF rc=0 wall=585s
+command line args [train DianPing__b400k_s1 --models DGCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dgcf.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  return torch.sparse.FloatTensor(indices, values, size).to(self.device)
+TIMING DianPing__b400k_s1 DGCF rc=124 wall=2700s
+command line args [train DianPing__b400k_s1 --models SGL --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/sgl.py:178: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  x = torch.sparse.FloatTensor(
+  DianPing__b400k_s1 SGL: success test ndcg@10=0.0125 best_epoch=100 epochs_run=100 1569s
+TIMING DianPing__b400k_s1 SGL rc=0 wall=1572s
+command line args [train DianPing__b400k_s1 --models MultiDAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  DianPing__b400k_s1 MultiDAE: success test ndcg@10=0.0112 best_epoch=31 epochs_run=42 147s
+TIMING DianPing__b400k_s1 MultiDAE rc=0 wall=151s
+command line args [train DianPing__b400k_s1 --models MacridVAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+      ERROR: CUDA out of memory. Tried to allocate 274.00 MiB. GPU 0 has a total capacity of 7.60 GiB of which 119.44 MiB is free. Including non-PyTorch memory, this process has 7.48 GiB memory in use. Of the allocated memory 7.19 GiB is allocated by PyTorch, and 160.37 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 439, in fit
+    train_loss = self._train_epoch(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 245, in _train_epoch
+    losses = loss_func(interaction)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/macridvae.py", line 139, in calculate_loss
+    z, mu, logvar = self.forward(rating_matrix)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/macridvae.py", line 119, in forward
+    logits_k = torch.matmul(z_k, items.transpose(0, 1)) / self.tau
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 274.00 MiB. GPU 0 has a total capacity of 7.60 GiB of which 119.44 MiB is free. Including non-PyTorch memory, this process has 7.48 GiB memory in use. Of the allocated memory 7.19 GiB is allocated by PyTorch, and 160.37 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  DianPing__b400k_s1 MacridVAE: failed test ndcg@10=0.0000 best_epoch=None epochs_run=0 5s
+TIMING DianPing__b400k_s1 MacridVAE rc=0 wall=8s
+command line args [train DianPing__b400k_s1 --models NCEPLRec --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  DianPing__b400k_s1 NCEPLRec: success test ndcg@10=0.0096 best_epoch=100 epochs_run=100 451s
+TIMING DianPing__b400k_s1 NCEPLRec rc=0 wall=453s
+command line args [train GoodReads__b400k_s1 --models BPR --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 BPR: success test ndcg@10=0.1252 best_epoch=41 epochs_run=52 40s
+TIMING GoodReads__b400k_s1 BPR rc=0 wall=43s
+command line args [train GoodReads__b400k_s1 --models DMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+Max value of item's history interaction records has reached 31.987697039600153% of the total.
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:213: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:216: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  torch.sparse.FloatTensor(i, data, torch.Size(interaction_matrix.shape))
+  GoodReads__b400k_s1 DMF: success test ndcg@10=0.1009 best_epoch=18 epochs_run=29 71s
+TIMING GoodReads__b400k_s1 DMF rc=0 wall=74s
+command line args [train GoodReads__b400k_s1 --models NeuMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 NeuMF: success test ndcg@10=0.0975 best_epoch=7 epochs_run=18 62s
+TIMING GoodReads__b400k_s1 NeuMF rc=0 wall=65s
+command line args [train GoodReads__b400k_s1 --models ConvNCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+      ERROR: CUDA out of memory. Tried to allocate 30.34 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.32 GiB is free. Including non-PyTorch memory, this process has 1.28 GiB memory in use. Of the allocated memory 1.02 GiB is allocated by PyTorch, and 115.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 525, in _full_sort_batch_eval
+    scores = self.model.full_sort_predict(interaction.to(self.device))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/abstract_recommender.py", line 65, in full_sort_predict
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 464, in fit
+    valid_score, valid_result = self._valid_epoch(
+                                ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/exp1_study.py", line 228, in counting
+    return orig(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 283, in _valid_epoch
+    valid_result = self.evaluate(
+                   ^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 616, in evaluate
+    interaction, scores, positive_u, positive_i = eval_func(batched_data)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 532, in _full_sort_batch_eval
+    scores = self.model.predict(new_inter)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 148, in predict
+    return self.forward(user, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 102, in forward
+    interaction_map = torch.bmm(user_e.unsqueeze(2), item_e.unsqueeze(1))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 30.34 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.32 GiB is free. Including non-PyTorch memory, this process has 1.28 GiB memory in use. Of the allocated memory 1.02 GiB is allocated by PyTorch, and 115.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  GoodReads__b400k_s1 ConvNCF: failed test ndcg@10=0.0000 best_epoch=None epochs_run=1 7s
+TIMING GoodReads__b400k_s1 ConvNCF rc=0 wall=10s
+command line args [train GoodReads__b400k_s1 --models EASE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 EASE: success test ndcg@10=0.2369 best_epoch=nan epochs_run=0 539s
+TIMING GoodReads__b400k_s1 EASE rc=0 wall=542s
+command line args [train GoodReads__b400k_s1 --models SpectralCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:154: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:639.)
+  return torch.sparse.FloatTensor(i, val)
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:135: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  A_tilde = torch.sparse.FloatTensor(i, data, torch.Size(A_tilde.shape))
+  GoodReads__b400k_s1 SpectralCF: success test ndcg@10=0.0728 best_epoch=10 epochs_run=21 110s
+TIMING GoodReads__b400k_s1 SpectralCF rc=0 wall=113s
+command line args [train GoodReads__b400k_s1 --models DGCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dgcf.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  return torch.sparse.FloatTensor(indices, values, size).to(self.device)
+TIMING GoodReads__b400k_s1 DGCF rc=124 wall=2700s
+command line args [train GoodReads__b400k_s1 --models SGL --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/sgl.py:178: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  x = torch.sparse.FloatTensor(
+  GoodReads__b400k_s1 SGL: success test ndcg@10=0.1539 best_epoch=99 epochs_run=100 1105s
+TIMING GoodReads__b400k_s1 SGL rc=0 wall=1108s
+command line args [train GoodReads__b400k_s1 --models MultiDAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 MultiDAE: success test ndcg@10=0.1456 best_epoch=99 epochs_run=100 58s
+TIMING GoodReads__b400k_s1 MultiDAE rc=0 wall=61s
+command line args [train GoodReads__b400k_s1 --models MacridVAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 MacridVAE: success test ndcg@10=0.2240 best_epoch=77 epochs_run=88 100s
+TIMING GoodReads__b400k_s1 MacridVAE rc=0 wall=102s
+command line args [train GoodReads__b400k_s1 --models NCEPLRec --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  GoodReads__b400k_s1 NCEPLRec: success test ndcg@10=0.1855 best_epoch=100 epochs_run=100 106s
+TIMING GoodReads__b400k_s1 NCEPLRec rc=0 wall=108s
+command line args [train lastfm__b400k_s0 --models BPR --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 BPR: success test ndcg@10=0.2129 best_epoch=100 epochs_run=100 17s
+TIMING lastfm__b400k_s0 BPR rc=0 wall=20s
+command line args [train lastfm__b400k_s0 --models DMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+Max value of item's history interaction records has reached 27.473118279569892% of the total.
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:213: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dmf.py:216: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  torch.sparse.FloatTensor(i, data, torch.Size(interaction_matrix.shape))
+  lastfm__b400k_s0 DMF: success test ndcg@10=0.1712 best_epoch=56 epochs_run=67 21s
+TIMING lastfm__b400k_s0 DMF rc=0 wall=23s
+command line args [train lastfm__b400k_s0 --models NeuMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 NeuMF: success test ndcg@10=0.2145 best_epoch=26 epochs_run=37 17s
+TIMING lastfm__b400k_s0 NeuMF rc=0 wall=20s
+command line args [train lastfm__b400k_s0 --models ConvNCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+      ERROR: CUDA out of memory. Tried to allocate 11.03 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.82 GiB is free. Including non-PyTorch memory, this process has 796.00 MiB memory in use. Of the allocated memory 386.12 MiB is allocated by PyTorch, and 259.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 525, in _full_sort_batch_eval
+    scores = self.model.full_sort_predict(interaction.to(self.device))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/abstract_recommender.py", line 65, in full_sort_predict
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 464, in fit
+    valid_score, valid_result = self._valid_epoch(
+                                ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/exp1_study.py", line 228, in counting
+    return orig(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 283, in _valid_epoch
+    valid_result = self.evaluate(
+                   ^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 616, in evaluate
+    interaction, scores, positive_u, positive_i = eval_func(batched_data)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 532, in _full_sort_batch_eval
+    scores = self.model.predict(new_inter)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 148, in predict
+    return self.forward(user, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/convncf.py", line 102, in forward
+    interaction_map = torch.bmm(user_e.unsqueeze(2), item_e.unsqueeze(1))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 11.03 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.82 GiB is free. Including non-PyTorch memory, this process has 796.00 MiB memory in use. Of the allocated memory 386.12 MiB is allocated by PyTorch, and 259.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  lastfm__b400k_s0 ConvNCF: failed test ndcg@10=0.0000 best_epoch=None epochs_run=1 2s
+TIMING lastfm__b400k_s0 ConvNCF rc=0 wall=5s
+command line args [train lastfm__b400k_s0 --models EASE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 EASE: success test ndcg@10=0.2281 best_epoch=nan epochs_run=0 4s
+TIMING lastfm__b400k_s0 EASE rc=0 wall=7s
+command line args [train lastfm__b400k_s0 --models SpectralCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:154: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:639.)
+  return torch.sparse.FloatTensor(i, val)
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:135: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/spectralcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  A_tilde = torch.sparse.FloatTensor(i, data, torch.Size(A_tilde.shape))
+  lastfm__b400k_s0 SpectralCF: success test ndcg@10=0.0689 best_epoch=5 epochs_run=16 7s
+TIMING lastfm__b400k_s0 SpectralCF rc=0 wall=10s
+command line args [train lastfm__b400k_s0 --models DGCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/dgcf.py:124: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  return torch.sparse.FloatTensor(indices, values, size).to(self.device)
+  lastfm__b400k_s0 DGCF: success test ndcg@10=0.2141 best_epoch=100 epochs_run=100 179s
+TIMING lastfm__b400k_s0 DGCF rc=0 wall=181s
+command line args [train lastfm__b400k_s0 --models SGL --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/sgl.py:178: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  x = torch.sparse.FloatTensor(
+  lastfm__b400k_s0 SGL: success test ndcg@10=0.2336 best_epoch=100 epochs_run=100 55s
+TIMING lastfm__b400k_s0 SGL rc=0 wall=58s
+command line args [train lastfm__b400k_s0 --models MultiDAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 MultiDAE: success test ndcg@10=0.2247 best_epoch=99 epochs_run=100 11s
+TIMING lastfm__b400k_s0 MultiDAE rc=0 wall=13s
+command line args [train lastfm__b400k_s0 --models MacridVAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 MacridVAE: success test ndcg@10=0.2261 best_epoch=99 epochs_run=100 20s
+TIMING lastfm__b400k_s0 MacridVAE rc=0 wall=23s
+command line args [train lastfm__b400k_s0 --models NCEPLRec --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  lastfm__b400k_s0 NCEPLRec: success test ndcg@10=0.1450 best_epoch=100 epochs_run=100 19s
+TIMING lastfm__b400k_s0 NCEPLRec rc=0 wall=22s
+EXIT 2026-12-05T20:32:12-03:00

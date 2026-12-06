@@ -1,0 +1,114 @@
+command line args [train gowalla__b400k_s0 --models ItemKNN --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  gowalla__b400k_s0 ItemKNN: success test ndcg@10=0.0510 best_epoch=1 epochs_run=1 60s
+TIMING gowalla__b400k_s0 ItemKNN rc=0 wall=63s
+command line args [train gowalla__b400k_s0 --models FISM --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+Pay Attetion!! the `split_to` is set to 0. If you catch a OMM error in this case, you need to increase it 
+			until the error disappears. For example, you can append it in the command line such as `--split_to=5`
+      ERROR: CUDA out of memory. Tried to allocate 6.79 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.07 GiB is free. Process 665548 has 204.00 MiB memory in use. Process 885068 has 162.00 MiB memory in use. Including non-PyTorch memory, this process has 1.16 GiB memory in use. Of the allocated memory 249.81 MiB is allocated by PyTorch, and 792.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 464, in fit
+    valid_score, valid_result = self._valid_epoch(
+                                ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/exp1_study.py", line 228, in counting
+    return orig(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 283, in _valid_epoch
+    valid_result = self.evaluate(
+                   ^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 616, in evaluate
+    interaction, scores, positive_u, positive_i = eval_func(batched_data)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 525, in _full_sort_batch_eval
+    scores = self.model.full_sort_predict(interaction.to(self.device))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/fism.py", line 199, in full_sort_predict
+    output = self.user_forward(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/fism.py", line 160, in user_forward
+    user_history = user_history.repeat(
+                   ^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.79 GiB. GPU 0 has a total capacity of 7.60 GiB of which 6.07 GiB is free. Process 665548 has 204.00 MiB memory in use. Process 885068 has 162.00 MiB memory in use. Including non-PyTorch memory, this process has 1.16 GiB memory in use. Of the allocated memory 249.81 MiB is allocated by PyTorch, and 792.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  gowalla__b400k_s0 FISM: failed test ndcg@10=0.0000 best_epoch=None epochs_run=1 14s
+TIMING gowalla__b400k_s0 FISM rc=0 wall=17s
+command line args [train gowalla__b400k_s0 --models ENMF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  gowalla__b400k_s0 ENMF: success test ndcg@10=0.0619 best_epoch=74 epochs_run=85 193s
+TIMING gowalla__b400k_s0 ENMF rc=0 wall=195s
+command line args [train gowalla__b400k_s0 --models NNCF --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+      ERROR: CUDA out of memory. Tried to allocate 4.74 GiB. GPU 0 has a total capacity of 7.60 GiB of which 662.06 MiB is free. Process 665548 has 204.00 MiB memory in use. Process 885068 has 162.00 MiB memory in use. Including non-PyTorch memory, this process has 6.58 GiB memory in use. Of the allocated memory 6.42 GiB is allocated by PyTorch, and 16.80 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+      Traceback: Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 525, in _full_sort_batch_eval
+    scores = self.model.full_sort_predict(interaction.to(self.device))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/abstract_recommender.py", line 65, in full_sort_predict
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 1118, in run_single_experiment
+    model, config, trainer, dataset, test_data, info = train_model_with_fixed_test(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/run_experiments.py", line 740, in train_model_with_fixed_test
+    valid_score, _ = trainer.fit(train_data, valid_data=valid_data, saved=True,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 464, in fit
+    valid_score, valid_result = self._valid_epoch(
+                                ^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/exp1_study.py", line 228, in counting
+    return orig(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 283, in _valid_epoch
+    valid_result = self.evaluate(
+                   ^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 616, in evaluate
+    interaction, scores, positive_u, positive_i = eval_func(batched_data)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 532, in _full_sort_batch_eval
+    scores = self.model.predict(new_inter)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/nncf.py", line 391, in predict
+    return torch.sigmoid(self.forward(user, item))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/nncf.py", line 360, in forward
+    item_neigh_embedding = self.item_neigh_embedding(item_neigh_input)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/torch/nn/functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.74 GiB. GPU 0 has a total capacity of 7.60 GiB of which 662.06 MiB is free. Process 665548 has 204.00 MiB memory in use. Process 885068 has 162.00 MiB memory in use. Including non-PyTorch memory, this process has 6.58 GiB memory in use. Of the allocated memory 6.42 GiB is allocated by PyTorch, and 16.80 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+  gowalla__b400k_s0 NNCF: failed test ndcg@10=0.0000 best_epoch=None epochs_run=1 14s
+TIMING gowalla__b400k_s0 NNCF rc=0 wall=18s
+command line args [train gowalla__b400k_s0 --models CDAE --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+  gowalla__b400k_s0 CDAE: success test ndcg@10=0.0178 best_epoch=100 epochs_run=100 122s
+TIMING gowalla__b400k_s0 CDAE rc=0 wall=125s
+command line args [train gowalla__b400k_s0 --models GCMC --runs-dir results/exp1_study/runs_timing/] will not be used in RecBole
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/gcmc.py:142: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:639.)
+  return torch.sparse.FloatTensor(i, val)
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/gcmc.py:75: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:651.)
+  self.user_features = torch.sparse.FloatTensor(
+/home/aabeliuk/RS-Structural-Complexity/venv/lib/python3.12/site-packages/recbole/model/general_recommender/gcmc.py:185: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:278.)
+  i = torch.LongTensor([row, col])

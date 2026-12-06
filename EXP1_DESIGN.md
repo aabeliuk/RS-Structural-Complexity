@@ -149,3 +149,10 @@ Amazon_Electronics. Same protocol, size rule and exclusion rule as the original 
   item; retailrocket visitor_id -> user.
 - Backups, in order, used only if an addition cannot be obtained or fails the size rule:
   KGRec-music, Amazon_Clothing_Shoes_and_Jewelry, Alibaba-iFashion.
+
+## Clarifications (2026-12-05, before any correlation with performance was computed)
+1. Best-of-models is defined per analysis set. Primary analysis: the models that complete on every
+   instance of the 20 main datasets. Extended analysis (main + additions): the models that complete
+   on every instance of the 27 datasets. Both model lists are reported.
+2. In the full runs (main, additions, arm 1), a single model run that exceeds 90 minutes counts as a
+   failure of that model on that instance, and is logged with its time.
