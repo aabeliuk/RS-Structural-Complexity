@@ -711,6 +711,7 @@ def train_model_with_fixed_test(train_df, global_test_df, model_type='BPR', conf
         test_data.reference_loader = FullSortEvalDataLoader(config, test_data._dataset, test_data._sampler,
                                                             shuffle=False)
         config['eval_batch_size'] = fast_ebs
+        test_data.valid_loader = valid_data      # for validation metrics of the selected model
 
         model_class = get_model(model_type)
         trainer_class = get_trainer(config['MODEL_TYPE'], model_type)
@@ -1132,6 +1133,7 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
         fast = trainer.evaluate(test_data, load_best_model=False, show_progress=False)
         ref = trainer.evaluate(test_data.reference_loader, load_best_model=False, show_progress=False)
         eval_check_max_diff = max(abs(float(fast[k]) - float(ref[k])) for k in ref)
+        vres = trainer.evaluate(test_data.valid_loader, load_best_model=False, show_progress=False)
         # Batched and one-user evaluation can differ by float rounding in the GPU matrix product,
         # which may flip a tie at rank 10 (seen once: 1e-4 on LightGCN / jester). Accept up to
         # EVAL_CHECK_TOLERANCE; the deviation of every run is recorded.
@@ -1167,6 +1169,7 @@ def run_single_experiment(train_sample_df, global_test_df, algorithm, strategy,
             'eval_check_max_diff': eval_check_max_diff,
             # every metric RecBole computed on test (topk 5, 10, 20), e.g. 'ndcg@20'
             **{f'test_{k}': float(v) for k, v in fast.items()},
+            **{f'valid_{k}': float(v) for k, v in vres.items()},
             **info,
             'status': 'success'
         }

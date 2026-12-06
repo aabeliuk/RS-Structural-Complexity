@@ -48,6 +48,14 @@ DATASETS = ['Amazon_Books', 'Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_
             'Food', 'GoodReads', 'KDD2010-algebra2006_2007', 'ModCloth', 'RateBeer', 'RentTheRunway',
             'Twitch-100k', 'anime', 'book-crossing', 'douban', 'epinions', 'jester', 'lastfm', 'ml-1m',
             'netflix', 'pinterest', 'steam', 'yahoo-music', 'yelp2022']
+# Amendment 2026-12-05 (EXP1_DESIGN.md): additions, server copies (largest variant available)
+ADDITIONS = ['gowalla', 'foursquare_TKY', 'tmall-buy', 'retailrocket-view', 'ta-feng', 'mind', 'Amazon_Electronics']
+BACKUPS = ['KGRec-music', 'Amazon_Clothing_Shoes_and_Jewelry', 'Alibaba-iFashion']   # in order, only if needed
+DATASETS = DATASETS + ADDITIONS
+# per-dataset column names (to user_id / item_id / timestamp) and row filters of the additions
+RENAME = {'ta-feng': {'customer_id': 'user_id', 'product_id': 'item_id', 'transaction_date': 'timestamp'},
+          'foursquare_TKY': {'venue_id': 'item_id'}, 'retailrocket-view': {'visitor_id': 'user_id'}}
+ROW_FILTER = {'mind': lambda d: d[d.label == 1]}     # MIND: clicked impressions only (label 0 = shown, not clicked)
 BUDGET, ARM2_BUDGET, ARM1_MAX = 400_000, 200_000, 1_500_000
 SEEDS = [0, 1, 2]
 K_CORE = 5
@@ -55,8 +63,18 @@ MIN_ITEMS, MIN_INTER = 500, 20_000
 
 
 def load(name):
-    df = rx.load_inter_file(name)
-    has_ts = rx.holdout_mode(name) == 'temporal'
+    if name in RENAME or name in ROW_FILTER:
+        df = pd.read_csv(f'dataset/{name}/{name}.inter', sep='\t', dtype=str)
+        df.columns = [c.split(':')[0] for c in df.columns]
+        df = df.rename(columns=RENAME.get(name, {}))
+        if name in ROW_FILTER:
+            df['label'] = pd.to_numeric(df.label)
+            df = ROW_FILTER[name](df)
+        df['rating'] = 1.0
+        has_ts = 'timestamp' in df.columns
+    else:
+        df = rx.load_inter_file(name)
+        has_ts = rx.holdout_mode(name) == 'temporal'
     df = df[['user_id', 'item_id', 'rating', 'timestamp']].copy()
     df['user_id'], df['item_id'] = df.user_id.astype(str), df.item_id.astype(str)
     if has_ts:
@@ -187,18 +205,72 @@ def build(name):
     return size, rows
 
 
+MODELS = ['ItemKNN', 'BPR', 'FISM', 'DMF', 'ENMF', 'NeuMF', 'NNCF', 'ConvNCF', 'CDAE', 'EASE', 'GCMC', 'SpectralCF',
+          'NGCF', 'DGCF', 'LightGCN', 'SGL', 'SimpleX', 'MultiDAE', 'MultiVAE', 'MacridVAE', 'RecVAE', 'NCEPLRec']
+FAMILY = {'ItemKNN': 'neighbourhood', 'BPR': 'latent factor', 'FISM': 'latent factor', 'DMF': 'latent factor',
+          'ENMF': 'latent factor', 'NeuMF': 'neural', 'NNCF': 'neural', 'ConvNCF': 'neural', 'CDAE': 'neural',
+          'EASE': 'neural', 'GCMC': 'graph', 'SpectralCF': 'graph', 'NGCF': 'graph', 'DGCF': 'graph', 'LightGCN': 'graph',
+          'SGL': 'graph', 'SimpleX': 'graph', 'MultiDAE': 'VAE', 'MultiVAE': 'VAE', 'MacridVAE': 'VAE', 'RecVAE': 'VAE',
+          'NCEPLRec': 'other'}
+
+
+def train(names, models, runs_dir):
+    """Train every model on every instance (resumable; one JSON per instance x model)."""
+    import json
+    import recbole.trainer.trainer as T
+    os.makedirs(runs_dir, exist_ok=True)
+    rx.CONFIG['epochs'] = E.MAX_EPOCHS
+    counter = {'n': 0}
+    orig = T.Trainer._valid_epoch
+
+    def counting(self, *a, **k):                       # epochs = validation passes (eval_step 1)
+        counter['n'] += 1
+        return orig(self, *a, **k)
+    T.Trainer._valid_epoch = counting
+    for name in names:
+        with open(SPLITS + f'{name}.pkl', 'rb') as f:
+            sp = pickle.load(f)
+        for model in models:
+            path = runs_dir + f'{name}__{model}.json'
+            if os.path.exists(path) and json.load(open(path)).get('status') == 'success':
+                continue
+            counter['n'] = 0
+            t0 = time.time()
+            res = rx.run_single_experiment(sp['train'], sp['test'], model, 'full', 100, len(sp['train']),
+                                           catalog_df=sp['train'], valid_df=sp['valid'])
+            res = {k: (float(v) if isinstance(v, (np.floating, np.integer)) else v) for k, v in res.items()}
+            res.update(instance=name, model=model, family=FAMILY.get(model), seconds=time.time() - t0,
+                       epochs_run=counter['n'])
+            with open(path, 'w') as f:
+                json.dump(res, f, indent=1, default=str)
+            if res['status'] != 'success':
+                with open(OUT + 'failures.log', 'a') as f:
+                    f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {name} {model}: {res.get('error')}\n")
+            print(f"  {name} {model}: {res['status']} test ndcg@10={res.get('ndcg', float('nan')):.4f} "
+                  f"best_epoch={res.get('best_epoch')} epochs_run={counter['n']} {res['seconds']:.0f}s", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('step', choices=['build'])
+    ap.add_argument('step', choices=['build', 'train'])
     ap.add_argument('datasets', nargs='*')
     ap.add_argument('--processes', type=int, default=6)
+    ap.add_argument('--models', nargs='*', default=MODELS)
+    ap.add_argument('--runs-dir', default=OUT + 'runs/')
     a = ap.parse_args()
     os.makedirs(SPLITS, exist_ok=True)
+    if a.step == 'train':
+        train(a.datasets, a.models, a.runs_dir)
+        return
     names = a.datasets or DATASETS
     with Pool(a.processes) as pool:
         res = pool.map(build, names, chunksize=1)
     sizes = pd.DataFrame([s for s, _ in res])
     inst = pd.DataFrame([r for _, rows in res for r in rows])
+    if a.datasets and os.path.exists(OUT + 'sizes.csv'):        # partial build: merge, replacing these datasets
+        old_s, old_i = pd.read_csv(OUT + 'sizes.csv'), pd.read_csv(OUT + 'instances.csv')
+        sizes = pd.concat([old_s[~old_s.dataset.isin(names)], sizes], ignore_index=True)
+        inst = pd.concat([old_i[~old_i.dataset.isin(names)], inst], ignore_index=True)
     sizes.to_csv(OUT + 'sizes.csv', index=False)
     inst.to_csv(OUT + 'instances.csv', index=False)
     print(sizes.to_string(index=False))
