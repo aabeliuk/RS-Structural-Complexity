@@ -165,3 +165,11 @@ run; their only difference, the 45-minute limit, was not reached by any of them 
 Main run started 2026-12-05 on the 20 main datasets (largest catalogs first), then the additions,
 then arm 1. Projection re-checked after 10 complete instances; the run stops only if the projected
 main-run total exceeds 36 hours.
+
+## Second extension (declared 2026-12-07, after the primary results on the 20 main datasets were seen)
+Second extension (declared 2026-12-07, after the primary results on the 20 main datasets were seen).
+Adds the three backups named in the first extension, in their stated order: KGRec-music,
+Amazon_Clothing_Shoes_and_Jewelry, Alibaba-iFashion. If one fails the size rule, the replacements
+are, in order: KGRec-sound, Amazon_Home_and_Kitchen. Processing, models, predictors and tests are
+identical to the first extension. Reporting: primary (20), pre-declared extension (27), follow-up
+(30), as three separate lines; also the three new datasets alone.
