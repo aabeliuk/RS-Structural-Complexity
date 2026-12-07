@@ -89,3 +89,15 @@ Metric: RPA = (NDCG@10 subset - NDCG@10 full) / NDCG@10 full, on test.
   spectral correction; its result is reported whichever way it goes.
 - 20 datasets: mean differences smaller than the between-dataset spread
   may not be detectable.
+
+## Implementation note (2026-12-07, before any Experiment 2 result was computed; not a deviation)
+SC and SVD-heldout are computed by exp2_scores.py, which runs the same per-partition procedure and
+library functions as compute_difficult_ratings (convert_to_sparse_matrix, sample_zero_forever,
+compute_perturbation_impact; binary, alpha = 0, 10 partitions, state reset per partition, k = 50
+capped at min(n, m) / 4) on the fixed training files. compute_difficult_ratings itself cannot be
+used on them because it performs its own hold-out split from the raw dataset.
+One-time equivalence check (exp2_sc_equivalence.py): on ml-1m (seed-0 training matrix, 322,158
+interactions), both implementations run on the same matrix with np.random seeded 0, 1, 2 (one
+repetition each). Maximum absolute difference in SC over all interactions and seeds: 3.4e-06
+(mean 2.7e-08; Spearman between the two 0.9999999999997); the difference is float32 rounding in the
+prediction step, partitions and relocations being identical.
