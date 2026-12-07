@@ -1,0 +1,46 @@
+EXPLORATORY, NOT PRE-SPECIFIED. Main 20 datasets; dataset values = mean over seeds.
+
+1. Spearman correlation matrix
+|              |   RMSE_SC norm |   pop. Gini |   pop. entropy |   SVD RMSE |   sparsity |   inter/user |
+|:-------------|---------------:|------------:|---------------:|-----------:|-----------:|-------------:|
+| RMSE_SC norm |          1     |       0.818 |         -0.829 |     -0.92  |     -0.817 |        0.689 |
+| pop. Gini    |          0.818 |       1     |         -0.982 |     -0.768 |     -0.689 |        0.586 |
+| pop. entropy |         -0.829 |      -0.982 |          1     |      0.741 |      0.678 |       -0.543 |
+| SVD RMSE     |         -0.92  |      -0.768 |          0.741 |      1     |      0.937 |       -0.848 |
+| sparsity     |         -0.817 |      -0.689 |          0.678 |      0.937 |      1     |       -0.811 |
+| inter/user   |          0.689 |       0.586 |         -0.543 |     -0.848 |     -0.811 |        1     |
+
+2. Partial Spearman with the primary target, one control; bootstrap 95% CI (2,000, seed 0)
+| variable     | controlling_for   |   n |   partial_rho |   ci_lo |   ci_hi |     p | ci_excludes_0   |
+|:-------------|:------------------|----:|--------------:|--------:|--------:|------:|:----------------|
+| RMSE_SC norm | pop. Gini         |  20 |        -0.279 |  -0.707 |   0.252 | 0.248 | False           |
+| pop. Gini    | RMSE_SC norm      |  20 |        -0.142 |  -0.685 |   0.358 | 0.562 | False           |
+| RMSE_SC norm | pop. entropy      |  20 |        -0.267 |  -0.692 |   0.294 | 0.268 | False           |
+| pop. entropy | RMSE_SC norm      |  20 |         0.143 |  -0.324 |   0.683 | 0.56  | False           |
+| RMSE_SC norm | SVD RMSE          |  20 |        -0.309 |  -0.798 |   0.31  | 0.198 | False           |
+| SVD RMSE     | RMSE_SC norm      |  20 |        -0.054 |  -0.551 |   0.563 | 0.825 | False           |
+
+3. Leave-one-dataset-out, H1 (Spearman of RMSE_SC norm with the primary target, n = 19)
+full sample rho -0.574; LOO range -0.660 (yahoo-music left out) to -0.504 (DianPing left out); median -0.576
+| left_out                        |    rho |
+|:--------------------------------|-------:|
+| yahoo-music                     | -0.66  |
+| lastfm                          | -0.646 |
+| Food                            | -0.633 |
+| Amazon_Grocery_and_Gourmet_Food | -0.614 |
+| GoodReads                       | -0.6   |
+| anime                           | -0.6   |
+| RentTheRunway                   | -0.586 |
+| Amazon_Movies_and_TV            | -0.579 |
+| Behance                         | -0.579 |
+| book-crossing                   | -0.577 |
+| BeerAdvocate                    | -0.575 |
+| ml-1m                           | -0.575 |
+| netflix                         | -0.565 |
+| steam                           | -0.563 |
+| RateBeer                        | -0.553 |
+| Amazon_Books                    | -0.518 |
+| Twitch-100k                     | -0.518 |
+| yelp2022                        | -0.518 |
+| pinterest                       | -0.504 |
+| DianPing                        | -0.504 |
