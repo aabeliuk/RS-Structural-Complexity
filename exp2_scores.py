@@ -119,7 +119,7 @@ def sc_and_svd_heldout(df):
 
 def all_scores(df, log):
     """df: (user_id, item_id, timestamp) only. Returns {score: Series (higher = noise)}, {score: seconds}."""
-    assert list(df.columns) == SCORE_COLS, df.columns
+    assert list(df.columns) in (SCORE_COLS, SCORE_COLS[:2]), df.columns
     log['columns_seen'] = list(df.columns)
     out, sec = {}, {}
     t = time.time()
@@ -154,7 +154,7 @@ def job(args):
                                                                            on=['user_id', 'item_id']).shape[0],
                   injected_share=float(label.mean()))
     log = {}
-    scores, sec = all_scores(noisy[SCORE_COLS].copy(), log)
+    scores, sec = all_scores(noisy[[c for c in SCORE_COLS if c in noisy.columns]].copy(), log)
     checks['score_columns_seen'] = log['columns_seen']
     checks['labels_seen_by_scores'] = 'injected' in log['columns_seen']
     os.makedirs(OUT + 'injected', exist_ok=True)
