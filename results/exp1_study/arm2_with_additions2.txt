@@ -1,0 +1,58 @@
+                                   raw_rows_dedup  raw_users  raw_items  core_rows  core_users  core_items  has_timestamp  has_ratings   arm1  instances  users_sampled   final_users         items           rows  inter_per_user  used_in_full  excluded
+dataset                                                                                                                                                                                                                                                   
+Amazon_Books                             29139329   10297355    4446065    9488297      776370      495063           True         True  False          3   98084.000000  36673.000000  33079.666667  400143.000000       10.912184         False     False
+Amazon_Digital_Music                       128763     100952      70511          0           0           0           True         True   True          1       0.000000      0.000000      0.000000       0.000000             NaN          True      True
+Amazon_Grocery_and_Gourmet_Food          14081170    7034393     603182    3948741      404760      132865           True         True  False          3   69701.333333  43670.666667  26860.666667  400010.333333        9.159764         False     False
+Amazon_Health_and_Personal_Care            488188     461656      60274          0           0           0           True         True   True          1       0.000000      0.000000      0.000000       0.000000             NaN          True      True
+Amazon_Movies_and_TV                     17158519    6503429     747764    7441129      657203      197943           True         True  False          3   60454.333333  40192.333333  27381.000000  400012.333333        9.952510         False     False
+BeerAdvocate                              1571808      33388      66055    1461753       14635       22013           True        False   True          3    4314.666667   4236.000000  10649.333333  400112.666667       94.526130         False     False
+Behance                                   1000000      63497     178788     687070       23724       29794           True        False   True          3   15043.666667  14400.666667  19421.000000  400003.666667       27.778174         False     False
+DianPing                                  3293893     412216     213241    2590265      132697       86205           True         True  False          3   26181.000000  22742.666667  34733.333333  400008.666667       17.588500         False     False
+Food                                      1132367     226570     231637     555618       17813       41240           True         True   True          3   14086.333333  13449.333333  31126.666667  400632.000000       29.798608         False     False
+GoodReads                               228648342     876145    2360650  226822545      810976     1566343          False         True  False          3    2624.000000   2523.000000  23865.666667  400377.000000      158.789947         False     False
+KDD2010-algebra2006_2007                    41116       1840        154      40349        1525         151          False        False   True          1    1525.000000   1525.000000    151.000000   40349.000000       26.458361          True      True
+ModCloth                                    82340      47910       1376      15798        2238         301          False         True   True          1    2238.000000   2238.000000    301.000000   15798.000000        7.058981          True      True
+RateBeer                                  2855232      29265     110369    2713208       12520       53439           True        False  False          3    2154.666667   2104.333333  16847.333333  401783.333333      190.987436         False     False
+RentTheRunway                              192198     105508       5850      42380        4911        3166           True         True   True          1    4911.000000   4911.000000   3166.000000   42380.000000        8.629607          True     False
+Twitch-100k                               3051732     100000     739991    2089742       79433       93162           True        False  False          3   20686.333333  17718.000000  26540.000000  400049.333333       22.579186         False     False
+anime                                     7813730      73515      11200    7793919       66870        8519          False         True  False          3    3611.333333   3611.000000   4678.000000  400164.333333      110.819379         False     False
+book-crossing                             1149780     105283     340556     585579       15798       38093          False         True   True          3   11683.000000  11067.000000  27877.666667  400099.333333       36.154654         False     False
+douban                                    1932952     738701         28     967682      108663          28           True         True   True          3   44924.666667  44924.666667     28.000000  400014.666667        8.904173         False      True
+epinions                                   188128     116260      41269          0           0           0           True         True   True          1       0.000000      0.000000      0.000000       0.000000             NaN          True      True
+jester                                    4136360      73421        100    4136360       73421         100          False         True  False          3    7078.000000   7078.000000    100.000000  400043.333333       56.519619         False      True
+lastfm                                      92834       1892      17632      71355        1859        2823          False        False   True          1    1859.000000   1859.000000   2823.000000   71355.000000       38.383540          True     False
+ml-1m                                     1000209       6040       3706     999611        6040        3416           True         True   True          3    2415.333333   2415.333333   3201.666667  400198.000000      165.712921         False     False
+netflix                                 100480507     480189      17770  100461928      472987       17769           True         True  False          3    1933.333333   1931.333333   6975.000000  400608.333333      207.496148         False     False
+pinterest                                 1408394      55187       9911    1407635       55186        9607          False        False   True          3   15766.000000  15759.333333   8968.666667  400011.666667       25.382543         False     False
+steam                                     3027515    2567538      14430     312642       25117        4083           True        False   True          1   25117.000000  25117.000000   4083.000000  312642.000000       12.447426          True     False
+yahoo-music                             115579440    1948882      98213  114687883     1539941       38879          False         True  False          3    5603.333333   5596.000000   5887.333333  400040.333333       71.498186         False     False
+yelp2022                                  6745760    1987929     150346    3999684      268658      109340           True         True  False          3   37975.000000  28228.000000  26499.000000  400019.333333       14.171843         False     False
+gowalla                                   3981334     107092    1280969    2018421       64115      164532           True        False  False          3   22154.666667  16590.000000  36596.333333  400029.333333       24.116484         False     False
+foursquare_TKY                             211955       2293      61858     128530        2287        7055           True        False   True          1    2287.000000   2287.000000   7055.000000  128530.000000       56.200262          True     False
+tmall-buy                                 7592214     885759    1144124    4985558      413067      221887           True        False  False          3   61465.666667  41630.000000  28715.666667  400011.333333        9.608898         False     False
+retailrocket-view                         2132127    1404179     234838     240938       22178       17803           True        False   True          1   22178.000000  22178.000000  17803.000000  240938.000000       10.863829          True     False
+ta-feng                                    743228      32266      23812     709356       26039       15483           True        False   True          3   15053.666667  14944.666667  12120.666667  400032.000000       26.767967         False     False
+mind                                       234468      50000       7713     153802       15368        2704           True        False   True          1   15368.000000  15368.000000   2704.000000  153802.000000       10.007939          True     False
+Amazon_Electronics                       43365426   18286191    1609860   15473536     1641026      368228           True         True  False          3   93829.000000  47177.666667  25768.333333  400009.333333        8.478799         False     False
+KGRec-music                                751531       5199       8640     751531        5199        8640          False        False   True          3    2776.666667   2776.666667   8215.000000  400090.000000      144.093672         False     False
+Amazon_Clothing_Shoes_and_Jewelry        65179586   22553370    7216886   23102537     2524981      714957           True         True  False          3  132679.333333  51210.000000  30197.666667  400012.666667        7.811243         False     False
+Alibaba-iFashion                        191394393    3569112    4463302  187111078     3566713     2219472          False        False  False          3   18713.666667  16912.333333  40669.000000  400014.666667       23.652391         False     False
+sizes                         200k vs 400k  200k vs full  400k vs full
+metric                                                                
+RMSE_SC normalised (binary)          0.964         0.613         0.873
+RMSE_SC normalised (ratings)         0.975         0.800         1.000
+RMSE_SC raw (binary)                 0.992         0.987         1.000
+SVD RMSE (binary)                    0.992         0.965         0.991
+d_spec (binary)                      0.968         0.877         0.965
+d_spec (ratings)                     0.975         1.000         1.000
+effective rank                       0.992         0.974         1.000
+interactions/user                    0.999         1.000         1.000
+n_items                              0.976         0.943         0.987
+n_users                              0.968         0.754         0.864
+popularity Gini                      0.978         0.886         0.974
+popularity entropy (norm.)           0.986         0.916         0.974
+sparsity                             0.991         0.987         0.996
+sizes
+200k vs 400k    30
+200k vs full    14
+400k vs full    14

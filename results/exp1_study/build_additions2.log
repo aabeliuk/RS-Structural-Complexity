@@ -1,0 +1,72 @@
+  Loading from: dataset/KGRec-music/KGRec-music.inter
+  Loaded 751,531 interactions
+  Columns: ['user_id', 'item_id']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  No timestamp column found - using sequential order
+  KGRec-music b400k s0: 400121 rows, users sampled 2763, full=False
+  KGRec-music b400k s1: 400143 rows, users sampled 2796, full=False
+  KGRec-music b400k s2: 400006 rows, users sampled 2771, full=False
+  KGRec-music b200k s0: 200106 rows, users sampled 1425, full=False
+  KGRec-music b200k s1: 200006 rows, users sampled 1423, full=False
+  KGRec-music b200k s2: 200266 rows, users sampled 1421, full=False
+KGRec-music: done in 370s
+  Loading from: dataset/Amazon_Clothing_Shoes_and_Jewelry/Amazon_Clothing_Shoes_and_Jewelry.inter
+  Loaded 65,179,586 interactions
+  Columns: ['user_id', 'item_id', 'rating', 'timestamp']
+  Amazon_Clothing_Shoes_and_Jewelry b400k s0: 400019 rows, users sampled 133561, full=False
+  Amazon_Clothing_Shoes_and_Jewelry b400k s1: 400019 rows, users sampled 132428, full=False
+  Loading from: dataset/Alibaba-iFashion/Alibaba-iFashion.inter
+  Loaded 191,394,393 interactions
+  Columns: ['user_id', 'item_id']
+  No rating column found - treating as implicit feedback (all ratings = 1.0)
+  No timestamp column found - using sequential order
+  Alibaba-iFashion b400k s0: 400024 rows, users sampled 18735, full=False
+  Amazon_Clothing_Shoes_and_Jewelry b400k s2: 400000 rows, users sampled 132049, full=False
+  Amazon_Clothing_Shoes_and_Jewelry b200k s0: 200046 rows, users sampled 94837, full=False
+  Amazon_Clothing_Shoes_and_Jewelry b200k s1: 200007 rows, users sampled 92708, full=False
+  Alibaba-iFashion b400k s1: 400013 rows, users sampled 18634, full=False
+  Amazon_Clothing_Shoes_and_Jewelry b200k s2: 200008 rows, users sampled 93278, full=False
+Amazon_Clothing_Shoes_and_Jewelry: done in 6403s
+  Alibaba-iFashion b400k s2: 400007 rows, users sampled 18772, full=False
+  Alibaba-iFashion b200k s0: 200005 rows, users sampled 12261, full=False
+  Alibaba-iFashion b200k s1: 200052 rows, users sampled 12155, full=False
+  Alibaba-iFashion b200k s2: 200012 rows, users sampled 12260, full=False
+Alibaba-iFashion: done in 12144s
+                          dataset  raw_rows_dedup  raw_users  raw_items  core_rows  core_users  core_items  has_timestamp  has_ratings  arm1  build_seconds
+                     Amazon_Books        29139329   10297355    4446065    9488297      776370      495063           True         True False    3263.776010
+             Amazon_Digital_Music          128763     100952      70511          0           0           0           True         True  True       0.879843
+  Amazon_Grocery_and_Gourmet_Food        14081170    7034393     603182    3948741      404760      132865           True         True False    1989.094359
+  Amazon_Health_and_Personal_Care          488188     461656      60274          0           0           0           True         True  True       3.717555
+             Amazon_Movies_and_TV        17158519    6503429     747764    7441129      657203      197943           True         True False    2133.600419
+                     BeerAdvocate         1571808      33388      66055    1461753       14635       22013           True        False  True    1123.423787
+                          Behance         1000000      63497     178788     687070       23724       29794           True        False  True    1130.135919
+                         DianPing         3293893     412216     213241    2590265      132697       86205           True         True False    1662.627564
+                             Food         1132367     226570     231637     555618       17813       41240           True         True  True    1394.432449
+                        GoodReads       228648342     876145    2360650  226822545      810976     1566343          False         True False    8454.387672
+         KDD2010-algebra2006_2007           41116       1840        154      40349        1525         151          False        False  True      42.331977
+                         ModCloth           82340      47910       1376      15798        2238         301          False         True  True       0.360863
+                         RateBeer         2855232      29265     110369    2713208       12520       53439           True        False False     825.044766
+                    RentTheRunway          192198     105508       5850      42380        4911        3166           True         True  True     268.060500
+                      Twitch-100k         3051732     100000     739991    2089742       79433       93162           True        False False     973.573068
+                            anime         7813730      73515      11200    7793919       66870        8519          False         True False     747.413966
+                    book-crossing         1149780     105283     340556     585579       15798       38093          False         True  True     905.290009
+                           douban         1932952     738701         28     967682      108663          28           True         True  True      42.757722
+                         epinions          188128     116260      41269          0           0           0           True         True  True       0.989428
+                           jester         4136360      73421        100    4136360       73421         100          False         True False      32.140074
+                           lastfm           92834       1892      17632      71355        1859        2823          False        False  True     130.959312
+                            ml-1m         1000209       6040       3706     999611        6040        3416           True         True  True    1169.955549
+                          netflix       100480507     480189      17770  100461928      472987       17769           True         True False    4395.854382
+                        pinterest         1408394      55187       9911    1407635       55186        9607          False        False  True     637.827931
+                            steam         3027515    2567538      14430     312642       25117        4083           True        False  True     634.949128
+                      yahoo-music       115579440    1948882      98213  114687883     1539941       38879          False         True False    2732.624737
+                         yelp2022         6745760    1987929     150346    3999684      268658      109340           True         True False    1076.312172
+                          gowalla         3981334     107092    1280969    2018421       64115      164532           True        False False    1311.366932
+                   foursquare_TKY          211955       2293      61858     128530        2287        7055           True        False  True     381.090926
+                        tmall-buy         7592214     885759    1144124    4985558      413067      221887           True        False False    1781.990827
+                retailrocket-view         2132127    1404179     234838     240938       22178       17803           True        False  True     805.754571
+                          ta-feng          743228      32266      23812     709356       26039       15483           True        False  True    1174.465811
+                             mind          234468      50000       7713     153802       15368        2704           True        False  True     394.006855
+               Amazon_Electronics        43365426   18286191    1609860   15473536     1641026      368228           True         True False    2720.473619
+                      KGRec-music          751531       5199       8640     751531        5199        8640          False        False  True     369.661442
+Amazon_Clothing_Shoes_and_Jewelry        65179586   22553370    7216886   23102537     2524981      714957           True         True False    6402.551158
+                 Alibaba-iFashion       191394393    3569112    4463302  187111078     3566713     2219472          False        False False   12143.627730
