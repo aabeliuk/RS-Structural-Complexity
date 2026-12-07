@@ -1,0 +1,41 @@
+book-crossing__b400k_s1: sizes {'n_train': 321386, 'n_valid': 39409, 'n_test': 39409, 'items': 27894, 'users': 11111}; RMSE_SC norm 1.1090822421 (stored 1.1090822421); most-popular NDCG@10 0.0157747379 (stored 0.0157747379); best-of EASE NDCG@10 0.0552 (table EASE 0.0552)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+pinterest__b400k_s0: sizes {'n_train': 333676, 'n_valid': 33163, 'n_test': 33163, 'items': 8949, 'users': 15776}; RMSE_SC norm 1.0238363594 (stored 1.0238363594); most-popular NDCG@10 0.0051965799 (stored 0.0051965799); best-of EASE NDCG@10 0.0595 (table EASE 0.0595)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+GoodReads__b400k_s0: sizes {'n_train': 322474, 'n_valid': 39110, 'n_test': 39110, 'items': 24847, 'users': 2447}; RMSE_SC norm 1.1568938899 (stored 1.1568938899); most-popular NDCG@10 0.0740825891 (stored 0.0740825891); best-of EASE NDCG@10 0.2318 (table EASE 0.2318)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+Twitch-100k__b400k_s1: sizes {'n_train': 325395, 'n_valid': 37342, 'n_test': 37342, 'items': 26643, 'users': 17833}; RMSE_SC norm 1.0326365424 (stored 1.0326365424); most-popular NDCG@10 0.0025394945 (stored 0.0025394945); best-of ItemKNN NDCG@10 0.0105 (table ItemKNN 0.0105)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+RateBeer__b400k_s2: sizes {'n_train': 322998, 'n_valid': 39789, 'n_test': 39789, 'items': 16871, 'users': 2155}; RMSE_SC norm 1.3521145319 (stored 1.3521145319); most-popular NDCG@10 0.0308469610 (stored 0.0308469610); best-of EASE NDCG@10 0.0633 (table EASE 0.0633)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+ALIGNMENT OK

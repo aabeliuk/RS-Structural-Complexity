@@ -1,0 +1,30 @@
+{
+ "main": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SGL",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "main_failed": {
+  "ENMF": [
+   "GoodReads__b400k_s0",
+   "RateBeer__b400k_s0",
+   "RateBeer__b400k_s1",
+   "RateBeer__b400k_s2",
+   "book-crossing__b400k_s0",
+   "book-crossing__b400k_s1",
+   "book-crossing__b400k_s2"
+  ]
+ }
+}

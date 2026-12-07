@@ -30,3 +30,10 @@ FISM (out of memory on GoodReads), MacridVAE (out of memory on DianPing; 7.19 GB
 process itself, not contention), GCMC (over 45 min on DianPing), DGCF (over 45 min on GoodReads and
 DianPing). 16 models survive; every family is represented. Projected main run 26.2 h on 2 GPUs
 (over the 24 h threshold): stopped and reported, main run not started.
+
+## 2026-12-07 09:30 -03: arm 1 starts before the Step 4 report
+What: the plan runs robustness arm 1 (Step 5) after the Step 4 report. The run queue continues
+from the additions into arm 1 without waiting; the Step 4 analysis on the 20 main datasets is done
+in parallel. Main run finished 2026-12-07 05:01 (54/54 instances).
+Why: keeps the GPUs busy (decision of the study owner, 2026-12-07). Arm 1 results play no part in
+the primary analysis; they are not read until the Step 4 report is sent.
