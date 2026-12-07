@@ -52,6 +52,10 @@ DATASETS = ['Amazon_Books', 'Amazon_Digital_Music', 'Amazon_Grocery_and_Gourmet_
 ADDITIONS = ['gowalla', 'foursquare_TKY', 'tmall-buy', 'retailrocket-view', 'ta-feng', 'mind', 'Amazon_Electronics']
 BACKUPS = ['KGRec-music', 'Amazon_Clothing_Shoes_and_Jewelry', 'Alibaba-iFashion']   # in order, only if needed
 DATASETS = DATASETS + ADDITIONS
+# Second extension 2026-12-07 (EXP1_DESIGN.md), declared after the primary results were seen
+ADDITIONS2 = ['KGRec-music', 'Amazon_Clothing_Shoes_and_Jewelry', 'Alibaba-iFashion']
+BACKUPS2 = ['KGRec-sound', 'Amazon_Home_and_Kitchen']            # in order, only if one fails the size rule
+DATASETS = DATASETS + ADDITIONS2
 # per-dataset column names (to user_id / item_id / timestamp) and row filters of the additions
 RENAME = {'ta-feng': {'customer_id': 'user_id', 'product_id': 'item_id', 'transaction_date': 'timestamp'},
           'foursquare_TKY': {'venue_id': 'item_id'}, 'retailrocket-view': {'visitor_id': 'user_id'}}

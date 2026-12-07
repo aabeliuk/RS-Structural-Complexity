@@ -18,7 +18,7 @@ import time
 
 import pandas as pd
 
-from exp1_study import ADDITIONS, OUT
+from exp1_study import ADDITIONS, ADDITIONS2, OUT
 
 MODELS = ['ItemKNN', 'BPR', 'DMF', 'ENMF', 'NeuMF', 'CDAE', 'EASE', 'SpectralCF', 'NGCF', 'LightGCN', 'SGL',
           'SimpleX', 'MultiDAE', 'MultiVAE', 'RecVAE', 'NCEPLRec']
@@ -32,10 +32,11 @@ LOG = OUT + 'queue.log'
 def instances():
     inst = pd.read_csv(OUT + 'instances.csv')
     inst = inst[~inst.excluded & inst.arm.isin(['study', 'arm1'])]
-    groups = [inst[(inst.arm == 'study') & ~inst.dataset.isin(ADDITIONS)],
+    groups = [inst[(inst.arm == 'study') & ~inst.dataset.isin(ADDITIONS + ADDITIONS2)],
               inst[(inst.arm == 'study') & inst.dataset.isin(ADDITIONS)],
+              inst[(inst.arm == 'study') & inst.dataset.isin(ADDITIONS2)],      # second extension
               inst[inst.arm == 'arm1']]
-    return [(g, r.instance) for g, d in zip(['main', 'additions', 'arm1'], groups)
+    return [(g, r.instance) for g, d in zip(['main', 'additions', 'additions2', 'arm1'], groups)
             for _, r in d.sort_values(['items', 'instance'], ascending=[False, True]).iterrows()]
 
 
