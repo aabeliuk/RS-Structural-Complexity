@@ -22,12 +22,13 @@ import exp1_study_queue as Q
 OUT = S.OUT
 
 
-def main():
+def main(which='main'):
     inst = pd.read_csv(OUT + 'instances.csv').set_index('instance')
-    main_insts = [i for g, i in Q.instances() if g == 'main']
+    import exp1_study_analysis as AN
+    main_insts = AN.set_instances(which)
     pick = list(np.random.RandomState(2026).choice(main_insts, 5, replace=False))
-    an = pd.read_csv(OUT + 'analysis/instance_table_main.csv').set_index('instance')
-    models = json.load(open(OUT + 'analysis/model_sets.json'))['main']
+    an = pd.read_csv(OUT + f'analysis/instance_table_{which}.csv').set_index('instance')
+    models = json.load(open(OUT + 'analysis/model_sets.json'))[which]
     bad = []
     for i in pick:
         r = inst.loc[i]
@@ -63,4 +64,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else 'main')

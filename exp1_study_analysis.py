@@ -45,7 +45,8 @@ def load_runs():
 
 
 def set_instances(which):
-    groups = ['main'] if which == 'main' else ['main', 'additions']
+    groups = {'main': ['main'], 'extended': ['main', 'additions'], 'followup': ['main', 'additions', 'additions2'],
+              'new3': ['additions2']}[which]
     return [i for g, i in Q.instances() if g in groups]
 
 
@@ -302,7 +303,7 @@ def figure1(ds, prim, which):
             ax.spines[s].set_visible(False)
     axes[0].set_ylabel('log(best NDCG@10 / most-popular NDCG@10)\nmean over seeds')
     fig.suptitle(f'Figure 1. Predictors vs gain over most-popular ({len(ds)} datasets, '
-                 f'{"main" if which == "main" else "main + additions"})', x=0.01, ha='left', fontsize=10)
+                 f'{dict(main="main", extended="main + additions", followup="main + both extensions", new3="second extension only")[which]})', x=0.01, ha='left', fontsize=10)
     fig.tight_layout()
     for ext in ('png', 'pdf'):
         fig.savefig(OUT + f'figure1_{which}.{ext}', dpi=200)
@@ -311,7 +312,7 @@ def figure1(ds, prim, which):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('stage', choices=['table', 'stats'])
-    ap.add_argument('--set', default='main', choices=['main', 'extended'])
+    ap.add_argument('--set', default='main', choices=['main', 'extended', 'followup', 'new3'])
     a = ap.parse_args()
     if a.stage == 'table':
         table(a.set)
