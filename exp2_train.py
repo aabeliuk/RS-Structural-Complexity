@@ -58,8 +58,9 @@ def queues():
     b = lambda rules, q, model: [(d, f'B_{r}_q{q}', model) for d in dss for r in rules if r != 'Temporal' or ts[d]]
     a = lambda rules, model: [(d, f'A_{r}', model) for d in dss for r in rules]
     gpu = b(['SC_low', 'SVDho_low', 'Sim', 'Random_s0'], 50, 'LightGCN') + a(['noisy', 'SC', 'SVDho', 'Random_s0'], 'LightGCN')
-    cpu = (b(B_RULES, 50, 'EASE') + b(B_RULES, 70, 'EASE') + b(B_RULES, 90, 'EASE') + b(CORE4, 10, 'EASE')
-           + b(CORE4, 30, 'EASE') + a(['noisy'] + A_RULES, 'EASE'))
+    # order (EXP2_DEVIATIONS 2026-12-09): 50%, 70%, Part A utility, 90%, then 10% and 30% (core four)
+    cpu = (b(B_RULES, 50, 'EASE') + b(B_RULES, 70, 'EASE') + a(['noisy'] + A_RULES, 'EASE') + b(B_RULES, 90, 'EASE')
+           + b(CORE4, 10, 'EASE') + b(CORE4, 30, 'EASE'))
     return gpu, cpu
 
 
@@ -79,7 +80,8 @@ def per_user_keep(df, key, k_u, seed=0):
 def condition(ds, cond):
     """Training file of a condition, the split files, and condition-level facts."""
     sp = pickle.load(open(f'results/exp1_study/splits/{ds}__b400k_s0.pkl', 'rb'))
-    clean = sp['train'].reset_index(drop=True)
+    raw_index = sp['train'].index            # original row ids (the leak guard compares them with valid/test)
+    clean = sp['train'].reset_index(drop=True)   # positions 0..n-1, aligned with the stored scores
     info = {}
     if cond.startswith('B_'):
         rule, q = cond[2:].rsplit('_q', 1)
@@ -117,6 +119,9 @@ def condition(ds, cond):
             info['injected_removed_share'] = float(label[removed].sum() / max(1, label.sum()))
             info['precision_of_removal'] = float(label[removed].mean()) if len(removed) else float('nan')
         base = clean
+    tr = tr.copy()
+    tr.index = raw_index[tr.index.to_numpy()]   # back to the original row ids
+    base = sp['train']
     per_user = tr.groupby('user_id').size()
     h = lambda df: hashlib.md5(pd.util.hash_pandas_object(df[['user_id', 'item_id']], index=False).values).hexdigest()
     info.update(n_train=len(tr), n_train_clean=len(base), share_kept=len(tr) / len(base),
