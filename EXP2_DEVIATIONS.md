@@ -39,3 +39,5 @@ Statement: no result was produced or seen before either fix.
 What: after a check that EASE on GPU and on CPU agree within 1e-3 on one instance, the remaining
 EASE runs also use the free GPUs, and the Part A utility conditions run before the 90%, 10% and 30%
 rates (order: 70% as already running, Part A, 90%, 10%, 30%).
+Check result (2026-12-09): Behance, B_SC_low_q50, EASE re-run on GPU 0 with the same code and settings:
+37 stored metrics compared, maximum |GPU - CPU| = 0 (within 1e-3). EASE then also runs on the GPUs.

@@ -1,0 +1,80 @@
+# Experiment 4, design (2026-12-09)
+
+## Purpose
+Experiment 1 showed that normalised RMSE_SC and d_spec largely track
+popularity concentration and density. This experiment defines candidate
+metrics that are scale-free and, where stated, corrected against a
+degree-preserving null, explores them on the 20 main datasets, and
+confirms ONE chosen candidate on the 10 datasets added later, on which no
+candidate has been computed.
+
+## Status
+Declared after all Experiment 1 results (20, 27, 30 datasets), the
+Experiment 2 results to date and the Experiment 3 pilot were seen. Phase 1
+is exploratory. Phase 2 is confirmatory for one candidate only.
+
+## Data and target
+Seed-0 instance of each dataset, binary training matrix M. Target: the
+stored primary target of the main study, log(best NDCG@10 / most-popular
+NDCG@10), dataset mean over seeds. No model is trained.
+Perturbation: relocation of p = 0.1 of the entries (alpha = 0), as in the
+main study, giving M_P; 5 seeded perturbations, results averaged.
+Rank k = 50 with the main-study cap.
+Null: the fully rewired matrix M_null from the Experiment 3 procedure at
+q = 1 (same user and item degrees). Reuse the Experiment 3 files for the
+20 main datasets.
+
+## Candidates
+C1. Subspace stability (cosine of singular vectors).
+    V, V_P = top-k right singular vectors of M and of M_P.
+    S = (1/k) * ||V^T V_P||_F^2   (mean squared cosine of the principal
+    angles; 1 = subspace unchanged).
+C2. Null-corrected subspace stability: S(M) - S(M_null), where S(M_null)
+    uses the same perturbation procedure applied to M_null.
+C3. Null-corrected normalised RMSE_SC:
+    RMSE_SC_norm(M_null) - RMSE_SC_norm(M).
+C4. Null-corrected explained variance:
+    EV(X) = sum of the top-k squared singular values of X / ||X||_F^2;
+    candidate = EV(M) - EV(M_null).
+C5. Spectral-shape cosine without the leading component:
+    1 - cos(s, s_P), where s and s_P are the singular values 2..k of M
+    and of M_P.
+Predicted sign with the target for C1 to C4: positive (more structure
+beyond the null, or a more stable subspace, means more gain over
+most-popular). C5: negative.
+
+## Phase 1: exploration on the 20 main datasets
+For each candidate report: the value per dataset; Spearman with the
+target with bootstrap 95% CI over datasets; Spearman with popularity
+Gini, sparsity, interactions per user, SVD RMSE and normalised RMSE_SC;
+partial Spearman with the target controlling for popularity Gini; the
+SD across the 5 perturbations relative to the SD across datasets.
+Also, as secondary variants for C1 and C2 only: left singular vectors,
+and k = 20.
+Nothing is computed on the 10 added datasets in Phase 1.
+
+## Decision point
+After Phase 1, the authors choose at most ONE candidate (and variant)
+with its predicted sign. The choice is appended to this file with the
+date BEFORE Phase 2 starts. If no candidate is chosen, Phase 2 does not
+run.
+
+## Phase 2: confirmation on the 10 added datasets
+(gowalla, foursquare_TKY, tmall-buy, retailrocket-view, ta-feng, mind,
+Amazon_Electronics, KGRec-music, Amazon_Clothing_Shoes_and_Jewelry,
+Alibaba-iFashion.)
+Build M_null for each, compute the chosen candidate once, and report:
+- H10: Spearman between the candidate and the target on the 10 datasets,
+  with bootstrap 95% CI. Supported if the CI excludes zero in the
+  predicted direction.
+- For comparison on the same 10: popularity Gini, popularity entropy and
+  normalised RMSE_SC.
+- Then the pooled 30-dataset correlation and the partial controlling for
+  popularity Gini, labelled as pooled exploratory-plus-confirmatory.
+
+## Notes
+- With 10 datasets, only a strong relationship (about 0.65 or more) can
+  be confirmed. A correct sign with a CI including zero is reported as
+  inconclusive.
+- The targets of the 10 datasets have been seen; the candidates on them
+  have not.
