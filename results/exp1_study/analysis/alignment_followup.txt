@@ -1,0 +1,41 @@
+book-crossing__b400k_s1: sizes {'n_train': 321386, 'n_valid': 39409, 'n_test': 39409, 'items': 27894, 'users': 11111}; RMSE_SC norm 1.1090822421 (stored 1.1090822421); most-popular NDCG@10 0.0157747379 (stored 0.0157747379); best-of EASE NDCG@10 0.0552 (table EASE 0.0552)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+tmall-buy__b400k_s2: sizes {'n_train': 309204, 'n_valid': 45406, 'n_test': 45406, 'items': 28764, 'users': 41878}; RMSE_SC norm 1.0310024601 (stored 1.0310024601); most-popular NDCG@10 0.0411803256 (stored 0.0411803256); best-of EASE NDCG@10 0.0455 (table EASE 0.0455)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+Alibaba-iFashion__b400k_s2: sizes {'n_train': 329669, 'n_valid': 35169, 'n_test': 35169, 'items': 40672, 'users': 16919}; RMSE_SC norm 1.0200102049 (stored 1.0200102049); most-popular NDCG@10 0.0022605887 (stored 0.0022605887); best-of EASE NDCG@10 0.02 (table EASE 0.02)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+Food__b400k_s0: sizes {'n_train': 321196, 'n_valid': 39456, 'n_test': 39456, 'items': 30831, 'users': 13698}; RMSE_SC norm 1.0821218910 (stored 1.0821218910); most-popular NDCG@10 0.0130603372 (stored 0.0130603372); best-of MultiVAE NDCG@10 0.0151 (table MultiVAE 0.0151)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+anime__b400k_s0: sizes {'n_train': 322828, 'n_valid': 38650, 'n_test': 38650, 'items': 4728, 'users': 3626}; RMSE_SC norm 1.1485637981 (stored 1.1485637981); most-popular NDCG@10 0.1117400465 (stored 0.1117400465); best-of EASE NDCG@10 0.3668 (table EASE 0.3668)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+ALIGNMENT OK

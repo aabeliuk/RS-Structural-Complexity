@@ -1,0 +1,84 @@
+hypothesis                   predictor predicted_sign  n    rho  ci_lo  ci_hi     p  p_holm  supported  partial_rho  partial_ci_lo  partial_ci_hi  partial_p  adds_value
+        H1 RMSE_SC normalised (binary)              - 30 -0.305 -0.646  0.104 0.102   0.204      False       -0.396         -0.725          0.005      0.037       False
+        H2             d_spec (binary)              + 30 -0.114 -0.479  0.276 0.548   0.548      False       -0.141         -0.546          0.292      0.473       False 
+
+                       variable     kind  n    rho  ci_lo  ci_hi     p
+    RMSE_SC normalised (binary)     ours 30 -0.305 -0.646  0.104 0.102
+                d_spec (binary)     ours 30 -0.114 -0.479  0.276 0.548
+           RMSE_SC raw (binary)     ours 30 -0.176 -0.527  0.224 0.354
+   RMSE_SC normalised (ratings)     ours 15 -0.036 -0.642  0.609 0.899
+               d_spec (ratings)     ours 15  0.136 -0.447  0.684 0.630
+                       sparsity baseline 30  0.045 -0.377  0.457 0.813
+                 effective rank baseline 30  0.277 -0.089  0.555 0.139
+                       SVD RMSE baseline 30  0.144 -0.265  0.512 0.447
+     mean interactions per user baseline 30  0.103 -0.312  0.472 0.588
+                popularity Gini baseline 30 -0.451 -0.734 -0.056 0.012
+popularity entropy (normalised) baseline 30  0.495  0.100  0.768 0.005
+                        n_items baseline 30  0.229 -0.180  0.570 0.224
+                        n_users baseline 30 -0.014 -0.418  0.410 0.941 
+
+                                                          target          hypothesis                    predictor  n    rho  ci_lo  ci_hi     p  ci_excludes_0_predicted  partial_rho  partial_ci_lo  partial_ci_hi
+                                     log(best/most-popular) P@10                  H1  RMSE_SC normalised (binary) 30 -0.352 -0.668  0.016 0.056                    False       -0.428         -0.740         -0.028
+                                     log(best/most-popular) P@10                  H2              d_spec (binary) 30 -0.140 -0.495  0.248 0.461                    False       -0.133         -0.557          0.303
+                                log(best/most-popular) RECALL@10                  H1  RMSE_SC normalised (binary) 30 -0.329 -0.657  0.046 0.075                    False       -0.438         -0.753         -0.053
+                                log(best/most-popular) RECALL@10                  H2              d_spec (binary) 30 -0.117 -0.478  0.276 0.539                    False       -0.150         -0.581          0.311
+                                   log(best/most-popular) MRR@10                  H1  RMSE_SC normalised (binary) 30 -0.350 -0.697  0.059 0.058                    False       -0.373         -0.710          0.012
+                                   log(best/most-popular) MRR@10                  H2              d_spec (binary) 30 -0.149 -0.506  0.239 0.432                    False       -0.114         -0.533          0.310
+                                     log(best/most-popular) P@20                  H1  RMSE_SC normalised (binary) 30 -0.392 -0.679 -0.036 0.032                     True       -0.455         -0.766         -0.064
+                                     log(best/most-popular) P@20                  H2              d_spec (binary) 30 -0.147 -0.497  0.242 0.437                    False       -0.128         -0.552          0.289
+                                log(best/most-popular) RECALL@20                  H1  RMSE_SC normalised (binary) 30 -0.333 -0.658  0.043 0.072                    False       -0.452         -0.763         -0.073
+                                log(best/most-popular) RECALL@20                  H2              d_spec (binary) 30 -0.079 -0.445  0.300 0.677                    False       -0.119         -0.556          0.319
+                                  log(best/most-popular) NDCG@20                  H1  RMSE_SC normalised (binary) 30 -0.311 -0.651  0.079 0.094                    False       -0.408         -0.730         -0.018
+                                  log(best/most-popular) NDCG@20                  H2              d_spec (binary) 30 -0.113 -0.479  0.276 0.553                    False       -0.144         -0.565          0.293
+                                   log(best/most-popular) MRR@20                  H1  RMSE_SC normalised (binary) 30 -0.350 -0.698  0.059 0.058                    False       -0.377         -0.718          0.012
+                                   log(best/most-popular) MRR@20                  H2              d_spec (binary) 30 -0.141 -0.500  0.248 0.458                    False       -0.112         -0.536          0.315
+                                        log(best/random) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.332 -0.606  0.024 0.073                    False       -0.064         -0.477          0.322
+                                        log(best/random) NDCG@10                  H2              d_spec (binary) 30 -0.277 -0.629  0.110 0.138                    False       -0.173         -0.539          0.205
+                                log(most-popular/random) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.063 -0.439  0.322 0.739                    False        0.306         -0.157          0.603
+                                log(most-popular/random) NDCG@10                  H2              d_spec (binary) 30 -0.120 -0.524  0.270 0.526                    False        0.021         -0.422          0.419
+LightGCN in place of best-of: log(LightGCN/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.366 -0.691  0.036 0.047                    False       -0.425         -0.731         -0.034
+LightGCN in place of best-of: log(LightGCN/most-popular) NDCG@10                  H2              d_spec (binary) 30 -0.123 -0.457  0.240 0.516                    False       -0.123         -0.507          0.317
+        EASE in place of best-of: log(EASE/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.304 -0.642  0.098 0.103                    False       -0.393         -0.721          0.005
+        EASE in place of best-of: log(EASE/most-popular) NDCG@10                  H2              d_spec (binary) 30 -0.115 -0.483  0.276 0.543                    False       -0.142         -0.551          0.294
+   best of family neighbourhood: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.157 -0.540  0.256 0.408                    False       -0.334         -0.684          0.085
+   best of family neighbourhood: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30  0.028 -0.359  0.410 0.882                    False       -0.081         -0.529          0.367
+   best of family latent factor: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.232 -0.578  0.166 0.217                    False       -0.365         -0.681          0.028
+   best of family latent factor: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30  0.015 -0.331  0.362 0.936                    False       -0.031         -0.447          0.379
+          best of family neural: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.304 -0.642  0.098 0.103                    False       -0.393         -0.721          0.005
+          best of family neural: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30 -0.115 -0.483  0.276 0.543                    False       -0.142         -0.551          0.294
+           best of family graph: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.307 -0.657  0.109 0.099                    False       -0.397         -0.714         -0.002
+           best of family graph: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30 -0.142 -0.498  0.233 0.455                    False       -0.155         -0.542          0.267
+             best of family VAE: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.181 -0.536  0.214 0.338                    False       -0.306         -0.646          0.121
+             best of family VAE: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30  0.004 -0.347  0.364 0.982                    False       -0.055         -0.441          0.337
+           best of family other: log(model/most-popular) NDCG@10                  H1  RMSE_SC normalised (binary) 30 -0.284 -0.633  0.111 0.129                    False       -0.424         -0.739         -0.034
+           best of family other: log(model/most-popular) NDCG@10                  H2              d_spec (binary) 30 -0.038 -0.405  0.341 0.844                    False       -0.101         -0.516          0.334
+                 log(best/most-popular) NDCG@10 (primary target) secondary predictor         RMSE_SC raw (binary) 30 -0.176 -0.527  0.224 0.354                    False       -0.282         -0.643          0.139
+                 log(best/most-popular) NDCG@10 (primary target) secondary predictor RMSE_SC normalised (ratings) 15 -0.036 -0.642  0.609 0.899                    False       -0.139         -0.774          0.653
+                 log(best/most-popular) NDCG@10 (primary target) secondary predictor             d_spec (ratings) 15  0.136 -0.447  0.684 0.630                    False       -0.008         -0.670          0.757 
+
+                       ours                        baseline  n  abs_rho_ours  abs_rho_baseline   diff  ci_lo  ci_hi
+RMSE_SC normalised (binary)                        sparsity 30         0.305             0.045  0.259 -0.278  0.457
+RMSE_SC normalised (binary)                  effective rank 30         0.305             0.277  0.028 -0.266  0.372
+RMSE_SC normalised (binary)                        SVD RMSE 30         0.305             0.144  0.160 -0.175  0.326
+RMSE_SC normalised (binary)      mean interactions per user 30         0.305             0.103  0.202 -0.365  0.538
+RMSE_SC normalised (binary)                 popularity Gini 30         0.305             0.451 -0.146 -0.359  0.123
+RMSE_SC normalised (binary) popularity entropy (normalised) 30         0.305             0.495 -0.190 -0.409  0.076
+RMSE_SC normalised (binary)                         n_items 30         0.305             0.229  0.076 -0.178  0.332
+RMSE_SC normalised (binary)                         n_users 30         0.305             0.014  0.291 -0.312  0.500
+            d_spec (binary)                        sparsity 30         0.114             0.045  0.069 -0.302  0.288
+            d_spec (binary)                  effective rank 30         0.114             0.277 -0.162 -0.360  0.203
+            d_spec (binary)                        SVD RMSE 30         0.114             0.144 -0.030 -0.306  0.247
+            d_spec (binary)      mean interactions per user 30         0.114             0.103  0.011 -0.381  0.365
+            d_spec (binary)                 popularity Gini 30         0.114             0.451 -0.337 -0.539  0.113
+            d_spec (binary) popularity entropy (normalised) 30         0.114             0.495 -0.381 -0.589  0.066
+            d_spec (binary)                         n_items 30         0.114             0.229 -0.115 -0.365  0.225
+            d_spec (binary)                         n_users 30         0.114             0.014  0.100 -0.346  0.350
+       RMSE_SC raw (binary)                        sparsity 30         0.176             0.045  0.130 -0.326  0.350
+       RMSE_SC raw (binary)                  effective rank 30         0.176             0.277 -0.101 -0.453  0.426
+       RMSE_SC raw (binary)                        SVD RMSE 30         0.176             0.144  0.031 -0.394  0.396
+       RMSE_SC raw (binary)      mean interactions per user 30         0.176             0.103  0.073 -0.166  0.220
+       RMSE_SC raw (binary)                 popularity Gini 30         0.176             0.451 -0.275 -0.627  0.354
+       RMSE_SC raw (binary) popularity entropy (normalised) 30         0.176             0.495 -0.319 -0.661  0.301
+       RMSE_SC raw (binary)                         n_items 30         0.176             0.229 -0.053 -0.467  0.433
+       RMSE_SC raw (binary)                         n_users 30         0.176             0.014  0.162 -0.271  0.310 
+

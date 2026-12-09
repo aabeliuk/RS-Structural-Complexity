@@ -45,8 +45,11 @@ def load_runs():
 
 
 def set_instances(which):
+    if which in ('sub14', 'sub14m'):         # 400k instances of the arm 1 datasets
+        arm1_ds = {i.rsplit('__', 1)[0] for g, i in Q.instances() if g == 'arm1'}
+        return [i for g, i in Q.instances() if g != 'arm1' and i.rsplit('__', 1)[0] in arm1_ds]
     groups = {'main': ['main'], 'extended': ['main', 'additions'], 'followup': ['main', 'additions', 'additions2'],
-              'new3': ['additions2'], 'add7': ['additions']}[which]
+              'new3': ['additions2'], 'add7': ['additions'], 'arm1': ['arm1']}[which]
     return [i for g, i in Q.instances() if g in groups]
 
 
@@ -60,8 +63,8 @@ def table(which):
     assert not missing, f'runs missing: {missing[:5]}'
     ok = runs.status == 'success'
     complete = [m for m in Q.MODELS if ok[runs.model == m].sum() == len(insts)]
-    if which in ('add7', 'new3'):           # breakdowns use the model set of the larger analysis set
-        parent = {'add7': 'extended', 'new3': 'followup'}[which]
+    if which in ('add7', 'new3', 'sub14', 'sub14m'):   # breakdowns use the model set of another analysis set
+        parent = {'add7': 'extended', 'new3': 'followup', 'sub14': 'followup', 'sub14m': 'arm1'}[which]
         complete = [m for m in json.load(open(OUT + 'model_sets.json'))[parent] if m in complete]
     failed = {m: sorted(runs[(runs.model == m) & ~ok].instance) for m in Q.MODELS if m not in complete}
     sets_path = OUT + 'model_sets.json'
@@ -306,7 +309,7 @@ def figure1(ds, prim, which):
             ax.spines[s].set_visible(False)
     axes[0].set_ylabel('log(best NDCG@10 / most-popular NDCG@10)\nmean over seeds')
     fig.suptitle(f'Figure 1. Predictors vs gain over most-popular ({len(ds)} datasets, '
-                 f'{dict(main="main", extended="main + additions", followup="main + both extensions", new3="second extension only", add7="first additions only")[which]})', x=0.01, ha='left', fontsize=10)
+                 f'{dict(main="main", extended="main + additions", followup="main + both extensions", new3="second extension only", add7="first additions only", arm1="arm 1, full size", sub14="arm 1 datasets at 400k", sub14m="arm 1 datasets at 400k, arm 1 model set")[which]})', x=0.01, ha='left', fontsize=10)
     fig.tight_layout()
     for ext in ('png', 'pdf'):
         fig.savefig(OUT + f'figure1_{which}.{ext}', dpi=200)
@@ -315,7 +318,7 @@ def figure1(ds, prim, which):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('stage', choices=['table', 'stats'])
-    ap.add_argument('--set', default='main', choices=['main', 'extended', 'followup', 'new3', 'add7'])
+    ap.add_argument('--set', default='main', choices=['main', 'extended', 'followup', 'new3', 'add7', 'arm1', 'sub14', 'sub14m'])
     a = ap.parse_args()
     if a.stage == 'table':
         table(a.set)

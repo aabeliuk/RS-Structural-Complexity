@@ -74,5 +74,127 @@
  ],
  "add7_failed": {
   "ENMF": []
+ },
+ "followup": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SGL",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "followup_failed": {
+  "ENMF": [
+   "GoodReads__b400k_s0",
+   "RateBeer__b400k_s0",
+   "RateBeer__b400k_s1",
+   "RateBeer__b400k_s2",
+   "book-crossing__b400k_s0",
+   "book-crossing__b400k_s1",
+   "book-crossing__b400k_s2"
+  ]
+ },
+ "new3": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SGL",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "new3_failed": {
+  "ENMF": []
+ },
+ "arm1": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "arm1_failed": {
+  "ENMF": [
+   "BeerAdvocate__full",
+   "book-crossing__full"
+  ],
+  "SGL": [
+   "BeerAdvocate__full",
+   "pinterest__full"
+  ]
+ },
+ "sub14": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SGL",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "sub14_failed": {
+  "ENMF": [
+   "book-crossing__b400k_s0",
+   "book-crossing__b400k_s1",
+   "book-crossing__b400k_s2"
+  ]
+ },
+ "sub14m": [
+  "ItemKNN",
+  "BPR",
+  "DMF",
+  "NeuMF",
+  "CDAE",
+  "EASE",
+  "SpectralCF",
+  "NGCF",
+  "LightGCN",
+  "SimpleX",
+  "MultiDAE",
+  "MultiVAE",
+  "RecVAE",
+  "NCEPLRec"
+ ],
+ "sub14m_failed": {
+  "ENMF": [
+   "book-crossing__b400k_s0",
+   "book-crossing__b400k_s1",
+   "book-crossing__b400k_s2"
+  ],
+  "SGL": []
  }
 }

@@ -1,0 +1,41 @@
+Food__full: sizes {'n_train': 446068, 'n_valid': 54775, 'n_test': 54775, 'items': 41240, 'users': 17813}; RMSE_SC norm 1.0748714373 (stored 1.0748714373); most-popular NDCG@10 0.0126476040 (stored 0.0126476040); best-of MultiVAE NDCG@10 0.0155 (table MultiVAE 0.0155)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+mind__full: sizes {'n_train': 119386, 'n_valid': 17208, 'n_test': 17208, 'items': 2704, 'users': 15368}; RMSE_SC norm 1.2098671448 (stored 1.2098671448); most-popular NDCG@10 0.0148316309 (stored 0.0148316309); best-of RecVAE NDCG@10 0.0248 (table RecVAE 0.0248)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+RentTheRunway__full: sizes {'n_train': 31642, 'n_valid': 5369, 'n_test': 5369, 'items': 3166, 'users': 4911}; RMSE_SC norm 1.1073006510 (stored 1.1073006510); most-popular NDCG@10 0.0036977811 (stored 0.0036977811); best-of EASE NDCG@10 0.0083 (table EASE 0.0083)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+Behance__full: sizes {'n_train': 554852, 'n_valid': 66109, 'n_test': 66109, 'items': 29794, 'users': 23724}; RMSE_SC norm 1.0537807174 (stored 1.0537807174); most-popular NDCG@10 0.0071043140 (stored 0.0071043140); best-of EASE NDCG@10 0.0204 (table EASE 0.0204)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+lastfm__full: sizes {'n_train': 58817, 'n_valid': 6269, 'n_test': 6269, 'items': 2823, 'users': 1859}; RMSE_SC norm 1.1997669045 (stored 1.1997669045); most-popular NDCG@10 0.0653337493 (stored 0.0653337493); best-of RecVAE NDCG@10 0.2344 (table RecVAE 0.2344)
+   OK   sizes split == instances.csv
+   OK   sizes identical in every run JSON
+   OK   RMSE_SC norm recomputed == instances.csv
+   OK   most-popular NDCG@10 recomputed == instances.csv
+   OK   most-popular NDCG@10 == analysis table
+   OK   best-of model == analysis table
+   OK   best-of NDCG@10 == analysis table
+ALIGNMENT OK
