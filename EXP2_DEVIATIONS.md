@@ -21,3 +21,21 @@ nothing else changed. No Part A result had been computed or looked at before the
 (b) Addition: keep rates 10% and 30% for the four strategies of the paper's Figure 2 (SC-Low,
     SC-High, Random with 3 seeds, Temporal), EASE only, reported as secondary. H6 stays at 50% as
     designed. Declared before any Part B training had started.
+
+## 2026-12-08 22:50 -03: removal rule inverted in the dry run (caught before any training)
+What: in the first version of exp2_train.py the Part A removal rule kept the highest-scored
+interactions instead of removing them. A dry run of the conditions (no training) on ml-1m showed SC
+removal taking out 4.3% of the injected interactions against 19.9% for random removal; the sign was
+corrected (SC removal then removes 49.0%). No training had been run with the inverted rule.
+
+## 2026-12-08 22:55 -03: failed first launch (no result produced)
+What: the first launch of the Experiment 2 workers failed on every run within a second: the
+training code's leakage guard compares row indices, and the condition files had been re-indexed, so
+validation/test indices collided with training indices. 98 runs were recorded as failed without any
+training; they were deleted and the original row ids were restored in every condition file.
+Statement: no result was produced or seen before either fix.
+
+## 2026-12-09 (decision of the study owner): EASE on GPU and order of the remaining EASE runs
+What: after a check that EASE on GPU and on CPU agree within 1e-3 on one instance, the remaining
+EASE runs also use the free GPUs, and the Part A utility conditions run before the 90%, 10% and 30%
+rates (order: 70% as already running, Part A, 90%, 10%, 30%).

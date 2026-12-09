@@ -57,3 +57,9 @@ constant within a dataset and cannot track the target.
 - This separates the metrics from popularity and size descriptors. It is
   not expected to separate them from a plain SVD error; that comparison
   is reported whichever way it goes.
+
+## Decision (2026-12-09, after the pilot, before any model fit)
+H9 target reference: the most-popular reference is recomputed for each rewired training file (the
+main-study definition applied at each q): target(q) = log(best NDCG@10(q) / most-popular NDCG@10(q)).
+Sensitivity analysis: the same with the q = 0 reference, log(best NDCG@10(q) / most-popular NDCG@10(0)).
+See EXP3_DEVIATIONS.md (2026-12-09 10:40) for why the reference is not invariant.
