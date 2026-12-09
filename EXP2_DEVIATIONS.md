@@ -41,3 +41,12 @@ EASE runs also use the free GPUs, and the Part A utility conditions run before t
 rates (order: 70% as already running, Part A, 90%, 10%, 30%).
 Check result (2026-12-09): Behance, B_SC_low_q50, EASE re-run on GPU 0 with the same code and settings:
 37 stored metrics compared, maximum |GPU - CPU| = 0 (within 1e-3). EASE then also runs on the GPUs.
+
+## 2026-12-09 12:00 -03: execution-order change (CPU budget), decision of the study owner
+What: the CPU was oversubscribed (load average about 40 on 8 cores). Priority set to: (1) Experiment 3
+predictors, (2) Experiment 4 Phase 1, (3) Experiment 3 fits, (4) Experiment 2 EASE, Part A utility
+runs (H5) first, then 70%. The Experiment 2 EASE runs at 90%, 10% and 30% are paused until (1)-(3)
+are done (they enter the queue only when results/exp2/RELEASE_RATES exists). At most as many
+CPU-bound jobs as cores run at once. The Experiment 2 CPU worker was stopped; its run in progress
+(Amazon_Books, B_Random_s2_q70, no result written) was released and will be rerun from scratch.
+No analysis choice changes.

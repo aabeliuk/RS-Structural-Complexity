@@ -58,9 +58,11 @@ def queues():
     b = lambda rules, q, model: [(d, f'B_{r}_q{q}', model) for d in dss for r in rules if r != 'Temporal' or ts[d]]
     a = lambda rules, model: [(d, f'A_{r}', model) for d in dss for r in rules]
     gpu = b(['SC_low', 'SVDho_low', 'Sim', 'Random_s0'], 50, 'LightGCN') + a(['noisy', 'SC', 'SVDho', 'Random_s0'], 'LightGCN')
-    # order (EXP2_DEVIATIONS 2026-12-09): 50%, 70%, Part A utility, 90%, then 10% and 30% (core four)
-    cpu = (b(B_RULES, 50, 'EASE') + b(B_RULES, 70, 'EASE') + a(['noisy'] + A_RULES, 'EASE') + b(B_RULES, 90, 'EASE')
-           + b(CORE4, 10, 'EASE') + b(CORE4, 30, 'EASE'))
+    # order (EXP2_DEVIATIONS 2026-12-09): 50%, Part A utility, 70%; the 90%, 10% and 30% rates are paused
+    # until the study owner releases them (file results/exp2/RELEASE_RATES)
+    cpu = b(B_RULES, 50, 'EASE') + a(['noisy'] + A_RULES, 'EASE') + b(B_RULES, 70, 'EASE')
+    if os.path.exists(OUT + 'RELEASE_RATES'):
+        cpu += b(B_RULES, 90, 'EASE') + b(CORE4, 10, 'EASE') + b(CORE4, 30, 'EASE')
     return gpu, cpu
 
 

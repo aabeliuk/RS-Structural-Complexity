@@ -94,6 +94,10 @@ def worker(gpu):
     while True:
         if os.path.exists(OUT + 'STOP'):
             return
+        # CPU budget (2026-12-09): the second GPU worker waits until the Experiment 3 predictors are done
+        if gpu == 1 and not all(os.path.exists(OUT + f'{d}.json') for d in DATASETS):
+            time.sleep(120)
+            continue
         job = None
         pending3 = [j for j in JOBS if not os.path.exists(RUNS + f'{j[0]}__q{j[1]}__{j[2]}.json')]
         for ds, q, m in pending3:
