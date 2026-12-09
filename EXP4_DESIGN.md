@@ -116,3 +116,21 @@ Exploratory variants, 20 main datasets only:
    rank.
 The rule of choosing at most one candidate (and variant) for Phase 2 is
 unchanged.
+
+## Third amendment (2026-12-09, before the decision point)
+Added after its Phase 1 values on the 20 main datasets had already been seen (Experiment 3 Step 3
+report, exploratory null-corrected values: d_spec(q=0) - d_spec(q=1) and the same for d_spec_rel and
+d_spec_norm, with their correlations with the primary target, popularity Gini and sparsity).
+
+C8. Null-corrected d_spec: d_spec(M) - d_spec(M_null), with M_null the
+    fully rewired matrix (q = 1), same settings as the main study.
+    Variants: the same difference for d_spec_rel and d_spec_norm.
+    Predicted sign with the target: positive.
+
+C8 is included in the Phase 1 report with the same statistics as the other candidates, and for C8
+and its variants also: the partial Spearman with the target controlling for popularity Gini, for
+sparsity, and for both; the leave-one-dataset-out range; the same correlations using q = 0.5 as the
+null in place of q = 1; the same correlations excluding the datasets that retain more than 15% of
+their original interactions at q = 1.
+Nothing is computed on the 10 added datasets. The rule of choosing at most one candidate (and
+variant) for Phase 2 is unchanged.
