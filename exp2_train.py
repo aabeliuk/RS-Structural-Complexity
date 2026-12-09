@@ -134,6 +134,7 @@ def condition(ds, cond):
 
 
 def run_one(ds, cond, model):
+    import ease_gpu  # noqa: F401  EASE on GPU for catalogs <= 25,000 items when RS_EASE_GPU=1
     import exp1_rerun as E
     import run_experiments as rx
     import recbole.trainer.trainer as T

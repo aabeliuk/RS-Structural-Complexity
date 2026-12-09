@@ -50,3 +50,12 @@ are done (they enter the queue only when results/exp2/RELEASE_RATES exists). At 
 CPU-bound jobs as cores run at once. The Experiment 2 CPU worker was stopped; its run in progress
 (Amazon_Books, B_Random_s2_q70, no result written) was released and will be rerun from scratch.
 No analysis choice changes.
+
+## 2026-12-09 12:30 -03: EASE computation on the GPU for catalogs up to 25,000 items (implementation)
+RecBole's EASE computes on the CPU whatever the device (the earlier "GPU vs CPU" check of 2026-12-09
+compared two CPU computations, hence its zero difference). ease_gpu.py computes the same quantities on
+the GPU in float32 (G = X^T X + reg I, inverse via Cholesky, B = P / -diag(P), zero diagonal, scores
+X[user] @ B) for catalogs of at most 25,000 items; larger catalogs keep RecBole's CPU path. Check on
+GoodReads, B_SC_low_q50 (24,847 items): 37 stored metrics, max |GPU - CPU| = 4.0e-04 (valid_hit@10),
+within 1e-3; test NDCG@10 0.209 in both; 37 s vs 166 s. Used for EASE runs started after this entry;
+runs before it used the CPU path.

@@ -29,6 +29,7 @@ JOBS = [(d, q, 'EASE') for d in DATASETS for q in [0.1, 0.25, 0.5, 0.75, 1]] + \
 
 
 def run_one(ds, q, model):
+    import ease_gpu  # noqa: F401  EASE on GPU for catalogs <= 25,000 items when RS_EASE_GPU=1
     import exp1_rerun as E
     import run_experiments as rx
     import recbole.trainer.trainer as T
@@ -88,7 +89,7 @@ def execute(cmd, path, env, label, log_dir, fail_meta):
 def worker(gpu):
     for d in (RUNS, CLAIMS, X2.RUNS, X2.CLAIMS):
         os.makedirs(d, exist_ok=True)
-    env = dict(os.environ, RS_GPU_ID=str(gpu), CUDA_DEVICE_ORDER='PCI_BUS_ID', OMP_NUM_THREADS='4',
+    env = dict(os.environ, RS_EASE_GPU='1', RS_GPU_ID=str(gpu), CUDA_DEVICE_ORDER='PCI_BUS_ID', OMP_NUM_THREADS='4',
                MKL_NUM_THREADS='4', RS_TMP_DATASET=f'temp_gpuw{gpu}')
     _, exp2_ease = X2.queues()
     while True:
