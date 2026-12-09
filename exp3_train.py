@@ -92,7 +92,7 @@ def worker(gpu):
                MKL_NUM_THREADS='4', RS_TMP_DATASET=f'temp_gpuw{gpu}')
     _, exp2_ease = X2.queues()
     while True:
-        if os.path.exists(OUT + 'STOP') or os.path.exists(X2.OUT + 'STOP'):
+        if os.path.exists(OUT + 'STOP'):
             return
         job = None
         pending3 = [j for j in JOBS if not os.path.exists(RUNS + f'{j[0]}__q{j[1]}__{j[2]}.json')]
