@@ -102,3 +102,17 @@ C7. Consistency of the spectral corrections. Remove two disjoint sets of
 Predicted sign with the target: positive for C6-gain and C7.
 Phase 1 reporting is the same as for C1 to C5. The rule of choosing at
 most one candidate for Phase 2 is unchanged.
+
+## Second amendment (2026-12-09, before the decision point)
+Exploratory variants, 20 main datasets only:
+1. C7 variants: (a) Spearman in place of Pearson; (b) Pearson and
+   Spearman on relative corrections, delta sigma / sigma; (c) the same at
+   k = 200; (d) excluding the first component.
+2. C6 full-spectrum variant, for datasets where min(n_users, n_items) is
+   at most 6,000: full SVD of M_R, corrected singular values for all
+   components, recovery as defined for C6, and its gain over
+   most-popular. Report it next to C6 at k = 50 and k = 200 for the same
+   datasets, and the recovery obtained without the correction at each
+   rank.
+The rule of choosing at most one candidate (and variant) for Phase 2 is
+unchanged.
