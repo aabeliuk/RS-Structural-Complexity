@@ -134,3 +134,34 @@ null in place of q = 1; the same correlations excluding the datasets that retain
 their original interactions at q = 1.
 Nothing is computed on the 10 added datasets. The rule of choosing at most one candidate (and
 variant) for Phase 2 is unchanged.
+
+## Fourth amendment (2026-12-09, before the decision point)
+Exploratory; 20 main datasets only; nothing is computed on the 10 added datasets. The rule of
+choosing at most one candidate (and variant) for Phase 2 is unchanged.
+
+C9. Metrics with a degree-preserving perturbation.
+Perturbation: select a fraction p = 0.1 of the training interactions at random. Pair them at random
+and swap their items, (u1,i1),(u2,i2) -> (u1,i2),(u2,i1), rejecting a swap if either new pair already
+exists in the training matrix; redraw partners for rejected interactions until at least 95% of the
+selected interactions have been swapped, and report the share achieved. The perturbed matrix M_P has
+exactly the same number of interactions per user and per item as M. Assert this for every
+perturbation.
+Everything else as in the main study: binary matrix, k = 50 with the same cap, SVD of M_P, corrected
+singular values sigma_tilde = ||M v||, reconstruction M_tilde, 5 seeded perturbations averaged. Errors
+are computed on the perturbed entries with the library's convention, where the removed set is the
+original positions of the swapped interactions and the added set is their new positions.
+Compute with this perturbation: d_spec, d_spec_rel, d_spec_norm, raw RMSE_SC, SVD RMSE, normalised
+RMSE_SC.
+Report, in the layout of the Experiment 1 tables:
+1. Per dataset: each C9 metric next to its relocation version (the main-study value).
+2. Spearman with bootstrap 95% CI for each C9 metric against three targets side by side:
+   log(best / most-popular) [primary], log(best / random), and raw best NDCG@10 (exploratory). Then
+   the primary target for all 8 metric and cutoff combinations.
+3. For each C9 metric: Spearman with popularity Gini, sparsity, interactions per user, with its
+   relocation version, and with C8 (null-corrected d_spec); partial Spearman with the primary target
+   controlling for Gini, for sparsity and for both; leave-one-dataset-out range.
+4. The SD across the 5 perturbations relative to the SD across datasets.
+5. Reproduction check: with relocation in place of swapping, the same code path must reproduce the
+   stored main-study values on one dataset.
+Predicted signs with the primary target, stated before computing: d_spec and its two normalised
+forms positive; raw and normalised RMSE_SC negative.
