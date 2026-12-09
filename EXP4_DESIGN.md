@@ -78,3 +78,27 @@ Build M_null for each, compute the chosen candidate once, and report:
   inconclusive.
 - The targets of the 10 datasets have been seen; the candidates on them
   have not.
+
+## Amendment (2026-12-09, before the decision point and before any C6/C7 value was computed)
+Two further candidates, from Lü et al. (2015) and its supplement.
+Perturbation for both: REMOVAL of p = 0.1 of the entries (no relocation);
+M_R is the remaining matrix, Delta M the removed entries.
+
+C6. Structural consistency, recovery form. SVD of M_R (k = 50, same cap),
+    corrected singular values as in the method, M_tilde = U Sigma_tilde
+    V^T. For each user with removed entries, rank all items the user does
+    not have in M_R by M_tilde and count how many of that user's removed
+    items are in the top L_u, where L_u is the number removed for that
+    user. sigma_c = total recovered / total removed. Also the same
+    quantity for a most-popular ranking on the same split, and
+    C6-gain = log(sigma_c / sigma_c of most-popular).
+    Secondary: the same with uncorrected singular values, and at
+    k = 200.
+C7. Consistency of the spectral corrections. Remove two disjoint sets of
+    p = 0.1 each. Using the SVD of the matrix with both sets removed,
+    compute the vector of singular-value corrections for each set
+    separately. C7 = Pearson correlation between the two vectors, averaged
+    over 5 repetitions. Also the cosine similarity of the two vectors.
+Predicted sign with the target: positive for C6-gain and C7.
+Phase 1 reporting is the same as for C1 to C5. The rule of choosing at
+most one candidate for Phase 2 is unchanged.
