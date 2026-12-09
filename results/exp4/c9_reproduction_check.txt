@@ -1,0 +1,4 @@
+lastfm relocate sc_rmse_norm: 1.1997669045427655 stored 1.1997669045427657 |diff| 2.2e-16
+lastfm relocate d_spec: 0.5860992670059204 stored 0.5860992670059204 |diff| 0.0e+00
+lastfm relocate svd_rmse: 0.5247946842756666 stored 0.5247946842756666 |diff| 0.0e+00
+lastfm relocate sc_rmse_raw: 0.6296312938739144 stored 0.6296312938739144 |diff| 0.0e+00
