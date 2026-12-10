@@ -59,3 +59,7 @@ X[user] @ B) for catalogs of at most 25,000 items; larger catalogs keep RecBole'
 GoodReads, B_SC_low_q50 (24,847 items): 37 stored metrics, max |GPU - CPU| = 4.0e-04 (valid_hit@10),
 within 1e-3; test NDCG@10 0.209 in both; 37 s vs 166 s. Used for EASE runs started after this entry;
 runs before it used the CPU path.
+
+## 2026-12-10: the 90%, 10% and 30% EASE runs released (study owner)
+Experiment 3 predictors, Experiment 4 Phase 1 and the Experiment 3 fits are done. The paused EASE runs
+enter the queue after the remaining 70% runs, on the GPU workers at reduced priority (nice 10).
