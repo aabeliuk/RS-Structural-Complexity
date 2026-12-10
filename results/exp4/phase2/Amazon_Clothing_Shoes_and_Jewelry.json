@@ -1,0 +1,81 @@
+{
+ "dataset": "Amazon_Clothing_Shoes_and_Jewelry",
+ "rewire": {
+  "accepted": 2937650,
+  "attempts": 2946640,
+  "swapped_share": 1.0
+ },
+ "retained_share_q1": 0.0011607917893554371,
+ "alignment": {
+  "sc_rmse_norm_diff": 0.0,
+  "d_spec_diff": 0.0
+ },
+ "predictors_M": {
+  "sc_rmse_norm": 1.0220475685867572,
+  "d_spec": 0.5179297924041748,
+  "svd_rmse": 0.6916563513852306,
+  "sc_rmse_raw": 0.7069056922308626,
+  "effective_rank": 0.9888355702129338,
+  "d_spec_rel": 0.03808719786818401,
+  "d_spec_norm": 0.03913078259347351,
+  "sd_sc_rmse_raw": 6.55299050192253e-05,
+  "sd_d_spec": 0.016245197504758835,
+  "sd_svd_rmse": 0.00043416289694410117,
+  "sd_sc_rmse_norm_approx": 9.474344432460394e-05,
+  "sd_d_spec_rel": 0.001217612768922506,
+  "sd_d_spec_norm": 0.0012793780624788707
+ },
+ "predictors_null": {
+  "sc_rmse_norm": 1.022186921020071,
+  "d_spec": 0.5141819715499878,
+  "svd_rmse": 0.6918979819308653,
+  "sc_rmse_raw": 0.7072490678099118,
+  "effective_rank": 0.9887481868698849,
+  "d_spec_rel": 0.03797266677024881,
+  "d_spec_norm": 0.03903219383450405,
+  "sd_sc_rmse_raw": 7.214312383722128e-05,
+  "sd_d_spec": 0.010284853167831898,
+  "sd_svd_rmse": 0.0001310995543971503,
+  "sd_sc_rmse_norm_approx": 0.00010426844089918137,
+  "sd_d_spec_rel": 0.000801545756715869,
+  "sd_d_spec_norm": 0.000808031973933539
+ },
+ "c6_reps": [
+  {
+   "k": 50,
+   "sigma_c": 0.0024509803921568627,
+   "sigma_c_uncorrected": 0.0024509803921568627,
+   "sigma_c_mostpop": 0.008952886710239652
+  },
+  {
+   "k": 50,
+   "sigma_c": 0.0027913943355119828,
+   "sigma_c_uncorrected": 0.0027913943355119828,
+   "sigma_c_mostpop": 0.008306100217864924
+  },
+  {
+   "k": 50,
+   "sigma_c": 0.0026552287581699347,
+   "sigma_c_uncorrected": 0.0026552287581699347,
+   "sigma_c_mostpop": 0.008374183006535947
+  },
+  {
+   "k": 50,
+   "sigma_c": 0.0027573529411764708,
+   "sigma_c_uncorrected": 0.0027233115468409588,
+   "sigma_c_mostpop": 0.008544389978213508
+  },
+  {
+   "k": 50,
+   "sigma_c": 0.0025531045751633987,
+   "sigma_c_uncorrected": 0.0025871459694989107,
+   "sigma_c_mostpop": 0.009497549019607842
+  }
+ ],
+ "H10a": -1.195857410635566,
+ "c6_gain_uncorrected": -1.195692869285273,
+ "H10b": 9.858875896946034e-05,
+ "C8_d_spec": 0.0037478208541870117,
+ "C8_d_spec_rel": 0.00011453109793519572,
+ "seconds": 585.9330065250397
+}
