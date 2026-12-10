@@ -165,3 +165,23 @@ Report, in the layout of the Experiment 1 tables:
    stored main-study values on one dataset.
 Predicted signs with the primary target, stated before computing: d_spec and its two normalised
 forms positive; raw and normalised RMSE_SC negative.
+
+## Final amendment (2026-12-10, before anything is computed on the 10 added datasets)
+The decision rule is changed from at most one candidate to exactly two, tested with a Holm correction
+over the two. Reason: Phase 1 produced two candidates of different kinds. No further candidates or
+variants will be added.
+
+Chosen candidates:
+  H10a: C6-gain at k = 50 with corrected singular values. Predicted sign with the target: positive.
+  H10b: C8 with d_spec_norm, null at q = 1. Predicted sign with the target: positive.
+
+Phase 2, on the 10 added datasets, seed-0 instance, same settings as Phase 1: build the rewired null for
+each, compute both candidates once. Report for each: Spearman with the stored primary target, bootstrap
+95% CI, Holm-adjusted p over the two tests. A hypothesis is supported if its Holm-adjusted p is below
+0.05 and the sign is as predicted.
+On the same 10 datasets, for comparison only: popularity Gini, popularity entropy, normalised RMSE_SC,
+C6-gain uncorrected, and C8 with plain d_spec and d_spec_rel.
+Then pooled over all 30: both candidates with the target, their partial correlations controlling for
+Gini and for sparsity, and the correlation between the two candidates. The pooled analysis mixes
+exploratory and confirmatory data and is labelled as such.
+The alignment check runs first, and the per-dataset values are reported.
