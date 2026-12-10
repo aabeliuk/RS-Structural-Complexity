@@ -1,0 +1,131 @@
+{
+ "dataset": "pinterest",
+ "shape": [
+  15776,
+  8949
+ ],
+ "c7": [
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9947552640170221,
+    "spearman_all": 0.9867466986794717,
+    "rel_pearson_all": 0.9784159363851317,
+    "rel_spearman_all": 0.9478511404561825,
+    "pearson_no_first": 0.9939270557110035,
+    "spearman_no_first": 0.9859183673469386,
+    "rel_pearson_no_first": 0.9780558129999912,
+    "rel_spearman_no_first": 0.9492857142857142
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.994233723974442,
+    "spearman_all": 0.8399039975999402,
+    "rel_pearson_all": 0.974469052509743,
+    "rel_spearman_all": 0.7277491937298434,
+    "pearson_no_first": 0.9933618620268136,
+    "spearman_no_first": 0.8374783005938785,
+    "rel_pearson_no_first": 0.9734581682813052,
+    "rel_spearman_no_first": 0.7236942287193544
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9954391349490793,
+    "spearman_all": 0.9916446578631452,
+    "rel_pearson_all": 0.9801316630633915,
+    "rel_spearman_all": 0.9748379351740697,
+    "pearson_no_first": 0.9944581223726515,
+    "spearman_no_first": 0.9911224489795918,
+    "rel_pearson_no_first": 0.9794932550376974,
+    "rel_spearman_no_first": 0.9732653061224488
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9952052240867592,
+    "spearman_all": 0.8997074926873173,
+    "rel_pearson_all": 0.9798474564432618,
+    "rel_spearman_all": 0.8237845946148656,
+    "pearson_no_first": 0.9944142689367356,
+    "spearman_no_first": 0.8981879092431857,
+    "rel_pearson_no_first": 0.9789913730627121,
+    "rel_spearman_no_first": 0.821114664230242
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9936076985361628,
+    "spearman_all": 0.9841536614645856,
+    "rel_pearson_all": 0.9721697893465893,
+    "rel_spearman_all": 0.958703481392557,
+    "pearson_no_first": 0.9921727548013656,
+    "spearman_no_first": 0.9831632653061224,
+    "rel_pearson_no_first": 0.9711488577865338,
+    "rel_spearman_no_first": 0.9569387755102041
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9939572330926655,
+    "spearman_all": 0.864324608115203,
+    "rel_pearson_all": 0.975412322801632,
+    "rel_spearman_all": 0.7741528538213457,
+    "pearson_no_first": 0.9929158403688443,
+    "spearman_no_first": 0.8622689203593726,
+    "rel_pearson_no_first": 0.974341480834866,
+    "rel_spearman_no_first": 0.7707431094868281
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9943984657248934,
+    "spearman_all": 0.984249699879952,
+    "rel_pearson_all": 0.9769759772084309,
+    "rel_spearman_all": 0.9696518607442977,
+    "pearson_no_first": 0.9931201462557212,
+    "spearman_no_first": 0.983265306122449,
+    "rel_pearson_no_first": 0.9759700516938444,
+    "rel_spearman_no_first": 0.9686734693877549
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9944351436151002,
+    "spearman_all": 0.8666736668416712,
+    "rel_pearson_all": 0.9763676664274072,
+    "rel_spearman_all": 0.7793609840246007,
+    "pearson_no_first": 0.9934584005306661,
+    "spearman_no_first": 0.8646535708847267,
+    "rel_pearson_no_first": 0.9752592132934688,
+    "rel_spearman_no_first": 0.7760316735191106
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.992651441597984,
+    "spearman_all": 0.9758943577430972,
+    "rel_pearson_all": 0.9681409089531889,
+    "rel_spearman_all": 0.9561104441776711,
+    "pearson_no_first": 0.9909381072392595,
+    "spearman_no_first": 0.9743877551020407,
+    "rel_pearson_no_first": 0.9667353990985669,
+    "rel_spearman_no_first": 0.953469387755102
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9937548077080299,
+    "spearman_all": 0.8864771619290484,
+    "rel_pearson_all": 0.9750825706372344,
+    "rel_spearman_all": 0.8199684992124805,
+    "pearson_no_first": 0.9926404389616534,
+    "spearman_no_first": 0.8847571189279733,
+    "rel_pearson_no_first": 0.9739167379440817,
+    "rel_spearman_no_first": 0.8172422719658902
+   }
+  }
+ ],
+ "c6_full": [],
+ "seconds": 128.98132753372192
+}

@@ -1,0 +1,131 @@
+{
+ "dataset": "Amazon_Movies_and_TV",
+ "shape": [
+  40303,
+  27519
+ ],
+ "c7": [
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9734679702120757,
+    "spearman_all": 0.9066506602641057,
+    "rel_pearson_all": 0.8703971644280738,
+    "rel_spearman_all": 0.8333733493397358,
+    "pearson_no_first": 0.948083528325041,
+    "spearman_no_first": 0.9008163265306122,
+    "rel_pearson_no_first": 0.8498217075373016,
+    "rel_spearman_no_first": 0.8229591836734692
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.980552907794909,
+    "spearman_all": 0.9618990474761869,
+    "rel_pearson_all": 0.9219833991508152,
+    "rel_spearman_all": 0.9063796594914875,
+    "pearson_no_first": 0.9735021482856032,
+    "spearman_no_first": 0.9613217603167353,
+    "rel_pearson_no_first": 0.91788668354504,
+    "rel_spearman_no_first": 0.9049611694837826
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9543306916220512,
+    "spearman_all": 0.8278991596638655,
+    "rel_pearson_all": 0.8195717294609861,
+    "rel_spearman_all": 0.6732773109243697,
+    "pearson_no_first": 0.9232605019342353,
+    "spearman_no_first": 0.817142857142857,
+    "rel_pearson_no_first": 0.806668246168577,
+    "rel_spearman_no_first": 0.6529591836734694
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9738657240930119,
+    "spearman_all": 0.9723558088952226,
+    "rel_pearson_all": 0.9154355509305695,
+    "rel_spearman_all": 0.8912427810695269,
+    "pearson_no_first": 0.9658078299874797,
+    "spearman_no_first": 0.971936957514847,
+    "rel_pearson_no_first": 0.9124769114207032,
+    "rel_spearman_no_first": 0.8895964671844069
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9831556409859951,
+    "spearman_all": 0.9476590636254502,
+    "rel_pearson_all": 0.924188104821358,
+    "rel_spearman_all": 0.8908043217286915,
+    "pearson_no_first": 0.972816569127321,
+    "spearman_no_first": 0.9443877551020408,
+    "rel_pearson_no_first": 0.9202924437377452,
+    "rel_spearman_no_first": 0.8840816326530613
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9831203959124614,
+    "spearman_all": 0.9739638490962277,
+    "rel_pearson_all": 0.9381910541213067,
+    "rel_spearman_all": 0.9205250131253282,
+    "pearson_no_first": 0.9792588184862784,
+    "spearman_no_first": 0.9735693619613218,
+    "rel_pearson_no_first": 0.9363595375092566,
+    "rel_spearman_no_first": 0.9193223694228718
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9648788886254525,
+    "spearman_all": 0.9140456182472988,
+    "rel_pearson_all": 0.8779662727650488,
+    "rel_spearman_all": 0.7775750300120047,
+    "pearson_no_first": 0.949925783916996,
+    "spearman_no_first": 0.908673469387755,
+    "rel_pearson_no_first": 0.8754654737158322,
+    "rel_spearman_no_first": 0.7641836734693875
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9773301208733399,
+    "spearman_all": 0.9722493062326559,
+    "rel_pearson_all": 0.9253820359267246,
+    "rel_spearman_all": 0.907831695792395,
+    "pearson_no_first": 0.9730653484713172,
+    "spearman_no_first": 0.9718288411755749,
+    "rel_pearson_no_first": 0.9241896007499968,
+    "rel_spearman_no_first": 0.9064428201614132
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9598796574260924,
+    "spearman_all": 0.8217527010804321,
+    "rel_pearson_all": 0.812706993897419,
+    "rel_spearman_all": 0.6735654261704682,
+    "pearson_no_first": 0.9285229595048163,
+    "spearman_no_first": 0.8106122448979591,
+    "rel_pearson_no_first": 0.786288052886732,
+    "rel_spearman_no_first": 0.6532653061224489
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9760887895167335,
+    "spearman_all": 0.9678136953423836,
+    "rel_pearson_all": 0.9241514822098417,
+    "rel_spearman_all": 0.9000345008625217,
+    "pearson_no_first": 0.9687542903533193,
+    "spearman_no_first": 0.9673260240596925,
+    "rel_pearson_no_first": 0.920629687277697,
+    "rel_spearman_no_first": 0.8985213948530532
+   }
+  }
+ ],
+ "c6_full": [],
+ "seconds": 270.0939311981201
+}

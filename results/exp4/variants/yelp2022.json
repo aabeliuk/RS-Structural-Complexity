@@ -1,0 +1,131 @@
+{
+ "dataset": "yelp2022",
+ "shape": [
+  28462,
+  26309
+ ],
+ "c7": [
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9889360522640148,
+    "spearman_all": 0.9296998799519808,
+    "rel_pearson_all": 0.9680177797020454,
+    "rel_spearman_all": 0.9286434573829531,
+    "pearson_no_first": 0.9856929684138018,
+    "spearman_no_first": 0.9253061224489795,
+    "rel_pearson_no_first": 0.965244194496348,
+    "rel_spearman_no_first": 0.9246938775510203
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.984302535717555,
+    "spearman_all": 0.7352628815720395,
+    "rel_pearson_all": 0.9433908530288316,
+    "rel_spearman_all": 0.6299722493062329,
+    "pearson_no_first": 0.9805692104697407,
+    "spearman_no_first": 0.7312517131110096,
+    "rel_pearson_no_first": 0.9385989100484263,
+    "rel_spearman_no_first": 0.6243733820618242
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.99154815574066,
+    "spearman_all": 0.9510204081632653,
+    "rel_pearson_all": 0.9703613763087495,
+    "rel_spearman_all": 0.9409363745498198,
+    "pearson_no_first": 0.989369690449815,
+    "spearman_no_first": 0.9479591836734692,
+    "rel_pearson_no_first": 0.9675300351367195,
+    "rel_spearman_no_first": 0.9376530612244898
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9884052599186263,
+    "spearman_all": 0.8190759768994225,
+    "rel_pearson_all": 0.955466235858034,
+    "rel_spearman_all": 0.7455816395409885,
+    "pearson_no_first": 0.9859506845714793,
+    "spearman_no_first": 0.816334703822141,
+    "rel_pearson_no_first": 0.9515704002455734,
+    "rel_spearman_no_first": 0.7417329069590377
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9842564989578042,
+    "spearman_all": 0.9282593037214885,
+    "rel_pearson_all": 0.9572706258557024,
+    "rel_spearman_all": 0.9138535414165665,
+    "pearson_no_first": 0.9797549982873452,
+    "spearman_no_first": 0.9237755102040816,
+    "rel_pearson_no_first": 0.9530375597775373,
+    "rel_spearman_no_first": 0.9084693877551019
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9850451021064323,
+    "spearman_all": 0.833354833870847,
+    "rel_pearson_all": 0.9523814668652426,
+    "rel_spearman_all": 0.7678751968799221,
+    "pearson_no_first": 0.9813633225987882,
+    "spearman_no_first": 0.8308299071113142,
+    "rel_pearson_no_first": 0.947889731141236,
+    "rel_spearman_no_first": 0.7643581544084058
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9920980874178914,
+    "spearman_all": 0.9466026410564226,
+    "rel_pearson_all": 0.9750386800693827,
+    "rel_spearman_all": 0.9326770708283313,
+    "pearson_no_first": 0.9898111993572865,
+    "spearman_no_first": 0.9432653061224489,
+    "rel_pearson_no_first": 0.9727675855477821,
+    "rel_spearman_no_first": 0.9287755102040816
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9882537816192257,
+    "spearman_all": 0.8108962724068103,
+    "rel_pearson_all": 0.95665686636113,
+    "rel_spearman_all": 0.7416710417760445,
+    "pearson_no_first": 0.9853980716239034,
+    "spearman_no_first": 0.808031064412974,
+    "rel_pearson_no_first": 0.9529243659353361,
+    "rel_spearman_no_first": 0.7377615349474645
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.987421346759767,
+    "spearman_all": 0.9186554621848738,
+    "rel_pearson_all": 0.9605418586535378,
+    "rel_spearman_all": 0.9066506602641057,
+    "pearson_no_first": 0.9836218280503649,
+    "spearman_no_first": 0.9135714285714285,
+    "rel_pearson_no_first": 0.9567613770616793,
+    "rel_spearman_no_first": 0.9013265306122448
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9859393068355974,
+    "spearman_all": 0.7967164179104479,
+    "rel_pearson_all": 0.9494025015270443,
+    "rel_spearman_all": 0.7228965724143105,
+    "pearson_no_first": 0.9824238255613301,
+    "spearman_no_first": 0.7936363636363637,
+    "rel_pearson_no_first": 0.9448476955584395,
+    "rel_spearman_no_first": 0.7187056494594184
+   }
+  }
+ ],
+ "c6_full": [],
+ "seconds": 269.25531101226807
+}

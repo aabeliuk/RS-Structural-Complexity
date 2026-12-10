@@ -1,0 +1,131 @@
+{
+ "dataset": "Amazon_Grocery_and_Gourmet_Food",
+ "shape": [
+  43632,
+  26822
+ ],
+ "c7": [
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.890706950121585,
+    "spearman_all": 0.6434093637454982,
+    "rel_pearson_all": 0.6141666815755296,
+    "rel_spearman_all": 0.49234093637454973,
+    "pearson_no_first": 0.8492398742724494,
+    "spearman_no_first": 0.6211224489795918,
+    "rel_pearson_no_first": 0.6040753207540364,
+    "rel_spearman_no_first": 0.47010204081632645
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9400314257053631,
+    "spearman_all": 0.8887437185929649,
+    "rel_pearson_all": 0.7052052892268001,
+    "rel_spearman_all": 0.6528838220955524,
+    "pearson_no_first": 0.9307973175835492,
+    "spearman_no_first": 0.887058017359525,
+    "rel_pearson_no_first": 0.6974733891879767,
+    "rel_spearman_no_first": 0.6478696512867368
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.8667690081231211,
+    "spearman_all": 0.6857623049219687,
+    "rel_pearson_all": 0.5720752614683096,
+    "rel_spearman_all": 0.34136854741896755,
+    "pearson_no_first": 0.8508945682876594,
+    "spearman_no_first": 0.6662244897959182,
+    "rel_pearson_no_first": 0.5877832496401492,
+    "rel_spearman_no_first": 0.3197959183673469
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9276912248692596,
+    "spearman_all": 0.8788269706742671,
+    "rel_pearson_all": 0.6987615398810495,
+    "rel_spearman_all": 0.5998919972999326,
+    "pearson_no_first": 0.9271329807778163,
+    "spearman_no_first": 0.8769925384498249,
+    "rel_pearson_no_first": 0.7003880371296337,
+    "rel_spearman_no_first": 0.5944464747982336
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9395428007355681,
+    "spearman_all": 0.8404801920768307,
+    "rel_pearson_all": 0.8189271718273696,
+    "rel_spearman_all": 0.593469387755102,
+    "pearson_no_first": 0.9377710603163748,
+    "spearman_no_first": 0.8305102040816326,
+    "rel_pearson_no_first": 0.82350585939633,
+    "rel_spearman_no_first": 0.6079591836734693
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9483005757729971,
+    "spearman_all": 0.8801995049876248,
+    "rel_pearson_all": 0.7239475272500047,
+    "rel_spearman_all": 0.6119942998574965,
+    "pearson_no_first": 0.9441783463580938,
+    "spearman_no_first": 0.8783843459722857,
+    "rel_pearson_no_first": 0.7238646169140305,
+    "rel_spearman_no_first": 0.6078178772651134
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9214940107871489,
+    "spearman_all": 0.8246338535414165,
+    "rel_pearson_all": 0.7360493878533376,
+    "rel_spearman_all": 0.5716686674669869,
+    "pearson_no_first": 0.89472649922806,
+    "spearman_no_first": 0.8137755102040815,
+    "rel_pearson_no_first": 0.728549860175868,
+    "rel_spearman_no_first": 0.5480612244897959
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9431449902853293,
+    "spearman_all": 0.9056866421660544,
+    "rel_pearson_all": 0.760226486180104,
+    "rel_spearman_all": 0.7313702842571065,
+    "pearson_no_first": 0.936105817782329,
+    "spearman_no_first": 0.9042591746611848,
+    "rel_pearson_no_first": 0.753456869403406,
+    "rel_spearman_no_first": 0.7273899802040505
+   }
+  },
+  {
+   "k50": {
+    "k": 50,
+    "pearson_all": 0.9419378520665427,
+    "spearman_all": 0.7768067226890756,
+    "rel_pearson_all": 0.7641947498547749,
+    "rel_spearman_all": 0.6533973589435774,
+    "pearson_no_first": 0.9143084365348075,
+    "spearman_no_first": 0.7629591836734692,
+    "rel_pearson_no_first": 0.7406592556152821,
+    "rel_spearman_no_first": 0.631734693877551
+   },
+   "k200": {
+    "k": 200,
+    "pearson_all": 0.9445952472044328,
+    "spearman_all": 0.8932003300082504,
+    "rel_pearson_all": 0.7240048210527554,
+    "rel_spearman_all": 0.6321398034950876,
+    "pearson_no_first": 0.9325609457757237,
+    "spearman_no_first": 0.8915836759555352,
+    "rel_pearson_no_first": 0.7052513457894832,
+    "rel_spearman_no_first": 0.6265661641541038
+   }
+  }
+ ],
+ "c6_full": [],
+ "seconds": 282.32786202430725
+}
