@@ -185,3 +185,15 @@ Then pooled over all 30: both candidates with the target, their partial correlat
 Gini and for sparsity, and the correlation between the two candidates. The pooled analysis mixes
 exploratory and confirmatory data and is labelled as such.
 The alignment check runs first, and the per-dataset values are reported.
+
+## Readout study amendment (2026-12-11, before any readout variant is computed on the 10 added datasets)
+Phase 1 of the readout study (20 main datasets, exploratory) is committed (12d05db). Chosen variant for
+Phase 2: R1mic (pooled recall: total removed interactions recovered in the per-user top L_u candidates /
+total removed), relocation on (the paper's alpha = 0 perturbation), correction on (sigma~_j = ||M v_j||),
+expressed as log(R1mic / R1mic of item popularity). Same code and settings as Phase 1 (k = 50 capped at
+min(n, m) / 4, p = 0.1, 10 draws, np.random.seed(42), the library's perturbation code).
+Predicted sign with the primary target: positive.
+Test: one-sided Spearman (alternative: positive) between the variant and the stored primary target on the
+10 added datasets (gowalla, foursquare_TKY, tmall-buy, retailrocket-view, ta-feng, mind, Amazon_Electronics,
+KGRec-music, Amazon_Clothing_Shoes_and_Jewelry, Alibaba-iFashion); bootstrap 95% CI. Reported next to the
+stored C6-gain (H10a) on the same 10 and the correction-off value of the variant.
