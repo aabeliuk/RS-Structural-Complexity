@@ -1,0 +1,21 @@
+{
+ "dataset": "ml-1m",
+ "users": 2428,
+ "ease_device": "gpu",
+ "ease_fit_s": 1.056330919265747,
+ "recovery_s": 17.889497995376587,
+ "total_s": 23.281579971313477,
+ "mean_ndcg_ease": 0.08159649604568701,
+ "stored_ease": 0.0816,
+ "mean_ndcg_mp": 0.06257658796290187,
+ "stored_mp": 0.0625765879629018,
+ "rho": -0.007093792574067843,
+ "rho_ci": [
+  -0.04610786414715819,
+  0.03196935413544773
+ ],
+ "partial_rho_ntrain": 0.016126702418151964,
+ "rho_rec_gain_ntrain": 0.23181163797601115,
+ "rho_test_gain_ntrain": -0.09794926857798475,
+ "users_with_recovery_draws": 2428
+}
