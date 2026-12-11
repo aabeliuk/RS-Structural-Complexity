@@ -1,0 +1,21 @@
+{
+ "dataset": "yelp2022",
+ "users": 28106,
+ "ease_device": "cpu",
+ "ease_fit_s": 758.3886778354645,
+ "recovery_s": 168.5749635696411,
+ "total_s": 974.6814136505127,
+ "mean_ndcg_ease": 0.02469062630852164,
+ "stored_ease": 0.0247,
+ "mean_ndcg_mp": 0.004927737365982629,
+ "stored_mp": 0.0049277373659826,
+ "rho": 0.07371192804519353,
+ "rho_ci": [
+  0.05926082056129387,
+  0.09000986114256154
+ ],
+ "partial_rho_ntrain": 0.05757871343315611,
+ "rho_rec_gain_ntrain": 0.26125042975192575,
+ "rho_test_gain_ntrain": 0.06992876819357328,
+ "users_with_recovery_draws": 28106
+}

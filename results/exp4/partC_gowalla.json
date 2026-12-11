@@ -1,0 +1,21 @@
+{
+ "dataset": "gowalla",
+ "users": 16277,
+ "ease_device": "cpu",
+ "ease_fit_s": 1098.8015773296356,
+ "recovery_s": 94.07659769058228,
+ "total_s": 1217.6307525634766,
+ "mean_ndcg_ease": 0.08409879263192775,
+ "stored_ease": 0.0841,
+ "mean_ndcg_mp": 0.015715312802334368,
+ "stored_mp": 0.0157153128023343,
+ "rho": 0.043077074075472364,
+ "rho_ci": [
+  0.02762050515205287,
+  0.05862545043557946
+ ],
+ "partial_rho_ntrain": 0.0006706336656879591,
+ "rho_rec_gain_ntrain": 0.33644007609244114,
+ "rho_test_gain_ntrain": 0.1261757603210623,
+ "users_with_recovery_draws": 16277
+}
