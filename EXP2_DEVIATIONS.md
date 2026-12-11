@@ -63,3 +63,9 @@ runs before it used the CPU path.
 ## 2026-12-10: the 90%, 10% and 30% EASE runs released (study owner)
 Experiment 3 predictors, Experiment 4 Phase 1 and the Experiment 3 fits are done. The paused EASE runs
 enter the queue after the remaining 70% runs, on the GPU workers at reduced priority (nice 10).
+
+## 2026-12-11: four runs re-run after a GPU memory collision (infrastructure)
+GoodReads B_Random_s0/s1/s2_q30 and B_SC_high_q30 (EASE) failed with CUDA out of memory: the GPU was
+shared at the time with an exploratory Experiment 4 job computing EASE inverses on the same device. The
+four runs were re-run alone with identical settings (same code, seeds, files, reg_weight) after all other
+jobs had finished. No other run failed.
