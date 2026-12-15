@@ -1,0 +1,1 @@
+{"kind": "400k", "dataset": "RentTheRunway", "file": "results/exp1_study/splits/RentTheRunway__b400k_s0.pkl", "metric": -0.265551539489021, "draws": [-0.19105523676270922, -0.10008345855698253, -0.3513978868378886, -0.4228568508200336, -0.262364264467491], "k": 50, "n_train": 31642}

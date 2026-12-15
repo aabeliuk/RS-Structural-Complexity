@@ -1,0 +1,1 @@
+{"kind": "100k", "dataset": "yahoo-music", "file": "results/exp1_rerun/splits/yahoo-music_sample3.pkl", "metric": 0.2369269985914862, "draws": [0.21778798956977596, 0.21744913542065325, 0.2427040771687033, 0.22135090069968988, 0.2853428900986085], "k": 50, "n_train": 80922}

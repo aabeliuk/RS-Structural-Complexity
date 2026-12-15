@@ -1,0 +1,1 @@
+H12 sensitivity without DianPing (n = 19): sign test 18/19 positive, p one-sided 0.00004; mean metric difference +0.440 [+0.322, +0.560]; Spearman(d metric, d gain) +0.630 [+0.13, +0.89], p one-sided 0.00193

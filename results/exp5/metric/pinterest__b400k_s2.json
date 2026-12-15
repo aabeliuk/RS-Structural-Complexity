@@ -1,0 +1,1 @@
+{"kind": "400k", "dataset": "pinterest", "file": "results/exp1_study/splits/pinterest__b400k_s2.pkl", "metric": 2.171430582193627, "draws": [2.107796767434961, 2.1961452464165436, 2.0666283203674594, 2.231089091288976, 2.255493485460195], "k": 50, "n_train": 333683}

@@ -1,0 +1,1 @@
+{"kind": "400k", "dataset": "Amazon_Books", "file": "results/exp1_study/splits/Amazon_Books__b400k_s1.pkl", "metric": 1.003163009580828, "draws": [0.9795721818216752, 0.9038424383475872, 1.0284413294737274, 1.0675027350834596, 1.0364563631776895], "k": 50, "n_train": 308602}

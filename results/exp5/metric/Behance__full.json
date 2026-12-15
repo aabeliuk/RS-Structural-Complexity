@@ -1,0 +1,1 @@
+{"kind": "full", "dataset": "Behance", "file": "results/exp1_study/splits/Behance__full.pkl", "metric": 0.9108034721166861, "draws": [0.9519721877936921, 0.8987642999574219, 0.8684859975022116, 0.8583402564574252, 0.9764546188726796], "k": 50, "n_train": 554852}

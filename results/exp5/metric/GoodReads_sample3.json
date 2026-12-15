@@ -1,0 +1,1 @@
+{"kind": "100k", "dataset": "GoodReads", "file": "results/exp1_rerun/splits/GoodReads_sample3.pkl", "metric": 0.3813471840533652, "draws": [0.4044063467599223, 0.4229710256217788, 0.27781481971852723, 0.37692310476867985, 0.4246206233979179], "k": 50, "n_train": 80517}

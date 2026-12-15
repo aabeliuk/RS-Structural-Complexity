@@ -1,0 +1,1 @@
+{"kind": "400k", "dataset": "BeerAdvocate", "file": "results/exp1_study/splits/BeerAdvocate__b400k_s2.pkl", "metric": 0.38880590892460853, "draws": [0.37364775238910125, 0.400509121795058, 0.38627223692843804, 0.3886098831875389, 0.3949905503229066], "k": 50, "n_train": 321785}

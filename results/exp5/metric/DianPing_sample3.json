@@ -1,0 +1,1 @@
+{"kind": "100k", "dataset": "DianPing", "file": "results/exp1_rerun/splits/DianPing_sample3.pkl", "metric": Infinity, "draws": [Infinity, Infinity, 2.5649493574615367, 2.7080502011022096, 1.3862943611198906], "k": 50, "n_train": 75442}

@@ -1,0 +1,1 @@
+{"kind": "400k", "dataset": "Amazon_Movies_and_TV", "file": "results/exp1_study/splits/Amazon_Movies_and_TV__b400k_s2.pkl", "metric": 0.6034193425453163, "draws": [0.5389965007326869, 0.5568961778827806, 0.6779460192278948, 0.6909517899965096, 0.5523062248867094], "k": 50, "n_train": 306288}

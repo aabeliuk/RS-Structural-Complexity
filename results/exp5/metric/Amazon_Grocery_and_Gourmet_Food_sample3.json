@@ -1,0 +1,1 @@
+{"kind": "100k", "dataset": "Amazon_Grocery_and_Gourmet_Food", "file": "results/exp1_rerun/splits/Amazon_Grocery_and_Gourmet_Food_sample3.pkl", "metric": -0.6990054352592093, "draws": [-0.7308875085427923, -0.5260930958967791, -0.6931471805599453, -0.44628710262841964, -1.0986122886681098], "k": 50, "n_train": 62410}

@@ -1,0 +1,1 @@
+{"kind": "100k", "dataset": "book-crossing", "file": "results/exp1_rerun/splits/book-crossing_sample3.pkl", "metric": 0.06290588290779135, "draws": [0.09819202617921383, 0.06407885668452239, -0.02941388520629334, 0.13786979422312082, 0.043802622658393055], "k": 50, "n_train": 78423}
