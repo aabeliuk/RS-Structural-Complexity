@@ -110,3 +110,30 @@ cell is left empty.
 results/exp6/per_dataset_30.csv (one row per dataset and analysis, column group = main/added); the noise AUC table,
 the RPA-by-rate table, the long-tail table and the H11/H12 summaries for 20, 10 and 30; EXP6_REPORT.md with H3', H5',
 H6', H14, H15, all deviations (EXP6_DEVIATIONS.md) and wall-clock cost.
+
+## Amendment 1 (2026-12-16 15:45 -03, decision of the study owner; before any long-tail value was computed on the added datasets)
+Long tail (Step 3) and H15:
+- Rule (i) of Step 3, the 25,000-item cap, was a compute limit (the own-EASE evaluation ran dense on an 8 GB GPU), not
+  a property of the long tail. It is lifted for H15 and for Step 3 on all 30 datasets. Catalogs above 25,000 items
+  are evaluated with the same closed form on the CPU (exp4_internal.ease_B, CPU path); everything else in the
+  evaluation is unchanged.
+- Rule (ii) stays: long-tail RPA is defined only where full-data long-tail NDCG@10 > 0. H15 (primary) is tested on
+  the added datasets that pass it: per dataset, long-tail RPA of SC_low minus long-tail RPA of pop_head at 50% kept
+  (EASE); one-sided exact sign-flip test of the mean; Holm with H14.
+- Secondary outcome for H15 (not in the Holm family): absolute difference in long-tail NDCG@10, SC_low minus pop_head
+  at 50% kept, on all 10 added datasets; same one-sided exact sign-flip test.
+- The 20 main datasets: the 11-dataset result stands as reported. The 8 main datasets newly included by lifting the cap
+  (Amazon_Books, Amazon_Grocery_and_Gourmet_Food, Amazon_Movies_and_TV, DianPing, Food, Twitch-100k, book-crossing,
+  yelp2022) are exploratory, reported separately, then pooled with a label.
+- The report lists the datasets that fail rule (ii), main and added.
+- The power note of the original design (at most 5 eligible added datasets) no longer applies; the number of added
+  datasets passing rule (ii) is reported.
+
+Selection grid on the added datasets (Step 2) equals the grid on the 20 main datasets (EASE):
+- SC_low, SC_high, Temporal (datasets with timestamps), Random (seeds 0-2) at 10/30/50/70/90%;
+- SVDho_low, Sim, pop_head, CE_low at 50/70/90%;
+- Srel, comb, Srank, pop_tail at 50/70%.
+The queue launched on 2026-12-16 also contains cells outside this grid (SVDho_low, Sim, pop_head, CE_low at 10/30%;
+Srel, comb, Srank, pop_tail at 10/30/90%). Cells already run are kept and reported separately, outside every table that
+compares with the 20 main; the remaining ones are moved to the end of the queue. No hole on the main datasets is
+filled.
