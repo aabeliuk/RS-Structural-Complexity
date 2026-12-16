@@ -62,11 +62,16 @@ def main():
     for r in RULES:
         xm, xl, xh, _ = R.boot(wo[r]); ym, yl, yh, _ = R.boot(wl[r])
         ax.errorbar(xm, ym, xerr=[[xm - xl], [xh - xm]], yerr=[[ym - yl], [yh - ym]], fmt='o', color=COL[r], ms=7, capsize=3, label=r)
-        ax.annotate(r, (xm, ym), xytext=(6, 4), textcoords='offset points', fontsize=8, color='#333333')
+        off, ha = {'Srank': ((-6, 6), 'right'), 'CE_low': ((-6, -12), 'right')}.get(r, ((6, 4), 'left'))
+        ax.annotate(r, (xm, ym), xytext=off, textcoords='offset points', fontsize=8, color='#333333', ha=ha)
     ax.axhline(0, color='#999999', linewidth=0.8); ax.axvline(0, color='#999999', linewidth=0.8)
     ax.set_xlabel('overall RPA of NDCG@10 (RecBole EASE)'); ax.set_ylabel('long-tail RPA of NDCG@10 (items outside the top 10%)')
     ax.set_title('Keep 50%: overall vs long-tail RPA, mean over 11 datasets, 95% CI', loc='left', fontsize=10)
     ax.set_yscale('symlog', linthresh=1)
+    yt = [-1, -0.5, 0, 0.5, 1, 2, 4, 6]
+    ax.set_yticks(yt); ax.set_yticklabels([f'{t:g}' for t in yt])
+    ax.text(0.99, 0.01, 'EXPLORATORY; y axis symlog (linear within ±1)', transform=ax.transAxes, ha='right', va='bottom',
+            fontsize=7, color='#666666')
     for s_ in ('top', 'right'):
         ax.spines[s_].set_visible(False)
     ax.grid(True, color='#e5e5e5', linewidth=0.6)

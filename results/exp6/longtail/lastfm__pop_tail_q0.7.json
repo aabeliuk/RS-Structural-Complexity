@@ -1,0 +1,1 @@
+{"dataset": "lastfm", "rule": "pop_tail", "q": 0.7, "ndcg_all": 0.12412754746342114, "ndcg_longtail": 0.08046972896610725, "users_longtail": 1614, "device": "gpu"}
