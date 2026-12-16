@@ -44,9 +44,22 @@ def jobs():
     first = B(['SC_low', 'Random_s0', 'Random_s1', 'Random_s2', 'pop_head'], 50) + A
     rest = B([r for r in RULES if r not in ('SC_low', 'Random_s0', 'Random_s1', 'Random_s2', 'pop_head')], 50)
     for q in (70, 90, 30, 10):
-        rest += B(RULES, q)
+        rest += B([r for r in RULES if in_grid(r, q)], q)
+    extra = [j for q in (90, 30, 10) for j in B([r for r in RULES if not in_grid(r, q)], q)]   # outside the main grid (amendment 1)
     lgcn = B(['SC_low', 'Random_s0'], 50, 'LightGCN')
-    return first + lgcn + rest
+    return first + lgcn + rest + extra
+
+
+CORE = ('SC_low', 'SC_high', 'Temporal', 'Random_s0', 'Random_s1', 'Random_s2')
+
+
+def in_grid(rule, q):
+    """The selection grid of the 20 main datasets (EXP6_DESIGN amendment 1)."""
+    if rule in CORE:
+        return True
+    if rule in ('SVDho_low', 'Sim', 'pop_head', 'CE_low'):
+        return q in (50, 70, 90)
+    return q in (50, 70)
 
 
 def condition(ds, cond):
