@@ -142,7 +142,7 @@ filled.
 - Selection grid: the 200 out-of-grid cells listed in amendment 1 are dropped (none had been run). The grid on the
   added datasets is exactly the main grid: SC_low, SC_high, Temporal (the 8 added datasets with timestamps), Random
   (seeds 0-2) at 10/30/50/70/90%; SVDho_low, Sim, pop_head, CE_low at 50/70/90%; Srel, comb, Srank, pop_tail at 50/70%.
-  Total: 510 EASE selection runs, 50 removal runs, 20 LightGCN runs.
+  Total: 490 EASE selection runs (8 x 50 + 2 x 45), 50 removal runs, 20 LightGCN runs (560).
 - H12 (stated before any H12 value on the added datasets was computed): as pre-specified, delta-gain uses the best
   model on validation NDCG@10 among the 15-model main library on the 400k side and among the 9 models of
   exp1_relative.BEST_SET (BPR, CDAE, DMF, ItemKNN, LightGCN, MultiDAE, NeuMF, RecVAE, SGL) on the 100k side; the
