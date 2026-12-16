@@ -28,7 +28,7 @@ import exp2_train as T
 import exp1_study_analysis as A
 
 OUT = 'results/exp6/'
-RULES6 = ['Srel', 'comb', 'Srank']
+RULES6 = ['Srel', 'comb', 'Srank', 'pop_tail']   # pop_tail added 2026-12-15 (mirror of pop_head)
 SMALL = ['lastfm', 'RentTheRunway', 'ml-1m', 'steam', 'anime', 'yahoo-music', 'netflix', 'pinterest', 'BeerAdvocate',
          'RateBeer', 'Behance', 'GoodReads']
 
@@ -44,10 +44,13 @@ def train_file(ds, rule, q):
         return sp['train'], sp
     if rule in RULES6:
         clean = sp['train'].reset_index(drop=True)
-        R = pickle.load(open(OUT + f'rank/{ds}__clean.pkl', 'rb'))['ranks']
         n_u = clean.groupby('user_id').size()
         k_u = np.minimum(n_u, np.maximum(2, T.rhu(q * n_u)))
-        tr = T.per_user_keep(clean, key6(rule, R), k_u).copy()
+        if rule == 'pop_tail':     # stored 'popularity' = -count (higher = noise): keep the highest = least popular
+            key = -pickle.load(open(f'results/exp2/scores/{ds}__clean.pkl', 'rb'))['scores']['popularity'].to_numpy()
+        else:
+            key = key6(rule, pickle.load(open(OUT + f'rank/{ds}__clean.pkl', 'rb'))['ranks'])
+        tr = T.per_user_keep(clean, key, k_u).copy()
         tr.index = sp['train'].index[tr.index.to_numpy()]
         return tr, sp
     tr, sp, base, info = T.condition(ds, f'B_{rule}_q{int(round(q * 100))}')
