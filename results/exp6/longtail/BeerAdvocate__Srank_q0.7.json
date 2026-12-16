@@ -1,0 +1,1 @@
+{"dataset": "BeerAdvocate", "rule": "Srank", "q": 0.7, "ndcg_all": 0.03943896687266046, "ndcg_longtail": 0.0014612019898673004, "users_longtail": 2708, "device": "gpu"}

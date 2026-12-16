@@ -1,0 +1,1 @@
+{"dataset": "steam", "rule": "pop_head", "q": 0.7, "ndcg_all": 0.05835538529641255, "ndcg_longtail": 0.0, "users_longtail": 11763, "device": "gpu"}

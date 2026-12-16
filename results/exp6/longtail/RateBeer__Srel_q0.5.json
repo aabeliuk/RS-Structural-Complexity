@@ -1,0 +1,1 @@
+{"dataset": "RateBeer", "rule": "Srel", "q": 0.5, "ndcg_all": 0.026390413286527463, "ndcg_longtail": 0.013317860226823571, "users_longtail": 1245, "device": "gpu"}

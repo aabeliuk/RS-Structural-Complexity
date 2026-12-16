@@ -1,0 +1,1 @@
+{"dataset": "RentTheRunway", "rule": "SC_low", "q": 0.7, "ndcg_all": 0.007323743551493996, "ndcg_longtail": 0.0016511903415236187, "users_longtail": 4092, "device": "gpu"}

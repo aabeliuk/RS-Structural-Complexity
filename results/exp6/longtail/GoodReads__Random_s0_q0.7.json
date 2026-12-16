@@ -1,0 +1,1 @@
+{"dataset": "GoodReads", "rule": "Random_s0", "q": 0.7, "ndcg_all": 0.1351099254161082, "ndcg_longtail": 0.008873571777611925, "users_longtail": 2021, "device": "cpu"}

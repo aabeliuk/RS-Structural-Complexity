@@ -1,0 +1,1 @@
+{"dataset": "ml-1m", "rule": "Random_s2", "q": 0.7, "ndcg_all": 0.038465447080180924, "ndcg_longtail": 0.002307211883302107, "users_longtail": 2272, "device": "gpu"}

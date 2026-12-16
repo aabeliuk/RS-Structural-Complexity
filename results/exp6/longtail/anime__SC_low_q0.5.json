@@ -1,0 +1,1 @@
+{"dataset": "anime", "rule": "SC_low", "q": 0.5, "ndcg_all": 0.2864281019526631, "ndcg_longtail": 0.05910902390426883, "users_longtail": 2674, "device": "gpu"}

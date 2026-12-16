@@ -1,0 +1,1 @@
+{"dataset": "Behance", "rule": "Random_s2", "q": 0.5, "ndcg_all": 0.010470700874361015, "ndcg_longtail": 0.002988883444116611, "users_longtail": 8831, "device": "cpu"}

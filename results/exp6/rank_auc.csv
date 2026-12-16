@@ -1,0 +1,801 @@
+dataset,condition,score,auc
+Amazon_Books,pop_r20,S_rank (corrected),0.6548306274716702
+Amazon_Books,pop_r20,S_rank (plain),0.6547718783828027
+Amazon_Books,pop_r20,S_rel (corrected),0.6550877701924249
+Amazon_Books,pop_r20,S_rel (plain),0.6544224442659394
+Amazon_Books,pop_r20,r_pop only,0.4769529751021927
+Amazon_Books,pop_r20,SC,0.6517768671485376
+Amazon_Books,pop_r20,SVD_heldout,0.6518012936673585
+Amazon_Books,pop_r20,CE_loss,0.5708296302749979
+Amazon_Books,pop_r20,Sim,0.5895334651894497
+Amazon_Books,pop_r20,popularity,0.4761765369633286
+Amazon_Books,pop_r10,S_rank (corrected),0.6941539136113306
+Amazon_Books,pop_r10,S_rank (plain),0.6935409788995583
+Amazon_Books,pop_r10,S_rel (corrected),0.6888529880495624
+Amazon_Books,pop_r10,S_rel (plain),0.6878851342176339
+Amazon_Books,pop_r10,r_pop only,0.4748071575767792
+Amazon_Books,pop_r10,SC,0.6605691681888994
+Amazon_Books,pop_r10,SVD_heldout,0.6604342441109823
+Amazon_Books,pop_r10,CE_loss,0.5868816473250404
+Amazon_Books,pop_r10,Sim,0.6071411753903762
+Amazon_Books,pop_r10,popularity,0.4741284106938074
+Amazon_Books,pop_r30,S_rank (corrected),0.6074515979578473
+Amazon_Books,pop_r30,S_rank (plain),0.6078401677510186
+Amazon_Books,pop_r30,S_rel (corrected),0.6164719249303395
+Amazon_Books,pop_r30,S_rel (plain),0.6161714603454435
+Amazon_Books,pop_r30,r_pop only,0.47856812768590623
+Amazon_Books,pop_r30,SC,0.6048470847583581
+Amazon_Books,pop_r30,SVD_heldout,0.6051892949998039
+Amazon_Books,pop_r30,CE_loss,0.5397808494539522
+Amazon_Books,pop_r30,Sim,0.5697390759542635
+Amazon_Books,pop_r30,popularity,0.4781605292389679
+Amazon_Books,uni_r20,S_rank (corrected),0.718364789893434
+Amazon_Books,uni_r20,S_rank (plain),0.7169592029167391
+Amazon_Books,uni_r20,S_rel (corrected),0.5181511363516365
+Amazon_Books,uni_r20,S_rel (plain),0.5172228240373572
+Amazon_Books,uni_r20,r_pop only,0.6803323487830603
+Amazon_Books,uni_r20,SC,0.7048981358659968
+Amazon_Books,uni_r20,SVD_heldout,0.7040237910710374
+Amazon_Books,uni_r20,CE_loss,0.7273660355145025
+Amazon_Books,uni_r20,Sim,0.46342999086325665
+Amazon_Books,uni_r20,popularity,0.6807375332414142
+Amazon_Grocery_and_Gourmet_Food,pop_r20,S_rank (corrected),0.5528517211215611
+Amazon_Grocery_and_Gourmet_Food,pop_r20,S_rank (plain),0.5533318737941031
+Amazon_Grocery_and_Gourmet_Food,pop_r20,S_rel (corrected),0.5743208079967389
+Amazon_Grocery_and_Gourmet_Food,pop_r20,S_rel (plain),0.5743783606118356
+Amazon_Grocery_and_Gourmet_Food,pop_r20,r_pop only,0.48370814116781125
+Amazon_Grocery_and_Gourmet_Food,pop_r20,SC,0.5638730978699964
+Amazon_Grocery_and_Gourmet_Food,pop_r20,SVD_heldout,0.5640679204272089
+Amazon_Grocery_and_Gourmet_Food,pop_r20,CE_loss,0.508174991558851
+Amazon_Grocery_and_Gourmet_Food,pop_r20,Sim,0.5317322175558488
+Amazon_Grocery_and_Gourmet_Food,pop_r20,popularity,0.48320092675085224
+Amazon_Grocery_and_Gourmet_Food,pop_r10,S_rank (corrected),0.5773233256952484
+Amazon_Grocery_and_Gourmet_Food,pop_r10,S_rank (plain),0.5780988935945569
+Amazon_Grocery_and_Gourmet_Food,pop_r10,S_rel (corrected),0.5981333497116256
+Amazon_Grocery_and_Gourmet_Food,pop_r10,S_rel (plain),0.5982041865947056
+Amazon_Grocery_and_Gourmet_Food,pop_r10,r_pop only,0.48290190071497807
+Amazon_Grocery_and_Gourmet_Food,pop_r10,SC,0.5374638373136026
+Amazon_Grocery_and_Gourmet_Food,pop_r10,SVD_heldout,0.5387212765953495
+Amazon_Grocery_and_Gourmet_Food,pop_r10,CE_loss,0.509023193797572
+Amazon_Grocery_and_Gourmet_Food,pop_r10,Sim,0.5320983066262387
+Amazon_Grocery_and_Gourmet_Food,pop_r10,popularity,0.4823483100330012
+Amazon_Grocery_and_Gourmet_Food,pop_r30,S_rank (corrected),0.5322736617397466
+Amazon_Grocery_and_Gourmet_Food,pop_r30,S_rank (plain),0.5326314098149327
+Amazon_Grocery_and_Gourmet_Food,pop_r30,S_rel (corrected),0.5528204846105904
+Amazon_Grocery_and_Gourmet_Food,pop_r30,S_rel (plain),0.552788209106456
+Amazon_Grocery_and_Gourmet_Food,pop_r30,r_pop only,0.48513927884269764
+Amazon_Grocery_and_Gourmet_Food,pop_r30,SC,0.5349638255761421
+Amazon_Grocery_and_Gourmet_Food,pop_r30,SVD_heldout,0.5353418319482284
+Amazon_Grocery_and_Gourmet_Food,pop_r30,CE_loss,0.501919734165551
+Amazon_Grocery_and_Gourmet_Food,pop_r30,Sim,0.5240336134395115
+Amazon_Grocery_and_Gourmet_Food,pop_r30,popularity,0.48482688168117455
+Amazon_Grocery_and_Gourmet_Food,uni_r20,S_rank (corrected),0.6617051134834947
+Amazon_Grocery_and_Gourmet_Food,uni_r20,S_rank (plain),0.6606155941719627
+Amazon_Grocery_and_Gourmet_Food,uni_r20,S_rel (corrected),0.44617379668317836
+Amazon_Grocery_and_Gourmet_Food,uni_r20,S_rel (plain),0.4454369120119701
+Amazon_Grocery_and_Gourmet_Food,uni_r20,r_pop only,0.710614835284286
+Amazon_Grocery_and_Gourmet_Food,uni_r20,SC,0.6417018154509249
+Amazon_Grocery_and_Gourmet_Food,uni_r20,SVD_heldout,0.6411020642059126
+Amazon_Grocery_and_Gourmet_Food,uni_r20,CE_loss,0.704834556280072
+Amazon_Grocery_and_Gourmet_Food,uni_r20,Sim,0.37060774174425193
+Amazon_Grocery_and_Gourmet_Food,uni_r20,popularity,0.7108839974015332
+Amazon_Movies_and_TV,pop_r20,S_rank (corrected),0.5729142264708313
+Amazon_Movies_and_TV,pop_r20,S_rank (plain),0.5716682340333303
+Amazon_Movies_and_TV,pop_r20,S_rel (corrected),0.5973057241505596
+Amazon_Movies_and_TV,pop_r20,S_rel (plain),0.5961509719086253
+Amazon_Movies_and_TV,pop_r20,r_pop only,0.48054338135626384
+Amazon_Movies_and_TV,pop_r20,SC,0.5846742585458793
+Amazon_Movies_and_TV,pop_r20,SVD_heldout,0.5833992017805394
+Amazon_Movies_and_TV,pop_r20,CE_loss,0.5477842848613664
+Amazon_Movies_and_TV,pop_r20,Sim,0.5776018542429483
+Amazon_Movies_and_TV,pop_r20,popularity,0.4800979095183052
+Amazon_Movies_and_TV,pop_r10,S_rank (corrected),0.6167364447298656
+Amazon_Movies_and_TV,pop_r10,S_rank (plain),0.6153303484573763
+Amazon_Movies_and_TV,pop_r10,S_rel (corrected),0.6392493875788745
+Amazon_Movies_and_TV,pop_r10,S_rel (plain),0.6377642162882684
+Amazon_Movies_and_TV,pop_r10,r_pop only,0.4800384169974291
+Amazon_Movies_and_TV,pop_r10,SC,0.5801923271142495
+Amazon_Movies_and_TV,pop_r10,SVD_heldout,0.5789862209302883
+Amazon_Movies_and_TV,pop_r10,CE_loss,0.560034789977969
+Amazon_Movies_and_TV,pop_r10,Sim,0.582076518554053
+Amazon_Movies_and_TV,pop_r10,popularity,0.479590367008021
+Amazon_Movies_and_TV,pop_r30,S_rank (corrected),0.5400938981323836
+Amazon_Movies_and_TV,pop_r30,S_rank (plain),0.5392793183121498
+Amazon_Movies_and_TV,pop_r30,S_rel (corrected),0.5611224351572752
+Amazon_Movies_and_TV,pop_r30,S_rel (plain),0.5603608911547648
+Amazon_Movies_and_TV,pop_r30,r_pop only,0.48575219185104646
+Amazon_Movies_and_TV,pop_r30,SC,0.5459961529588815
+Amazon_Movies_and_TV,pop_r30,SVD_heldout,0.5450900826486491
+Amazon_Movies_and_TV,pop_r30,CE_loss,0.5293766603394995
+Amazon_Movies_and_TV,pop_r30,Sim,0.5572622426005662
+Amazon_Movies_and_TV,pop_r30,popularity,0.4853844590250634
+Amazon_Movies_and_TV,uni_r20,S_rank (corrected),0.6860375942276602
+Amazon_Movies_and_TV,uni_r20,S_rank (plain),0.683776038575987
+Amazon_Movies_and_TV,uni_r20,S_rel (corrected),0.481772405862771
+Amazon_Movies_and_TV,uni_r20,S_rel (plain),0.48049519410154623
+Amazon_Movies_and_TV,uni_r20,r_pop only,0.7021032420226725
+Amazon_Movies_and_TV,uni_r20,SC,0.6694844946657621
+Amazon_Movies_and_TV,uni_r20,SVD_heldout,0.6672855596612912
+Amazon_Movies_and_TV,uni_r20,CE_loss,0.734798478054296
+Amazon_Movies_and_TV,uni_r20,Sim,0.43734547114689026
+Amazon_Movies_and_TV,uni_r20,popularity,0.7029626606936249
+BeerAdvocate,pop_r20,S_rank (corrected),0.7139177471303393
+BeerAdvocate,pop_r20,S_rank (plain),0.7060618709754225
+BeerAdvocate,pop_r20,S_rel (corrected),0.681050021343463
+BeerAdvocate,pop_r20,S_rel (plain),0.6689910786109958
+BeerAdvocate,pop_r20,r_pop only,0.5700279810023148
+BeerAdvocate,pop_r20,SC,0.6938552325121357
+BeerAdvocate,pop_r20,SVD_heldout,0.6866256614920636
+BeerAdvocate,pop_r20,CE_loss,0.6757445177353116
+BeerAdvocate,pop_r20,Sim,0.6323455175648394
+BeerAdvocate,pop_r20,popularity,0.5679383785585571
+BeerAdvocate,pop_r10,S_rank (corrected),0.7411034447847491
+BeerAdvocate,pop_r10,S_rank (plain),0.7333430026344309
+BeerAdvocate,pop_r10,S_rel (corrected),0.7024903999920271
+BeerAdvocate,pop_r10,S_rel (plain),0.691201428853397
+BeerAdvocate,pop_r10,r_pop only,0.5664047320352638
+BeerAdvocate,pop_r10,SC,0.720477770402267
+BeerAdvocate,pop_r10,SVD_heldout,0.713533617905135
+BeerAdvocate,pop_r10,CE_loss,0.6994413932416669
+BeerAdvocate,pop_r10,Sim,0.6567483356756582
+BeerAdvocate,pop_r10,popularity,0.5642200778555395
+BeerAdvocate,pop_r30,S_rank (corrected),0.6794913570935492
+BeerAdvocate,pop_r30,S_rank (plain),0.6735317702479117
+BeerAdvocate,pop_r30,S_rel (corrected),0.6491186413932669
+BeerAdvocate,pop_r30,S_rel (plain),0.6392539950610296
+BeerAdvocate,pop_r30,r_pop only,0.5720943448955863
+BeerAdvocate,pop_r30,SC,0.6610077600973102
+BeerAdvocate,pop_r30,SVD_heldout,0.6553297576674939
+BeerAdvocate,pop_r30,CE_loss,0.6484623257757061
+BeerAdvocate,pop_r30,Sim,0.6108762175337848
+BeerAdvocate,pop_r30,popularity,0.570313902828318
+BeerAdvocate,uni_r20,S_rank (corrected),0.8473515247339605
+BeerAdvocate,uni_r20,S_rank (plain),0.8276771869876005
+BeerAdvocate,uni_r20,S_rel (corrected),0.4842029806236616
+BeerAdvocate,uni_r20,S_rel (plain),0.469882480451276
+BeerAdvocate,uni_r20,r_pop only,0.8386070770205374
+BeerAdvocate,uni_r20,SC,0.8163220678963712
+BeerAdvocate,uni_r20,SVD_heldout,0.7964004755539923
+BeerAdvocate,uni_r20,CE_loss,0.7426903433646765
+BeerAdvocate,uni_r20,Sim,0.8444864974576847
+BeerAdvocate,uni_r20,popularity,0.837717199556421
+Behance,pop_r20,S_rank (corrected),0.6538127975638693
+Behance,pop_r20,S_rank (plain),0.6540769539174833
+Behance,pop_r20,S_rel (corrected),0.6488165432693181
+Behance,pop_r20,S_rel (plain),0.646934325194588
+Behance,pop_r20,r_pop only,0.5029966606402534
+Behance,pop_r20,SC,0.6397183934492338
+Behance,pop_r20,SVD_heldout,0.6408763189764223
+Behance,pop_r20,CE_loss,0.6081635433321421
+Behance,pop_r20,Sim,0.6297756305317482
+Behance,pop_r20,popularity,0.5021368336344159
+Behance,pop_r10,S_rank (corrected),0.6836740494436908
+Behance,pop_r10,S_rank (plain),0.6835058242105241
+Behance,pop_r10,S_rel (corrected),0.6785717406107159
+Behance,pop_r10,S_rel (plain),0.6763035328054259
+Behance,pop_r10,r_pop only,0.4990165197298433
+Behance,pop_r10,SC,0.6619297775005655
+Behance,pop_r10,SVD_heldout,0.6626715871767264
+Behance,pop_r10,CE_loss,0.6355894054858733
+Behance,pop_r10,Sim,0.6617984833272788
+Behance,pop_r10,popularity,0.4982219769570946
+Behance,pop_r30,S_rank (corrected),0.6174075322072656
+Behance,pop_r30,S_rank (plain),0.6182239606211829
+Behance,pop_r30,S_rel (corrected),0.6138047069315918
+Behance,pop_r30,S_rel (plain),0.6127008627811174
+Behance,pop_r30,r_pop only,0.5047059285002621
+Behance,pop_r30,SC,0.6067730969256109
+Behance,pop_r30,SVD_heldout,0.6083304304970085
+Behance,pop_r30,CE_loss,0.5735628360174576
+Behance,pop_r30,Sim,0.5981450609030459
+Behance,pop_r30,popularity,0.5040359405445074
+Behance,uni_r20,S_rank (corrected),0.7611053636173895
+Behance,uni_r20,S_rank (plain),0.7550727716005916
+Behance,uni_r20,S_rel (corrected),0.4676221253150878
+Behance,uni_r20,S_rel (plain),0.4635328933791428
+Behance,uni_r20,r_pop only,0.776600857377285
+Behance,uni_r20,SC,0.7373722732304847
+Behance,uni_r20,SVD_heldout,0.7329476405009008
+Behance,uni_r20,CE_loss,0.7164012254034515
+Behance,uni_r20,Sim,0.4086670359587187
+Behance,uni_r20,popularity,0.7771078581027041
+DianPing,pop_r20,S_rank (corrected),0.7460193660469225
+DianPing,pop_r20,S_rank (plain),0.7456941717014658
+DianPing,pop_r20,S_rel (corrected),0.7264978892218253
+DianPing,pop_r20,S_rel (plain),0.7247998664776257
+DianPing,pop_r20,r_pop only,0.46026945027043326
+DianPing,pop_r20,SC,0.7169827355060572
+DianPing,pop_r20,SVD_heldout,0.717391732306708
+DianPing,pop_r20,CE_loss,0.6402530177512806
+DianPing,pop_r20,Sim,0.603678105267728
+DianPing,pop_r20,popularity,0.45951871366716296
+DianPing,pop_r10,S_rank (corrected),0.7956209429023149
+DianPing,pop_r10,S_rank (plain),0.794059021099075
+DianPing,pop_r10,S_rel (corrected),0.7602163271200246
+DianPing,pop_r10,S_rel (plain),0.758017621211864
+DianPing,pop_r10,r_pop only,0.45516990997809803
+DianPing,pop_r10,SC,0.7572337843006938
+DianPing,pop_r10,SVD_heldout,0.7562828651489268
+DianPing,pop_r10,CE_loss,0.6903850804690523
+DianPing,pop_r10,Sim,0.6370052146505604
+DianPing,pop_r10,popularity,0.4540499709064778
+DianPing,pop_r30,S_rank (corrected),0.6858502463115774
+DianPing,pop_r30,S_rank (plain),0.6865817585868638
+DianPing,pop_r30,S_rel (corrected),0.6832208847274464
+DianPing,pop_r30,S_rel (plain),0.6821106543162953
+DianPing,pop_r30,r_pop only,0.46604345991387064
+DianPing,pop_r30,SC,0.6567266857080172
+DianPing,pop_r30,SVD_heldout,0.6582854992120053
+DianPing,pop_r30,CE_loss,0.5866716691625893
+DianPing,pop_r30,Sim,0.5764486721139485
+DianPing,pop_r30,popularity,0.4657675919063605
+DianPing,uni_r20,S_rank (corrected),0.7780221324336974
+DianPing,uni_r20,S_rank (plain),0.7763982768882545
+DianPing,uni_r20,S_rel (corrected),0.6521983151742934
+DianPing,uni_r20,S_rel (plain),0.6499171664498671
+DianPing,uni_r20,r_pop only,0.5788882275766087
+DianPing,uni_r20,SC,0.7419007644255837
+DianPing,uni_r20,SVD_heldout,0.7412124817564225
+DianPing,uni_r20,CE_loss,0.6821133970642481
+DianPing,uni_r20,Sim,0.5153318061090227
+DianPing,uni_r20,popularity,0.5801146230887947
+Food,pop_r20,S_rank (corrected),0.5580586803443124
+Food,pop_r20,S_rank (plain),0.560302584982681
+Food,pop_r20,S_rel (corrected),0.5774636699609788
+Food,pop_r20,S_rel (plain),0.5770344157634195
+Food,pop_r20,r_pop only,0.4840609009926473
+Food,pop_r20,SC,0.5579021684501738
+Food,pop_r20,SVD_heldout,0.5598946254212834
+Food,pop_r20,CE_loss,0.5505361867253715
+Food,pop_r20,Sim,0.538916260428443
+Food,pop_r20,popularity,0.4833889302630783
+Food,pop_r10,S_rank (corrected),0.5752022136855521
+Food,pop_r10,S_rank (plain),0.5772971081015597
+Food,pop_r10,S_rel (corrected),0.5927184629375648
+Food,pop_r10,S_rel (plain),0.5918330992117111
+Food,pop_r10,r_pop only,0.48385000152308305
+Food,pop_r10,SC,0.5651070086545131
+Food,pop_r10,SVD_heldout,0.5680767949997998
+Food,pop_r10,CE_loss,0.5524126241205924
+Food,pop_r10,Sim,0.541055755420931
+Food,pop_r10,popularity,0.4827963064513867
+Food,pop_r30,S_rank (corrected),0.5400376061583296
+Food,pop_r30,S_rank (plain),0.5421948805170979
+Food,pop_r30,S_rel (corrected),0.556921418989895
+Food,pop_r30,S_rel (plain),0.5567568863098414
+Food,pop_r30,r_pop only,0.4884326964683678
+Food,pop_r30,SC,0.5395199171881722
+Food,pop_r30,SVD_heldout,0.5415694316677488
+Food,pop_r30,CE_loss,0.5396361164314206
+Food,pop_r30,Sim,0.5298944643361366
+Food,pop_r30,popularity,0.48808143943454746
+Food,uni_r20,S_rank (corrected),0.6685745979724743
+Food,uni_r20,S_rank (plain),0.6632963466239918
+Food,uni_r20,S_rel (corrected),0.4680774570081082
+Food,uni_r20,S_rel (plain),0.464440093836901
+Food,uni_r20,r_pop only,0.6881721738989367
+Food,uni_r20,SC,0.6433912301539676
+Food,uni_r20,SVD_heldout,0.6396993673088185
+Food,uni_r20,CE_loss,0.6245597116261292
+Food,uni_r20,Sim,0.37488110094901955
+Food,uni_r20,popularity,0.6881495715945255
+GoodReads,pop_r20,S_rank (corrected),0.7241869617772986
+GoodReads,pop_r20,S_rank (plain),0.7256249676271301
+GoodReads,pop_r20,S_rel (corrected),0.7090324071335485
+GoodReads,pop_r20,S_rel (plain),0.7049666845363786
+GoodReads,pop_r20,r_pop only,0.5170739409496352
+GoodReads,pop_r20,SC,0.7162846886719507
+GoodReads,pop_r20,SVD_heldout,0.7151802317209385
+GoodReads,pop_r20,CE_loss,0.6708317920858078
+GoodReads,pop_r20,Sim,0.7034927029676274
+GoodReads,pop_r20,popularity,0.5162716160070644
+GoodReads,pop_r10,S_rank (corrected),0.7503323994576898
+GoodReads,pop_r10,S_rank (plain),0.7508506216175201
+GoodReads,pop_r10,S_rel (corrected),0.7286252972746385
+GoodReads,pop_r10,S_rel (plain),0.7242140142454553
+GoodReads,pop_r10,r_pop only,0.5119860584156176
+GoodReads,pop_r10,SC,0.7419050967605576
+GoodReads,pop_r10,SVD_heldout,0.7402970505927825
+GoodReads,pop_r10,CE_loss,0.6956147971675761
+GoodReads,pop_r10,Sim,0.7431496701389124
+GoodReads,pop_r10,popularity,0.5110587071447256
+GoodReads,pop_r30,S_rank (corrected),0.6939716470980112
+GoodReads,pop_r30,S_rank (plain),0.6956995328103249
+GoodReads,pop_r30,S_rel (corrected),0.6856197925540037
+GoodReads,pop_r30,S_rel (plain),0.6813227850026573
+GoodReads,pop_r30,r_pop only,0.5200412558750518
+GoodReads,pop_r30,SC,0.6868207631740276
+GoodReads,pop_r30,SVD_heldout,0.6861423755783854
+GoodReads,pop_r30,CE_loss,0.6453230547806983
+GoodReads,pop_r30,Sim,0.6602519323120571
+GoodReads,pop_r30,popularity,0.5194409829219833
+GoodReads,uni_r20,S_rank (corrected),0.8221942881868785
+GoodReads,uni_r20,S_rank (plain),0.8155563146998188
+GoodReads,uni_r20,S_rel (corrected),0.5551022500156659
+GoodReads,uni_r20,S_rel (plain),0.5493187653680373
+GoodReads,uni_r20,r_pop only,0.7351960979913809
+GoodReads,uni_r20,SC,0.8059626021852699
+GoodReads,uni_r20,SVD_heldout,0.7970177620716159
+GoodReads,uni_r20,CE_loss,0.7125935765869635
+GoodReads,uni_r20,Sim,0.5613697697728054
+GoodReads,uni_r20,popularity,0.7352011058387184
+RateBeer,pop_r20,S_rank (corrected),0.734275772936503
+RateBeer,pop_r20,S_rank (plain),0.7160828280316073
+RateBeer,pop_r20,S_rel (corrected),0.6783414196656458
+RateBeer,pop_r20,S_rel (plain),0.6555760172829227
+RateBeer,pop_r20,r_pop only,0.5949063295303262
+RateBeer,pop_r20,SC,0.7193693639982316
+RateBeer,pop_r20,SVD_heldout,0.7005045369291654
+RateBeer,pop_r20,CE_loss,0.6790123371850647
+RateBeer,pop_r20,Sim,0.6783986702522729
+RateBeer,pop_r20,popularity,0.5917208989212221
+RateBeer,pop_r10,S_rank (corrected),0.7652058993005116
+RateBeer,pop_r10,S_rank (plain),0.7447231193810546
+RateBeer,pop_r10,S_rel (corrected),0.7026551664553302
+RateBeer,pop_r10,S_rel (plain),0.6788975999528039
+RateBeer,pop_r10,r_pop only,0.5905948104175597
+RateBeer,pop_r10,SC,0.7493768715630008
+RateBeer,pop_r10,SVD_heldout,0.7290576225235286
+RateBeer,pop_r10,CE_loss,0.6991600243760545
+RateBeer,pop_r10,Sim,0.7086559396998937
+RateBeer,pop_r10,popularity,0.5870703674829341
+RateBeer,pop_r30,S_rank (corrected),0.6987142436614147
+RateBeer,pop_r30,S_rank (plain),0.6830581972980891
+RateBeer,pop_r30,S_rel (corrected),0.6461195943851391
+RateBeer,pop_r30,S_rel (plain),0.625939250799774
+RateBeer,pop_r30,r_pop only,0.5990419718000126
+RateBeer,pop_r30,SC,0.6833476690031871
+RateBeer,pop_r30,SVD_heldout,0.666401486492636
+RateBeer,pop_r30,CE_loss,0.6548062834847651
+RateBeer,pop_r30,Sim,0.6497478640517256
+RateBeer,pop_r30,popularity,0.5962591062269085
+RateBeer,uni_r20,S_rank (corrected),0.8505357776055559
+RateBeer,uni_r20,S_rank (plain),0.8166717223438558
+RateBeer,uni_r20,S_rel (corrected),0.5100645148964416
+RateBeer,uni_r20,S_rel (plain),0.48479852240466215
+RateBeer,uni_r20,r_pop only,0.8178893524884163
+RateBeer,uni_r20,SC,0.82440327253042
+RateBeer,uni_r20,SVD_heldout,0.7871609727717659
+RateBeer,uni_r20,CE_loss,0.7172266222245686
+RateBeer,uni_r20,Sim,0.8522774338808525
+RateBeer,uni_r20,popularity,0.816943350188036
+RentTheRunway,pop_r20,S_rank (corrected),0.5450990351573057
+RentTheRunway,pop_r20,S_rank (plain),0.544998522525552
+RentTheRunway,pop_r20,S_rel (corrected),0.5542519847402899
+RentTheRunway,pop_r20,S_rel (plain),0.5540433046177714
+RentTheRunway,pop_r20,r_pop only,0.47901028415576136
+RentTheRunway,pop_r20,SC,0.551028584271898
+RentTheRunway,pop_r20,SVD_heldout,0.5504792831437717
+RentTheRunway,pop_r20,CE_loss,0.4979924106781366
+RentTheRunway,pop_r20,Sim,0.5439413749416266
+RentTheRunway,pop_r20,popularity,0.4780883907089955
+RentTheRunway,pop_r10,S_rank (corrected),0.5555677280891185
+RentTheRunway,pop_r10,S_rank (plain),0.5554491172487683
+RentTheRunway,pop_r10,S_rel (corrected),0.5724396716563735
+RentTheRunway,pop_r10,S_rel (plain),0.5721015639518837
+RentTheRunway,pop_r10,r_pop only,0.4708354569031753
+RentTheRunway,pop_r10,SC,0.5304566608155332
+RentTheRunway,pop_r10,SVD_heldout,0.5310689679625528
+RentTheRunway,pop_r10,CE_loss,0.4898581493487285
+RentTheRunway,pop_r10,Sim,0.5191973199073372
+RentTheRunway,pop_r10,popularity,0.4711718666868783
+RentTheRunway,pop_r30,S_rank (corrected),0.5328070543110521
+RentTheRunway,pop_r30,S_rank (plain),0.5330180406544471
+RentTheRunway,pop_r30,S_rel (corrected),0.5415375122350949
+RentTheRunway,pop_r30,S_rel (plain),0.5414980766069731
+RentTheRunway,pop_r30,r_pop only,0.48223070797629797
+RentTheRunway,pop_r30,SC,0.5350372136096024
+RentTheRunway,pop_r30,SVD_heldout,0.5351706250438717
+RentTheRunway,pop_r30,CE_loss,0.49805834111457503
+RentTheRunway,pop_r30,Sim,0.5300131735542923
+RentTheRunway,pop_r30,popularity,0.4818606008741115
+RentTheRunway,uni_r20,S_rank (corrected),0.5668526597128272
+RentTheRunway,uni_r20,S_rank (plain),0.5655504526500117
+RentTheRunway,uni_r20,S_rel (corrected),0.42072756552050916
+RentTheRunway,uni_r20,S_rel (plain),0.4200194592871037
+RentTheRunway,uni_r20,r_pop only,0.6537676592108994
+RentTheRunway,uni_r20,SC,0.5741522957135933
+RentTheRunway,uni_r20,SVD_heldout,0.5726287476803178
+RentTheRunway,uni_r20,CE_loss,0.6413038328970969
+RentTheRunway,uni_r20,Sim,0.43270278073932555
+RentTheRunway,uni_r20,popularity,0.6554009808110189
+Twitch-100k,pop_r20,S_rank (corrected),0.7951392401144413
+Twitch-100k,pop_r20,S_rank (plain),0.7944206733971154
+Twitch-100k,pop_r20,S_rel (corrected),0.757030559635188
+Twitch-100k,pop_r20,S_rel (plain),0.7554830003380103
+Twitch-100k,pop_r20,r_pop only,0.4883070193663848
+Twitch-100k,pop_r20,SC,0.7745701436497541
+Twitch-100k,pop_r20,SVD_heldout,0.7740297100772031
+Twitch-100k,pop_r20,CE_loss,0.7398495637756934
+Twitch-100k,pop_r20,Sim,0.6612169096230013
+Twitch-100k,pop_r20,popularity,0.4879855050378204
+Twitch-100k,pop_r10,S_rank (corrected),0.8280936307509305
+Twitch-100k,pop_r10,S_rank (plain),0.8270820863686691
+Twitch-100k,pop_r10,S_rel (corrected),0.7808069324974284
+Twitch-100k,pop_r10,S_rel (plain),0.7792680741837434
+Twitch-100k,pop_r10,r_pop only,0.48505417106810284
+Twitch-100k,pop_r10,SC,0.802622381303838
+Twitch-100k,pop_r10,SVD_heldout,0.8015796668594257
+Twitch-100k,pop_r10,CE_loss,0.7856418562262979
+Twitch-100k,pop_r10,Sim,0.7081444411219855
+Twitch-100k,pop_r10,popularity,0.48454636011888164
+Twitch-100k,pop_r30,S_rank (corrected),0.7450802111952507
+Twitch-100k,pop_r30,S_rank (plain),0.7450942059950323
+Twitch-100k,pop_r30,S_rel (corrected),0.7253968817064034
+Twitch-100k,pop_r30,S_rel (plain),0.723992355536007
+Twitch-100k,pop_r30,r_pop only,0.48913416268739185
+Twitch-100k,pop_r30,SC,0.7246408275293104
+Twitch-100k,pop_r30,SVD_heldout,0.7248067278441055
+Twitch-100k,pop_r30,CE_loss,0.6874448340368314
+Twitch-100k,pop_r30,Sim,0.6181763275670216
+Twitch-100k,pop_r30,popularity,0.48890512918293205
+Twitch-100k,uni_r20,S_rank (corrected),0.8539464514043914
+Twitch-100k,uni_r20,S_rank (plain),0.8516678783544263
+Twitch-100k,uni_r20,S_rel (corrected),0.5978180328285234
+Twitch-100k,uni_r20,S_rel (plain),0.5960218309803599
+Twitch-100k,uni_r20,r_pop only,0.7163136007322466
+Twitch-100k,uni_r20,SC,0.8337610348224853
+Twitch-100k,uni_r20,SVD_heldout,0.8316165118770584
+Twitch-100k,uni_r20,CE_loss,0.8252205257439855
+Twitch-100k,uni_r20,Sim,0.499436362154742
+Twitch-100k,uni_r20,popularity,0.7175596468123802
+anime,pop_r20,S_rank (corrected),0.7593001852737731
+anime,pop_r20,S_rank (plain),0.755008374742604
+anime,pop_r20,S_rel (corrected),0.71983648946521
+anime,pop_r20,S_rel (plain),0.7139184295390519
+anime,pop_r20,r_pop only,0.5638355446960182
+anime,pop_r20,SC,0.7442952443234114
+anime,pop_r20,SVD_heldout,0.7410673013939441
+anime,pop_r20,CE_loss,0.7139143897390372
+anime,pop_r20,Sim,0.6399102067392242
+anime,pop_r20,popularity,0.5629221342998176
+anime,pop_r10,S_rank (corrected),0.792057644694079
+anime,pop_r10,S_rank (plain),0.7885244998065335
+anime,pop_r10,S_rel (corrected),0.7445945168615452
+anime,pop_r10,S_rel (plain),0.7403054490510937
+anime,pop_r10,r_pop only,0.56212056657888
+anime,pop_r10,SC,0.7774203220266396
+anime,pop_r10,SVD_heldout,0.7747109661589413
+anime,pop_r10,CE_loss,0.7483148584019994
+anime,pop_r10,Sim,0.6704454869928427
+anime,pop_r10,popularity,0.561298129002853
+anime,pop_r30,S_rank (corrected),0.7239653909516112
+anime,pop_r30,S_rank (plain),0.719621528345513
+anime,pop_r30,S_rel (corrected),0.6902018614773051
+anime,pop_r30,S_rel (plain),0.6834683957792274
+anime,pop_r30,r_pop only,0.5653265769177999
+anime,pop_r30,SC,0.7071692154355812
+anime,pop_r30,SVD_heldout,0.7045086168976618
+anime,pop_r30,CE_loss,0.6804337484175494
+anime,pop_r30,Sim,0.6140633043580231
+anime,pop_r30,popularity,0.5646073365189755
+anime,uni_r20,S_rank (corrected),0.8733128440909278
+anime,uni_r20,S_rank (plain),0.865428236580272
+anime,uni_r20,S_rel (corrected),0.49050621657472604
+anime,uni_r20,S_rel (plain),0.48392322039246455
+anime,uni_r20,r_pop only,0.8497341683561055
+anime,uni_r20,SC,0.8611356162065816
+anime,uni_r20,SVD_heldout,0.8535334925048352
+anime,uni_r20,CE_loss,0.7858129301149628
+anime,uni_r20,Sim,0.870007591656721
+anime,uni_r20,popularity,0.8489287743033257
+book-crossing,pop_r20,S_rank (corrected),0.59859958984531
+book-crossing,pop_r20,S_rank (plain),0.5990919034050906
+book-crossing,pop_r20,S_rel (corrected),0.6066213240084033
+book-crossing,pop_r20,S_rel (plain),0.6042391932997814
+book-crossing,pop_r20,r_pop only,0.49412604023454354
+book-crossing,pop_r20,SC,0.5874169224891659
+book-crossing,pop_r20,SVD_heldout,0.588547632694387
+book-crossing,pop_r20,CE_loss,0.5791429431592141
+book-crossing,pop_r20,Sim,0.5630195547678621
+book-crossing,pop_r20,popularity,0.49361368539619277
+book-crossing,pop_r10,S_rank (corrected),0.620754910269304
+book-crossing,pop_r10,S_rank (plain),0.6204603178184773
+book-crossing,pop_r10,S_rel (corrected),0.6319303616756671
+book-crossing,pop_r10,S_rel (plain),0.6283416194273261
+book-crossing,pop_r10,r_pop only,0.4903912531069899
+book-crossing,pop_r10,SC,0.6012460615416891
+book-crossing,pop_r10,SVD_heldout,0.6023365959045323
+book-crossing,pop_r10,CE_loss,0.5885285081347144
+book-crossing,pop_r10,Sim,0.5827048877829646
+book-crossing,pop_r10,popularity,0.48988128629010974
+book-crossing,pop_r30,S_rank (corrected),0.5760886409319523
+book-crossing,pop_r30,S_rank (plain),0.5770694811578511
+book-crossing,pop_r30,S_rel (corrected),0.5836315017181114
+book-crossing,pop_r30,S_rel (plain),0.5818936794839166
+book-crossing,pop_r30,r_pop only,0.4986876636483532
+book-crossing,pop_r30,SC,0.5673437968391196
+book-crossing,pop_r30,SVD_heldout,0.569065433625694
+book-crossing,pop_r30,CE_loss,0.5587418587180392
+book-crossing,pop_r30,Sim,0.5424206076487182
+book-crossing,pop_r30,popularity,0.498349884199192
+book-crossing,uni_r20,S_rank (corrected),0.7003286701036855
+book-crossing,uni_r20,S_rank (plain),0.6927846161639155
+book-crossing,uni_r20,S_rel (corrected),0.4825884736828948
+book-crossing,uni_r20,S_rel (plain),0.4777723310730409
+book-crossing,uni_r20,r_pop only,0.7029242932635658
+book-crossing,uni_r20,SC,0.6665350286447237
+book-crossing,uni_r20,SVD_heldout,0.6612496761312119
+book-crossing,uni_r20,CE_loss,0.6313783069109014
+book-crossing,uni_r20,Sim,0.39103313421459207
+book-crossing,uni_r20,popularity,0.7032736782678933
+lastfm,pop_r20,S_rank (corrected),0.7435448920441379
+lastfm,pop_r20,S_rank (plain),0.7315484092117419
+lastfm,pop_r20,S_rel (corrected),0.7072450009719333
+lastfm,pop_r20,S_rel (plain),0.696035422132397
+lastfm,pop_r20,r_pop only,0.5196000310449794
+lastfm,pop_r20,SC,0.7342183842914715
+lastfm,pop_r20,SVD_heldout,0.7212860146659553
+lastfm,pop_r20,CE_loss,0.7061937585665042
+lastfm,pop_r20,Sim,0.8140750792816702
+lastfm,pop_r20,popularity,0.5183195862751491
+lastfm,pop_r10,S_rank (corrected),0.7815148232814629
+lastfm,pop_r10,S_rank (plain),0.7699741252713279
+lastfm,pop_r10,S_rel (corrected),0.7379983273796217
+lastfm,pop_r10,S_rel (plain),0.7271629886498578
+lastfm,pop_r10,r_pop only,0.5167119332868961
+lastfm,pop_r10,SC,0.7705037240893944
+lastfm,pop_r10,SVD_heldout,0.7585903963098073
+lastfm,pop_r10,CE_loss,0.7489482826592989
+lastfm,pop_r10,Sim,0.8451183020678811
+lastfm,pop_r10,popularity,0.5151172838746535
+lastfm,pop_r30,S_rank (corrected),0.7015601704718858
+lastfm,pop_r30,S_rank (plain),0.6908705315768839
+lastfm,pop_r30,S_rel (corrected),0.675007475077081
+lastfm,pop_r30,S_rel (plain),0.6647585655928319
+lastfm,pop_r30,r_pop only,0.5185102698853605
+lastfm,pop_r30,SC,0.6937234268984526
+lastfm,pop_r30,SVD_heldout,0.682609316358974
+lastfm,pop_r30,CE_loss,0.6677461764758483
+lastfm,pop_r30,Sim,0.7617396808720756
+lastfm,pop_r30,popularity,0.5173423171303908
+lastfm,uni_r20,S_rank (corrected),0.8225483482400722
+lastfm,uni_r20,S_rank (plain),0.806391979301932
+lastfm,uni_r20,S_rel (corrected),0.5101190663616252
+lastfm,uni_r20,S_rel (plain),0.500110437377751
+lastfm,uni_r20,r_pop only,0.7846780540443481
+lastfm,uni_r20,SC,0.8198764807680731
+lastfm,uni_r20,SVD_heldout,0.8032228250728427
+lastfm,uni_r20,CE_loss,0.7847502934345078
+lastfm,uni_r20,Sim,0.7868825385277981
+lastfm,uni_r20,popularity,0.7853962164593684
+ml-1m,pop_r20,S_rank (corrected),0.7810731322881701
+ml-1m,pop_r20,S_rank (plain),0.7754243247711208
+ml-1m,pop_r20,S_rel (corrected),0.7157220498168607
+ml-1m,pop_r20,S_rel (plain),0.7083519940410532
+ml-1m,pop_r20,r_pop only,0.5869082335885479
+ml-1m,pop_r20,SC,0.7634044426095862
+ml-1m,pop_r20,SVD_heldout,0.7592727769247303
+ml-1m,pop_r20,CE_loss,0.7239048936732435
+ml-1m,pop_r20,Sim,0.63001401183583
+ml-1m,pop_r20,popularity,0.5850729794746391
+ml-1m,pop_r10,S_rank (corrected),0.8100900664684902
+ml-1m,pop_r10,S_rank (plain),0.805838560433568
+ml-1m,pop_r10,S_rel (corrected),0.742832022103367
+ml-1m,pop_r10,S_rel (plain),0.7378119834429643
+ml-1m,pop_r10,r_pop only,0.5803617351760886
+ml-1m,pop_r10,SC,0.7939836542146115
+ml-1m,pop_r10,SVD_heldout,0.7908346061445806
+ml-1m,pop_r10,CE_loss,0.7553899077409785
+ml-1m,pop_r10,Sim,0.6462616234039862
+ml-1m,pop_r10,popularity,0.5782836747458326
+ml-1m,pop_r30,S_rank (corrected),0.7435837500034933
+ml-1m,pop_r30,S_rank (plain),0.7372150308559395
+ml-1m,pop_r30,S_rel (corrected),0.685042452419538
+ml-1m,pop_r30,S_rel (plain),0.6762020183124489
+ml-1m,pop_r30,r_pop only,0.5887607673750506
+ml-1m,pop_r30,SC,0.7243393078156463
+ml-1m,pop_r30,SVD_heldout,0.7199139060691447
+ml-1m,pop_r30,CE_loss,0.6918507808473224
+ml-1m,pop_r30,Sim,0.6137810038421584
+ml-1m,pop_r30,popularity,0.5871527046162937
+ml-1m,uni_r20,S_rank (corrected),0.8732252151030006
+ml-1m,uni_r20,S_rank (plain),0.8644916874215904
+ml-1m,uni_r20,S_rel (corrected),0.50673825300645
+ml-1m,uni_r20,S_rel (plain),0.4981372986370814
+ml-1m,uni_r20,r_pop only,0.8346531446646707
+ml-1m,uni_r20,SC,0.8577866661371658
+ml-1m,uni_r20,SVD_heldout,0.8497102616564431
+ml-1m,uni_r20,CE_loss,0.7883312676419334
+ml-1m,uni_r20,Sim,0.8477542452190506
+ml-1m,uni_r20,popularity,0.8332156797623731
+netflix,pop_r20,S_rank (corrected),0.7335168113820169
+netflix,pop_r20,S_rank (plain),0.7278334349054107
+netflix,pop_r20,S_rel (corrected),0.6818895016779487
+netflix,pop_r20,S_rel (plain),0.6729851900458488
+netflix,pop_r20,r_pop only,0.6016084299405181
+netflix,pop_r20,SC,0.7230343111562014
+netflix,pop_r20,SVD_heldout,0.7172178489540686
+netflix,pop_r20,CE_loss,0.6880933865361998
+netflix,pop_r20,Sim,0.6231707501929851
+netflix,pop_r20,popularity,0.5978501753056152
+netflix,pop_r10,S_rank (corrected),0.7596491607612503
+netflix,pop_r10,S_rank (plain),0.7544669262157588
+netflix,pop_r10,S_rel (corrected),0.7092066271263429
+netflix,pop_r10,S_rel (plain),0.7018198416210516
+netflix,pop_r10,r_pop only,0.5952611252054785
+netflix,pop_r10,SC,0.7492820400890837
+netflix,pop_r10,SVD_heldout,0.744332774395861
+netflix,pop_r10,CE_loss,0.7131263011505338
+netflix,pop_r10,Sim,0.6316634886072678
+netflix,pop_r10,popularity,0.5910181250581537
+netflix,pop_r30,S_rank (corrected),0.7015741854840054
+netflix,pop_r30,S_rank (plain),0.6964754132832421
+netflix,pop_r30,S_rel (corrected),0.650204646563569
+netflix,pop_r30,S_rel (plain),0.641732867278539
+netflix,pop_r30,r_pop only,0.605056639184187
+netflix,pop_r30,SC,0.6911106852255822
+netflix,pop_r30,SVD_heldout,0.6859082477150937
+netflix,pop_r30,CE_loss,0.6576046885694222
+netflix,pop_r30,Sim,0.6138740849503215
+netflix,pop_r30,popularity,0.6016107947760928
+netflix,uni_r20,S_rank (corrected),0.8677366248377106
+netflix,uni_r20,S_rank (plain),0.8532100772521
+netflix,uni_r20,S_rel (corrected),0.46679505553337247
+netflix,uni_r20,S_rel (plain),0.4547661165721895
+netflix,uni_r20,r_pop only,0.8700297157844377
+netflix,uni_r20,SC,0.8547036534380317
+netflix,uni_r20,SVD_heldout,0.8386850422710357
+netflix,uni_r20,CE_loss,0.7699914826429773
+netflix,uni_r20,Sim,0.8641237406186892
+netflix,uni_r20,popularity,0.868565773736607
+pinterest,pop_r20,S_rank (corrected),0.8699446907475523
+pinterest,pop_r20,S_rank (plain),0.8671043545668107
+pinterest,pop_r20,S_rel (corrected),0.7955525278574114
+pinterest,pop_r20,S_rel (plain),0.7936721402320168
+pinterest,pop_r20,r_pop only,0.49351331080820904
+pinterest,pop_r20,SC,0.8624356969396755
+pinterest,pop_r20,SVD_heldout,0.8591707178789293
+pinterest,pop_r20,CE_loss,0.7836704953273248
+pinterest,pop_r20,Sim,0.8118793275513154
+pinterest,pop_r20,popularity,0.4936054877064009
+pinterest,pop_r10,S_rank (corrected),0.8860978790156315
+pinterest,pop_r10,S_rank (plain),0.8835271886403573
+pinterest,pop_r10,S_rel (corrected),0.8033365381515213
+pinterest,pop_r10,S_rel (plain),0.801545502048248
+pinterest,pop_r10,r_pop only,0.494603252627416
+pinterest,pop_r10,SC,0.8835368717732048
+pinterest,pop_r10,SVD_heldout,0.8806039604148765
+pinterest,pop_r10,CE_loss,0.8182333235623005
+pinterest,pop_r10,Sim,0.8491786390452947
+pinterest,pop_r10,popularity,0.4945318267969522
+pinterest,pop_r30,S_rank (corrected),0.8337022712500151
+pinterest,pop_r30,S_rank (plain),0.8304025774530577
+pinterest,pop_r30,S_rel (corrected),0.7755634770790519
+pinterest,pop_r30,S_rel (plain),0.7731780039121228
+pinterest,pop_r30,r_pop only,0.4960600233584639
+pinterest,pop_r30,SC,0.8239918787930695
+pinterest,pop_r30,SVD_heldout,0.8202241247235921
+pinterest,pop_r30,CE_loss,0.7412562099773089
+pinterest,pop_r30,Sim,0.7525159625753
+pinterest,pop_r30,popularity,0.4958759896654118
+pinterest,uni_r20,S_rank (corrected),0.9026886060715074
+pinterest,uni_r20,S_rank (plain),0.8998423425051105
+pinterest,uni_r20,S_rel (corrected),0.6555914298613041
+pinterest,uni_r20,S_rel (plain),0.6544824701099873
+pinterest,uni_r20,r_pop only,0.6909877574309549
+pinterest,uni_r20,SC,0.9008438187181946
+pinterest,uni_r20,SVD_heldout,0.8977031774846975
+pinterest,uni_r20,CE_loss,0.82803560080583
+pinterest,uni_r20,Sim,0.7333033825125665
+pinterest,uni_r20,popularity,0.6917226667083959
+steam,pop_r20,S_rank (corrected),0.5050651844723831
+steam,pop_r20,S_rank (plain),0.4969429373367469
+steam,pop_r20,S_rel (corrected),0.49632559324987097
+steam,pop_r20,S_rel (plain),0.49135492939505165
+steam,pop_r20,r_pop only,0.5233091646514282
+steam,pop_r20,SC,0.5153715077142649
+steam,pop_r20,SVD_heldout,0.5059418000408401
+steam,pop_r20,CE_loss,0.513171739994497
+steam,pop_r20,Sim,0.5252825774876588
+steam,pop_r20,popularity,0.52288228534342
+steam,pop_r10,S_rank (corrected),0.49856442601389095
+steam,pop_r10,S_rank (plain),0.49197205482128187
+steam,pop_r10,S_rel (corrected),0.4906299498134551
+steam,pop_r10,S_rel (plain),0.4868511686806599
+steam,pop_r10,r_pop only,0.5247349534293623
+steam,pop_r10,SC,0.46994191003614866
+steam,pop_r10,SVD_heldout,0.4668006282300746
+steam,pop_r10,CE_loss,0.52129143042469
+steam,pop_r10,Sim,0.5207924354623813
+steam,pop_r10,popularity,0.5257343858701468
+steam,pop_r30,S_rank (corrected),0.5006087426877253
+steam,pop_r30,S_rank (plain),0.49326301754223
+steam,pop_r30,S_rel (corrected),0.4922192696798911
+steam,pop_r30,S_rel (plain),0.48794856347355564
+steam,pop_r30,r_pop only,0.5233440505149594
+steam,pop_r30,SC,0.5031018145661496
+steam,pop_r30,SVD_heldout,0.49550042755808127
+steam,pop_r30,CE_loss,0.5147817483696048
+steam,pop_r30,Sim,0.5232191233853973
+steam,pop_r30,popularity,0.5231824396510639
+steam,uni_r20,S_rank (corrected),0.6774058734743224
+steam,uni_r20,S_rank (plain),0.6448065180603015
+steam,uni_r20,S_rel (corrected),0.3184328988447457
+steam,uni_r20,S_rel (plain),0.3043282219484278
+steam,uni_r20,r_pop only,0.8720321197780697
+steam,uni_r20,SC,0.6382526734612604
+steam,uni_r20,SVD_heldout,0.6067291635221534
+steam,uni_r20,CE_loss,0.7072922237993997
+steam,uni_r20,Sim,0.6312274419947526
+steam,uni_r20,popularity,0.8724574690234306
+yahoo-music,pop_r20,S_rank (corrected),0.7517888161568579
+yahoo-music,pop_r20,S_rank (plain),0.7455929125623069
+yahoo-music,pop_r20,S_rel (corrected),0.7080261297526192
+yahoo-music,pop_r20,S_rel (plain),0.7011580081157249
+yahoo-music,pop_r20,r_pop only,0.5848543434981918
+yahoo-music,pop_r20,SC,0.7418399215490279
+yahoo-music,pop_r20,SVD_heldout,0.736459150056038
+yahoo-music,pop_r20,CE_loss,0.7089394573663802
+yahoo-music,pop_r20,Sim,0.6679989674100618
+yahoo-music,pop_r20,popularity,0.5841980337702679
+yahoo-music,pop_r10,S_rank (corrected),0.7794415444590879
+yahoo-music,pop_r10,S_rank (plain),0.7732953226125984
+yahoo-music,pop_r10,S_rel (corrected),0.7329375316756745
+yahoo-music,pop_r10,S_rel (plain),0.7268302309721131
+yahoo-music,pop_r10,r_pop only,0.5777861181279615
+yahoo-music,pop_r10,SC,0.7708057583738809
+yahoo-music,pop_r10,SVD_heldout,0.7651260136943612
+yahoo-music,pop_r10,CE_loss,0.7416279192829025
+yahoo-music,pop_r10,Sim,0.6980551652546543
+yahoo-music,pop_r10,popularity,0.5770642585313376
+yahoo-music,pop_r30,S_rank (corrected),0.7148026307291953
+yahoo-music,pop_r30,S_rank (plain),0.7087859307001985
+yahoo-music,pop_r30,S_rel (corrected),0.6773979794689371
+yahoo-music,pop_r30,S_rel (plain),0.6703257100481741
+yahoo-music,pop_r30,r_pop only,0.5848378316283275
+yahoo-music,pop_r30,SC,0.701833862893644
+yahoo-music,pop_r30,SVD_heldout,0.6971276966287024
+yahoo-music,pop_r30,CE_loss,0.6776330780341271
+yahoo-music,pop_r30,Sim,0.6402438834763429
+yahoo-music,pop_r30,popularity,0.5844718203266022
+yahoo-music,uni_r20,S_rank (corrected),0.8761560253362473
+yahoo-music,uni_r20,S_rank (plain),0.865137203574745
+yahoo-music,uni_r20,S_rel (corrected),0.46412719056524626
+yahoo-music,uni_r20,S_rel (plain),0.45630139638185374
+yahoo-music,uni_r20,r_pop only,0.8896015233762337
+yahoo-music,uni_r20,SC,0.8760172534368587
+yahoo-music,uni_r20,SVD_heldout,0.8646156674330908
+yahoo-music,uni_r20,CE_loss,0.8105971910137668
+yahoo-music,uni_r20,Sim,0.9089853123202771
+yahoo-music,uni_r20,popularity,0.8885942706213004
+yelp2022,pop_r20,S_rank (corrected),0.8111798378528114
+yelp2022,pop_r20,S_rank (plain),0.8086965385339685
+yelp2022,pop_r20,S_rel (corrected),0.7628316361795116
+yelp2022,pop_r20,S_rel (plain),0.7600539975559624
+yelp2022,pop_r20,r_pop only,0.4840757141964936
+yelp2022,pop_r20,SC,0.7831303067268658
+yelp2022,pop_r20,SVD_heldout,0.7811293258605718
+yelp2022,pop_r20,CE_loss,0.7082764720609658
+yelp2022,pop_r20,Sim,0.6314658117338285
+yelp2022,pop_r20,popularity,0.4837480416175284
+yelp2022,pop_r10,S_rank (corrected),0.8490328309723087
+yelp2022,pop_r10,S_rank (plain),0.8459740565963778
+yelp2022,pop_r10,S_rel (corrected),0.7850951169679742
+yelp2022,pop_r10,S_rel (plain),0.7820892061599909
+yelp2022,pop_r10,r_pop only,0.48455075145417575
+yelp2022,pop_r10,SC,0.8089098279454012
+yelp2022,pop_r10,SVD_heldout,0.8063963470250162
+yelp2022,pop_r10,CE_loss,0.7472278382228807
+yelp2022,pop_r10,Sim,0.677177216160171
+yelp2022,pop_r10,popularity,0.48428077967528027
+yelp2022,pop_r30,S_rank (corrected),0.7691999602069923
+yelp2022,pop_r30,S_rank (plain),0.7678357710494824
+yelp2022,pop_r30,S_rel (corrected),0.7333752845615876
+yelp2022,pop_r30,S_rel (plain),0.7309691793412461
+yelp2022,pop_r30,r_pop only,0.4873485984620266
+yelp2022,pop_r30,SC,0.7390904088303039
+yelp2022,pop_r30,SVD_heldout,0.7385677192819117
+yelp2022,pop_r30,CE_loss,0.6565373122993405
+yelp2022,pop_r30,Sim,0.5913807607517807
+yelp2022,pop_r30,popularity,0.4871042548856949
+yelp2022,uni_r20,S_rank (corrected),0.8546973515142808
+yelp2022,uni_r20,S_rank (plain),0.8506421162882367
+yelp2022,uni_r20,S_rel (corrected),0.6093547914823239
+yelp2022,uni_r20,S_rel (plain),0.606145382120639
+yelp2022,uni_r20,r_pop only,0.6968406460253578
+yelp2022,uni_r20,SC,0.8283494115915255
+yelp2022,uni_r20,SVD_heldout,0.8249073474305194
+yelp2022,uni_r20,CE_loss,0.8023738963879119
+yelp2022,uni_r20,Sim,0.47764809613161485
+yelp2022,uni_r20,popularity,0.6977343260003573

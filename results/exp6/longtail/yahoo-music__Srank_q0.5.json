@@ -1,0 +1,1 @@
+{"dataset": "yahoo-music", "rule": "Srank", "q": 0.5, "ndcg_all": 0.27579342557964415, "ndcg_longtail": 0.006582127844666332, "users_longtail": 2268, "device": "gpu"}

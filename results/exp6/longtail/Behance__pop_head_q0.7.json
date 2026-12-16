@@ -1,0 +1,1 @@
+{"dataset": "Behance", "rule": "pop_head", "q": 0.7, "ndcg_all": 0.01606155386335839, "ndcg_longtail": 0.003276323935422966, "users_longtail": 8831, "device": "gpu"}

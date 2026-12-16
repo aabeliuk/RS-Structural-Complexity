@@ -1,0 +1,1 @@
+{"dataset": "pinterest", "rule": "Srank", "q": 0.5, "ndcg_all": 0.05427082937698296, "ndcg_longtail": 0.022725069334599564, "users_longtail": 14095, "device": "gpu"}
