@@ -137,3 +137,19 @@ The queue launched on 2026-12-16 also contains cells outside this grid (SVDho_lo
 Srel, comb, Srank, pop_tail at 10/30/90%). Cells already run are kept and reported separately, outside every table that
 compares with the 20 main; the remaining ones are moved to the end of the queue. No hole on the main datasets is
 filled.
+
+## Amendment 2 (2026-12-16 16:20 -03, decision of the study owner)
+- Selection grid: the 200 out-of-grid cells listed in amendment 1 are dropped (none had been run). The grid on the
+  added datasets is exactly the main grid: SC_low, SC_high, Temporal (the 8 added datasets with timestamps), Random
+  (seeds 0-2) at 10/30/50/70/90%; SVDho_low, Sim, pop_head, CE_low at 50/70/90%; Srel, comb, Srank, pop_tail at 50/70%.
+  Total: 510 EASE selection runs, 50 removal runs, 20 LightGCN runs.
+- H12 (stated before any H12 value on the added datasets was computed): as pre-specified, delta-gain uses the best
+  model on validation NDCG@10 among the 15-model main library on the 400k side and among the 9 models of
+  exp1_relative.BEST_SET (BPR, CDAE, DMF, ItemKNN, LightGCN, MultiDAE, NeuMF, RecVAE, SGL) on the 100k side; the
+  added datasets follow this unchanged. Exploratory sensitivity analysis, from stored runs: the 400k side restricted
+  to the same 9 models (best on validation among them). Reported for 20, 10 and 30, side by side: Spearman(delta
+  metric, delta gain) 15-vs-9 and 9-vs-9; how often EASE is the selected model on the 400k side; the mean change in
+  the 400k gain when EASE and the other 5 models outside the 9 (SpectralCF, NGCF, SimpleX, MultiVAE, NCEPLRec) are
+  removed. The direction test (metric(400k) > metric(100k), sign test) on 20, 10 and 30. H12 as pre-specified stands.
+- Final noise table: H3 (mean AUC of SC) and AUC(S_rank corrected) - AUC(SC) per noise setting and averaged, for 20,
+  10 and 30, with the datasets where the difference is negative in any setting.

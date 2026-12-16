@@ -47,7 +47,7 @@ def jobs():
         rest += B([r for r in RULES if in_grid(r, q)], q)
     extra = [j for q in (90, 30, 10) for j in B([r for r in RULES if not in_grid(r, q)], q)]   # outside the main grid (amendment 1)
     lgcn = B(['SC_low', 'Random_s0'], 50, 'LightGCN')
-    return first + lgcn + rest + extra
+    return first + lgcn + rest          # out-of-grid cells (`extra`) dropped, amendment 2
 
 
 CORE = ('SC_low', 'SC_high', 'Temporal', 'Random_s0', 'Random_s1', 'Random_s2')
