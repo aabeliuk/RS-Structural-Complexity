@@ -143,5 +143,43 @@ def early():
         print(f"\nH6': waiting, {len(need6 - have6)} runs missing: {sorted(need6 - have6)}")
 
 
+def h56_diffs():
+    """Per-dataset H5 and H6 differences on the 30 datasets (20 main from the stored Experiment 2 runs)."""
+    out = {}
+    for lab, root, dss in [('main', 'results/exp2/runs/', MAIN), ('added', OUT + 'runs/', ADDED)]:
+        R = pd.DataFrame([json.load(open(f)) for f in glob.glob(root + '*__EASE.json')])
+        R = R[R.dataset.isin(dss)]
+        assert (R.status == 'success').all()
+        full = {d: json.load(open(f'results/exp1_study/runs/{d}__b400k_s0__EASE.json'))['test_ndcg@10'] for d in dss}
+        a = R[R.condition.str.startswith('A_')]
+        h5 = a[a.condition == 'A_SC'].set_index('dataset')['test_ndcg@10'] - \
+            a[a.condition.str.startswith('A_Random')].groupby('dataset')['test_ndcg@10'].mean()
+        b = R[R.condition.isin(['B_SC_low_q50', 'B_Random_s0_q50', 'B_Random_s1_q50', 'B_Random_s2_q50'])]
+        b = b.assign(rpa=(b['test_ndcg@10'] - b.dataset.map(full)) / b.dataset.map(full))
+        h6 = b[b.condition == 'B_SC_low_q50'].set_index('dataset').rpa - b[b.condition.str.startswith('B_Random')].groupby('dataset').rpa.mean()
+        assert len(h5.dropna()) == len(dss) and len(h6.dropna()) == len(dss)
+        out[lab] = pd.DataFrame({'H5': h5, 'H6': h6}).loc[dss]
+    return out
+
+
+def h56_table():
+    D = h56_diffs()
+    rows = []
+    for h, what in [('H5', 'NDCG@10(SC removal) - NDCG@10(random removal), EASE, pop_r20'),
+                    ('H6', 'RPA(SC_low) - RPA(Random), EASE, 50% kept')]:
+        for lab, x in [('20 main', D['main'][h]), ('10 added', D['added'][h]), ('30 pooled', pd.concat([D['main'][h], D['added'][h]]))]:
+            m, lo, hi = boot(x)
+            loo = np.array([x.drop(d).mean() for d in x.index])
+            rows.append({'test': h, 'set': lab, 'n': len(x), 'mean [bootstrap 95% CI]': f'{m:+.5f} [{lo:+.5f}, {hi:+.5f}]',
+                         'positive': f'{int((x > 0).sum())}/{len(x)}', 'leave-one-dataset-out mean range':
+                         f'[{loo.min():+.5f} (without {x.index[loo.argmin()]}), {loo.max():+.5f} (without {x.index[loo.argmax()]})]'})
+    T = pd.DataFrame(rows)
+    T.to_csv(OUT + 'table_h5_h6.csv', index=False)
+    print('H5 / H6 on 20, 10 and 30 (30 = pooled; bootstrap 2,000 resamples over datasets, seed 0)\n' + T.to_markdown(index=False))
+    print('\nNote: RecBole stores NDCG@10 rounded to 4 decimals and no per-user values are stored, so the run values '
+          '(e.g. ta-feng, three Random seeds all 0.0397 at 50%) are used as stored.')
+    return T
+
+
 if __name__ == '__main__':
-    {'early': early}[sys.argv[1]]()
+    {'early': early, 'h56': h56_table}[sys.argv[1]]()
