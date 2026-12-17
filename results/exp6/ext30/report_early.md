@@ -83,6 +83,32 @@ Per dataset AUC, added, pop_r20:
 | Amazon_Clothing_Shoes_and_Jewelry | 0.5333 |               0.512  |           0.5121 |        0.5332 |         0.5126 |    0.49   | 0.5203 |     0.5013 |       0.4779 |              0.5459 |
 | Alibaba-iFashion                  | 0.5848 |               0.5914 |           0.5924 |        0.5857 |         0.5125 |    0.501  | 0.5462 |     0.503  |       0.4612 |              0.6203 |
 
-H5': waiting, 20 runs missing: [('Alibaba-iFashion', 'A_Random_s0'), ('Alibaba-iFashion', 'A_Random_s1'), ('Alibaba-iFashion', 'A_Random_s2'), ('Alibaba-iFashion', 'A_SC'), ('Amazon_Clothing_Shoes_and_Jewelry', 'A_Random_s0'), ('Amazon_Clothing_Shoes_and_Jewelry', 'A_Random_s1'), ('Amazon_Clothing_Shoes_and_Jewelry', 'A_Random_s2'), ('Amazon_Clothing_Shoes_and_Jewelry', 'A_SC'), ('Amazon_Electronics', 'A_Random_s0'), ('Amazon_Electronics', 'A_Random_s1'), ('Amazon_Electronics', 'A_Random_s2'), ('Amazon_Electronics', 'A_SC'), ('gowalla', 'A_Random_s0'), ('gowalla', 'A_Random_s1'), ('gowalla', 'A_Random_s2'), ('gowalla', 'A_SC'), ('tmall-buy', 'A_Random_s0'), ('tmall-buy', 'A_Random_s1'), ('tmall-buy', 'A_Random_s2'), ('tmall-buy', 'A_SC')]
+H5' (replication, EASE): NDCG@10(SC removal) - NDCG@10(random removal) = +0.00883 [+0.00030, +0.02325]; CI above 0: True; SC better on 6 of 10
+Per dataset (NDCG@10): 
+|                                   |   clean |   noisy |   SC_removal |   random_removal_mean3 |   SC_minus_random |
+|:----------------------------------|--------:|--------:|-------------:|-----------------------:|------------------:|
+| gowalla                           |  0.0841 |  0.0648 |       0.0588 |                0.05177 |           0.00703 |
+| foursquare_TKY                    |  0.1796 |  0.1441 |       0.1274 |                0.1278  |          -0.0004  |
+| tmall-buy                         |  0.0458 |  0.0423 |       0.0325 |                0.03557 |          -0.00307 |
+| retailrocket-view                 |  0.1265 |  0.0859 |       0.0714 |                0.06157 |           0.00983 |
+| ta-feng                           |  0.0644 |  0.0485 |       0.0428 |                0.0412  |           0.0016  |
+| mind                              |  0.0243 |  0.0188 |       0.0187 |                0.01693 |           0.00177 |
+| Amazon_Electronics                |  0.0114 |  0.0088 |       0.0068 |                0.00687 |          -7e-05   |
+| KGRec-music                       |  0.3662 |  0.1801 |       0.196  |                0.12637 |           0.06963 |
+| Amazon_Clothing_Shoes_and_Jewelry |  0.0134 |  0.0121 |       0.0078 |                0.00813 |          -0.00033 |
+| Alibaba-iFashion                  |  0.0196 |  0.0101 |       0.0094 |                0.00707 |           0.00233 |
+Share of injected removed: SC mean 0.337, Random_s0 mean 0.216
 
-H6': waiting, 13 runs missing: [('Alibaba-iFashion', 'B_Random_s0_q50'), ('Alibaba-iFashion', 'B_Random_s1_q50'), ('Alibaba-iFashion', 'B_Random_s2_q50'), ('Alibaba-iFashion', 'B_SC_low_q50'), ('Amazon_Clothing_Shoes_and_Jewelry', 'B_Random_s0_q50'), ('Amazon_Clothing_Shoes_and_Jewelry', 'B_Random_s1_q50'), ('Amazon_Clothing_Shoes_and_Jewelry', 'B_Random_s2_q50'), ('Amazon_Clothing_Shoes_and_Jewelry', 'B_SC_low_q50'), ('gowalla', 'B_Random_s0_q50'), ('gowalla', 'B_Random_s1_q50'), ('gowalla', 'B_Random_s2_q50'), ('gowalla', 'B_SC_low_q50'), ('tmall-buy', 'B_Random_s2_q50')]
+H6' (replication, EASE, 50% kept): RPA(SC_low) - RPA(Random) = +0.2013 [+0.1050, +0.3258]; CI above 0: True; SC_low better on 9 of 10
+| dataset                           |   RPA_SC_low |   RPA_Random_mean3 |   Random_SD3 |    diff |
+|:----------------------------------|-------------:|-------------------:|-------------:|--------:|
+| gowalla                           |      -0.2889 |            -0.4419 |       0.0185 |  0.153  |
+| foursquare_TKY                    |      -0.3079 |            -0.299  |       0.0146 | -0.0089 |
+| tmall-buy                         |      -0.3668 |            -0.4461 |       0.0025 |  0.0793 |
+| retailrocket-view                 |      -0.3138 |            -0.4611 |       0.0084 |  0.1473 |
+| ta-feng                           |      -0.2578 |            -0.3835 |       0      |  0.1258 |
+| mind                              |      -0.1523 |            -0.2593 |       0.0506 |  0.107  |
+| Amazon_Electronics                |      -0.2895 |            -0.4795 |       0.0268 |  0.1901 |
+| KGRec-music                       |      -0.0743 |            -0.6873 |       0.0022 |  0.6131 |
+| Amazon_Clothing_Shoes_and_Jewelry |      -0.5075 |            -0.6841 |       0.0086 |  0.1766 |
+| Alibaba-iFashion                  |      -0.2602 |            -0.6905 |       0.0128 |  0.4303 |
