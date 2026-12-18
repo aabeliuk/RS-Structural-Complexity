@@ -1,0 +1,1 @@
+{"dataset": "mind", "rule": "SVDho_low", "q": 0.5, "ndcg_all": 0.02099478464507805, "ndcg_longtail": 0.0016402777372614042, "users_longtail": 8588, "device": "gpu", "n_items": 2704}

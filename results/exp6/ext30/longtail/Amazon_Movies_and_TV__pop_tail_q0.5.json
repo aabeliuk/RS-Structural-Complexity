@@ -1,0 +1,1 @@
+{"dataset": "Amazon_Movies_and_TV", "rule": "pop_tail", "q": 0.5, "ndcg_all": 0.009122446949944987, "ndcg_longtail": 0.008851942199954839, "users_longtail": 24319, "device": "cpu", "n_items": 27623}

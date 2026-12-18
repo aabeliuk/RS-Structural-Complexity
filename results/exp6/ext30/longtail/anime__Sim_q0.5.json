@@ -1,0 +1,1 @@
+{"dataset": "anime", "rule": "Sim", "q": 0.5, "ndcg_all": 0.29035790522362026, "ndcg_longtail": 0.03764976735937871, "users_longtail": 2674, "device": "gpu", "n_items": 4728}

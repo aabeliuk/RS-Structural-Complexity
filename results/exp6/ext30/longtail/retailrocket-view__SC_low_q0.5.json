@@ -1,0 +1,1 @@
+{"dataset": "retailrocket-view", "rule": "SC_low", "q": 0.5, "ndcg_all": 0.08682201614052128, "ndcg_longtail": 0.045215242838963866, "users_longtail": 15156, "device": "gpu", "n_items": 17803}

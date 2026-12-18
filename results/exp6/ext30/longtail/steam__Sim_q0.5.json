@@ -1,0 +1,1 @@
+{"dataset": "steam", "rule": "Sim", "q": 0.5, "ndcg_all": 0.055423443357816855, "ndcg_longtail": 2.5591260364191208e-05, "users_longtail": 11763, "device": "gpu", "n_items": 4083}

@@ -121,8 +121,11 @@ def longtail():
         add(r.dataset, 'long tail q50', f'abs diff {r.rule}', r.abs)
     W = D.pivot(index='dataset', columns='rule', values='rpa')
     A_ = D.pivot(index='dataset', columns='rule', values='abs')
-    groups = [('11 main (as reported; rules marked * new, exploratory)', [d for d in SMALL12 if d in ok]),
-              ('8 main newly included (exploratory)', [d for d in NEW8 if d in ok]),
+    # the 11 in the order of the earlier report (exp6_report2: glob order of the stored full-data files), so the bootstrap
+    # reproduces the reported intervals; the bootstrap resamples by position
+    prev = [json.load(open(f))['dataset'] for f in glob.glob('results/exp6/longtail/*__full_qNone.json')]
+    groups = [('11 main (as reported; rules marked * new, exploratory)', [d for d in prev if d in ok and d in SMALL12]),
+              ('8 main newly included (exploratory)', sorted(d for d in NEW8 if d in ok)),
               ('10 added', [d for d in ADDED if d in ok]), ('pooled (all passing rule ii)', ok)]
     T = []
     for r in LT_RULES:

@@ -1,0 +1,1 @@
+{"dataset": "tmall-buy", "rule": "Random_s2", "q": 0.5, "ndcg_all": 0.025277261990515585, "ndcg_longtail": 0.004596488332558334, "users_longtail": 28356, "device": "cpu", "n_items": 28608}

@@ -1,0 +1,1 @@
+{"dataset": "Food", "rule": "Sim", "q": 0.5, "ndcg_all": 0.0043764167358693465, "ndcg_longtail": 0.0008007145752607927, "users_longtail": 8110, "device": "cpu", "n_items": 30831}

@@ -1,0 +1,1 @@
+{"dataset": "Food", "rule": "SVDho_low", "q": 0.5, "ndcg_all": 0.012280925023626483, "ndcg_longtail": 0.00028018384973035914, "users_longtail": 8110, "device": "cpu", "n_items": 30831}

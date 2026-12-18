@@ -1,0 +1,1 @@
+{"dataset": "Twitch-100k", "rule": "SC_low", "q": 0.5, "ndcg_all": 0.006422792787826784, "ndcg_longtail": 0.0019631749440360176, "users_longtail": 15231, "device": "cpu", "n_items": 26582}

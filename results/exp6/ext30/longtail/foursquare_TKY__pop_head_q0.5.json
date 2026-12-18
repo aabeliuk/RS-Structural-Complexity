@@ -1,0 +1,1 @@
+{"dataset": "foursquare_TKY", "rule": "pop_head", "q": 0.5, "ndcg_all": 0.1684183962164564, "ndcg_longtail": 0.000939949256353836, "users_longtail": 1983, "device": "gpu", "n_items": 7055}

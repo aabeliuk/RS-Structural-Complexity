@@ -1,0 +1,1 @@
+{"dataset": "Alibaba-iFashion", "rule": "CE_low", "q": 0.5, "ndcg_all": 0.012819529109249668, "ndcg_longtail": 0.002221468732442886, "users_longtail": 14570, "device": "cpu", "n_items": 40682}

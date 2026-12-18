@@ -1,0 +1,1 @@
+{"dataset": "netflix", "rule": "Temporal", "q": 0.5, "ndcg_all": 0.06049188878879214, "ndcg_longtail": 0.002247435500479311, "users_longtail": 1676, "device": "gpu", "n_items": 6671}

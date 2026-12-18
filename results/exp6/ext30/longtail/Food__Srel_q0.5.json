@@ -1,0 +1,1 @@
+{"dataset": "Food", "rule": "Srel", "q": 0.5, "ndcg_all": 0.009103888374341524, "ndcg_longtail": 0.0006423738737099543, "users_longtail": 8110, "device": "cpu", "n_items": 30831}

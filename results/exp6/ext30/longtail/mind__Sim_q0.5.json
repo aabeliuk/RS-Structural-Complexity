@@ -1,0 +1,1 @@
+{"dataset": "mind", "rule": "Sim", "q": 0.5, "ndcg_all": 0.021640024914501593, "ndcg_longtail": 0.004563884258532317, "users_longtail": 8588, "device": "gpu", "n_items": 2704}

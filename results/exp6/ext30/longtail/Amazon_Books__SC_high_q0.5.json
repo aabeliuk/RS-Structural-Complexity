@@ -1,0 +1,1 @@
+{"dataset": "Amazon_Books", "rule": "SC_high", "q": 0.5, "ndcg_all": 0.015165412343578606, "ndcg_longtail": 0.015432941783453323, "users_longtail": 24441, "device": "cpu", "n_items": 32560}

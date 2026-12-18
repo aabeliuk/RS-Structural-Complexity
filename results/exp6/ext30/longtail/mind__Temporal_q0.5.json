@@ -1,0 +1,1 @@
+{"dataset": "mind", "rule": "Temporal", "q": 0.5, "ndcg_all": 0.033516314484667284, "ndcg_longtail": 0.005433924678126698, "users_longtail": 8588, "device": "gpu", "n_items": 2704}

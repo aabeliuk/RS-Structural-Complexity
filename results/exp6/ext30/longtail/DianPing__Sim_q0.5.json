@@ -1,0 +1,1 @@
+{"dataset": "DianPing", "rule": "Sim", "q": 0.5, "ndcg_all": 0.01183618851593211, "ndcg_longtail": 0.011861091614106336, "users_longtail": 20247, "device": "cpu", "n_items": 34711}

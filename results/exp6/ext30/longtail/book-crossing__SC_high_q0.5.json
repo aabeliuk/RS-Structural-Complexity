@@ -1,0 +1,1 @@
+{"dataset": "book-crossing", "rule": "SC_high", "q": 0.5, "ndcg_all": 0.013654215880996105, "ndcg_longtail": 0.017114583871915463, "users_longtail": 7029, "device": "cpu", "n_items": 27920}

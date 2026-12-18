@@ -1,0 +1,1 @@
+{"dataset": "yelp2022", "rule": "Srank", "q": 0.5, "ndcg_all": 0.019804771462387665, "ndcg_longtail": 0.0021362975226789623, "users_longtail": 20407, "device": "cpu", "n_items": 26374}

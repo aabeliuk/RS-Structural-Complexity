@@ -1,0 +1,1 @@
+{"dataset": "KGRec-music", "rule": "pop_head", "q": 0.5, "ndcg_all": 0.3096774047113307, "ndcg_longtail": 0.01708290686475772, "users_longtail": 2759, "device": "gpu", "n_items": 8214}

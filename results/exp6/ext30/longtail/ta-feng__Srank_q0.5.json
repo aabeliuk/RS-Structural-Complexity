@@ -1,0 +1,1 @@
+{"dataset": "ta-feng", "rule": "Srank", "q": 0.5, "ndcg_all": 0.04695728999163902, "ndcg_longtail": 0.003716936417745496, "users_longtail": 9490, "device": "gpu", "n_items": 12085}

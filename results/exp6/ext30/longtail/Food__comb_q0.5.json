@@ -1,0 +1,1 @@
+{"dataset": "Food", "rule": "comb", "q": 0.5, "ndcg_all": 0.012390531313887496, "ndcg_longtail": 0.00014133607466444218, "users_longtail": 8110, "device": "cpu", "n_items": 30831}

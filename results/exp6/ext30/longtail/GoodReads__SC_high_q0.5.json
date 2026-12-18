@@ -1,0 +1,1 @@
+{"dataset": "GoodReads", "rule": "SC_high", "q": 0.5, "ndcg_all": 0.0686480743468854, "ndcg_longtail": 0.06733082914078065, "users_longtail": 2021, "device": "gpu", "n_items": 24847}

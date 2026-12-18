@@ -1,0 +1,1 @@
+{"dataset": "Amazon_Grocery_and_Gourmet_Food", "rule": "SVDho_low", "q": 0.5, "ndcg_all": 0.012712695614162895, "ndcg_longtail": 0.001002044581866578, "users_longtail": 26163, "device": "cpu", "n_items": 26873}

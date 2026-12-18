@@ -1,0 +1,1 @@
+{"dataset": "Food", "rule": "Random_s0", "q": 0.5, "ndcg_all": 0.008799351462055386, "ndcg_longtail": 7.390334441894755e-05, "users_longtail": 8110, "device": "cpu", "n_items": 30831}

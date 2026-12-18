@@ -1,0 +1,1 @@
+{"dataset": "ml-1m", "rule": "SC_high", "q": 0.5, "ndcg_all": 0.029186917147522955, "ndcg_longtail": 0.012409595171002225, "users_longtail": 2272, "device": "gpu", "n_items": 3188}

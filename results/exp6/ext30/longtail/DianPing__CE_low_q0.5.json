@@ -1,0 +1,1 @@
+{"dataset": "DianPing", "rule": "CE_low", "q": 0.5, "ndcg_all": 0.01112909066671801, "ndcg_longtail": 0.007590229355792053, "users_longtail": 20247, "device": "cpu", "n_items": 34711}

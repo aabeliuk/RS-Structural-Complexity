@@ -1,8 +1,331 @@
 # Experiment 6 extension to 30 datasets: report
 
-Design: EXP6_DESIGN.md (556e988; amendment 1 f197f66; amendment 2 d071dcf/26bc5e3). Deviations: EXP6_DEVIATIONS.md.
+Design: EXP6_DESIGN.md (pre-specified 556e988; amendment 1 f197f66: long-tail cap lifted, H15 primary/secondary, selection grid;
+amendment 2 d071dcf/26bc5e3: out-of-grid cells dropped, H12 sensitivity, noise-table spec). Deviations: EXP6_DEVIATIONS.md.
+Data: seed-0 instance of Experiment 1; 20 main + 10 added datasets. Bootstrap: 2,000 resamples over datasets, seed 0.
+"30 pooled" = pooled estimate over the 30 datasets, reported with the 20/10 breakdown. Nothing reported earlier on the 20
+main datasets was recomputed or overwritten; the 20-main values in these tables reproduce the stored results.
 
-Sections pending (written when Step 3 finishes): H3', H5', H6', H14, H15, noise table, RPA by rate, long tail, wall-clock.
+## Summary of the tests on the 10 added datasets
+
+| test | statistic | result on the 10 added | criterion | outcome | 20 main (as reported) |
+|:--|:--|:--|:--|:--|:--|
+| H3' (replication) | mean AUC(SC), pop_r20 | 0.6154 [0.5671, 0.6749], 10/10 above 0.5 | CI above 0.5 | supported | 0.6813 [0.6415, 0.7215] |
+| H5' (replication) | NDCG@10 SC removal - random removal, EASE | +0.00883 [+0.00030, +0.02325], 6/10 | CI above 0 | supported (leave-one-out range +0.0021 to +0.0102; without KGRec-music +0.0021) | +0.01076 [+0.00507, +0.01819], 19/20 |
+| H6' (replication) | RPA SC_low - Random at 50%, EASE | +0.2013 [+0.1050, +0.3258], 9/10 | CI above 0 | supported | +0.2690 [+0.1938, +0.3388], 18/20 |
+| H14 (confirmatory) | AUC S_rank (corrected) - SC, mean of 4 settings | +0.0120 [+0.0082, +0.0169], 10/10; exact sign-flip p = 0.00098 | Holm p < 0.05 | supported (Holm p = 0.0020) | exploratory: +0.0148, 20/20 |
+| H15 (confirmatory) | long-tail RPA SC_low - pop_head at 50% (10 pass rule ii) | +0.2573 [+0.1079, +0.4452], 9/10; exact sign-flip p = 0.0029 | Holm p < 0.05 | supported (Holm p = 0.0029) | 11 main: +0.4027, 11/11 |
+| H15 secondary | absolute long-tail NDCG@10 SC_low - pop_head, 10 added | +0.0058 [+0.0004, +0.0153], 9/10; p = 0.022 | not in Holm | positive | 11 main: +0.0084, 11/11 |
+
+## H3' and H14 (noise detection)
+
+```
+H3' (replication, 10 added): mean AUC(SC) at pop_r20 = 0.6154 [0.5671, 0.6749]; CI above 0.5: True; AUC > 0.5 on 10/10
+
+H14: AUC(S_rank corrected) - AUC(SC), per dataset mean over pop_r10/r20/r30 and uni_r20; one-sided exact sign-flip test
+| set                     |   n | mean_diff                          |   p_signflip |
+|:------------------------|----:|:-----------------------------------|-------------:|
+| 10 added (confirmatory) |  10 | +0.0120 [+0.0082, +0.0169] (10/10) |     0.000977 |
+| 20 main (exploratory)   |  20 | +0.0148 [+0.0115, +0.0185] (20/20) |     0.000001 |
+| 30 pooled               |  30 | +0.0138 [+0.0112, +0.0168] (30/30) |   nan        |
+H14 Holm with H15 (pending): adjusted p <= 2 x p = 0.001953 whatever H15 gives; supported regardless of H15
+
+Per dataset (added), S_rank corrected - SC by setting:
+| dataset                           |   pop_r20 |   pop_r10 |   pop_r30 |   uni_r20 |
+|:----------------------------------|----------:|----------:|----------:|----------:|
+| gowalla                           |    0.0267 |    0.0322 |    0.0229 |    0.0297 |
+| foursquare_TKY                    |    0.0047 |    0.0065 |    0.0024 |    0.0042 |
+| tmall-buy                         |   -0.0079 |    0.0248 |   -0.0022 |    0.019  |
+| retailrocket-view                 |    0.0114 |    0.0468 |    0.01   |    0.016  |
+| ta-feng                           |    0.0014 |    0.0048 |    0.0009 |    0.0152 |
+| mind                              |   -0.0047 |    0.0337 |    0.0013 |    0.0268 |
+| Amazon_Electronics                |   -0.0147 |    0.036  |   -0.0057 |    0.0209 |
+| KGRec-music                       |    0.0088 |    0.0065 |    0.0102 |    0.0029 |
+| Amazon_Clothing_Shoes_and_Jewelry |   -0.0212 |    0.0544 |   -0.0068 |    0.0196 |
+| Alibaba-iFashion                  |    0.0066 |    0.0133 |    0.0022 |    0.0209 |
+
+```
+
+## Noise detection (final table)
+
+H3 = mean AUC of SC [bootstrap 95% CI]; S_rank (corrected) - SC AUC per setting and mean of the four (= H14 statistic): mean [CI] (datasets positive / n).
+
+| setting   | H3: mean AUC(SC), 20 main   | S_rank - SC, 20 main               | H3: mean AUC(SC), 10 added   | S_rank - SC, 10 added              | H3: mean AUC(SC), 30 pooled   | S_rank - SC, 30 pooled             |
+|:----------|:----------------------------|:-----------------------------------|:-----------------------------|:-----------------------------------|:------------------------------|:-----------------------------------|
+| pop_r20   | 0.6813 [0.6415, 0.7215]     | +0.0090 [+0.0040, +0.0142] (16/20) | 0.6154 [0.5671, 0.6749]      | +0.0011 [-0.0068, +0.0095] (6/10)  | 0.6593 [0.6246, 0.6946]       | +0.0064 [+0.0016, +0.0109] (22/30) |
+| pop_r10   | 0.6966 [0.6482, 0.7440]     | +0.0214 [+0.0165, +0.0264] (20/20) | 0.6179 [0.5547, 0.6885]      | +0.0259 [+0.0157, +0.0370] (10/10) | 0.6704 [0.6282, 0.7119]       | +0.0229 [+0.0180, +0.0280] (30/30) |
+| pop_r30   | 0.6466 [0.6097, 0.6832]     | +0.0103 [+0.0062, +0.0149] (16/20) | 0.5866 [0.5414, 0.6440]      | +0.0035 [-0.0012, +0.0093] (7/10)  | 0.6266 [0.5942, 0.6589]       | +0.0081 [+0.0045, +0.0118] (23/30) |
+| uni_r20   | 0.7648 [0.7225, 0.8038]     | +0.0183 [+0.0127, +0.0237] (19/20) | 0.6881 [0.6417, 0.7454]      | +0.0175 [+0.0121, +0.0221] (10/10) | 0.7393 [0.7027, 0.7743]       | +0.0180 [+0.0141, +0.0220] (29/30) |
+| mean of 4 | nan                         | +0.0148 [+0.0115, +0.0185] (20/20) | nan                          | +0.0120 [+0.0082, +0.0169] (10/10) | nan                           | +0.0138 [+0.0112, +0.0168] (30/30) |
+
+Datasets with S_rank - SC < 0 in at least one setting (8):
+
+| dataset                           |   pop_r20 |   pop_r10 |   pop_r30 |   uni_r20 |   mean of 4 | group   |
+|:----------------------------------|----------:|----------:|----------:|----------:|------------:|:--------|
+| Amazon_Clothing_Shoes_and_Jewelry |   -0.0212 |    0.0544 |   -0.0068 |    0.0196 |      0.0115 | added   |
+| Amazon_Electronics                |   -0.0147 |    0.036  |   -0.0057 |    0.0209 |      0.0091 | added   |
+| Amazon_Grocery_and_Gourmet_Food   |   -0.011  |    0.0399 |   -0.0027 |    0.02   |      0.0115 | main    |
+| Amazon_Movies_and_TV              |   -0.0118 |    0.0365 |   -0.0059 |    0.0166 |      0.0089 | main    |
+| RentTheRunway                     |   -0.0059 |    0.0251 |   -0.0022 |   -0.0073 |      0.0024 | main    |
+| mind                              |   -0.0047 |    0.0337 |    0.0013 |    0.0268 |      0.0143 | added   |
+| steam                             |   -0.0103 |    0.0286 |   -0.0025 |    0.0392 |      0.0137 | main    |
+| tmall-buy                         |   -0.0079 |    0.0248 |   -0.0022 |    0.019  |      0.0084 | added   |
+
+Full AUC table for every score and setting: results/exp6/ext30/table_noise_auc.csv (report_early.md).
+
+
+Full AUC table for every score, setting and group (20/10/30):
+
+```
+Noise detection AUC (higher score = noise), mean [bootstrap 95% CI]
+| condition   | score              | main_20                 | added_10                | pooled_30               |
+|:------------|:-------------------|:------------------------|:------------------------|:------------------------|
+| pop_r20     | SC                 | 0.6813 [0.6415, 0.7215] | 0.6154 [0.5671, 0.6749] | 0.6593 [0.6246, 0.6946] |
+| pop_r20     | S_rank (corrected) | 0.6903 [0.6468, 0.7339] | 0.6165 [0.5615, 0.6816] | 0.6657 [0.6268, 0.7047] |
+| pop_r20     | S_rank (plain)     | 0.6867 [0.6440, 0.7297] | 0.6151 [0.5601, 0.6800] | 0.6629 [0.6248, 0.7012] |
+| pop_r20     | SVD_heldout        | 0.6777 [0.6389, 0.7178] | 0.6140 [0.5660, 0.6738] | 0.6565 [0.6223, 0.6910] |
+| pop_r20     | SVD_insample       | 0.6034 [0.5720, 0.6346] | 0.5536 [0.5209, 0.6003] | 0.5868 [0.5611, 0.6139] |
+| pop_r20     | CE_loss            | 0.6407 [0.6033, 0.6766] | 0.5727 [0.5259, 0.6277] | 0.6181 [0.5851, 0.6510] |
+| pop_r20     | Sim                | 0.6299 [0.5970, 0.6657] | 0.6033 [0.5614, 0.6571] | 0.6210 [0.5924, 0.6496] |
+| pop_r20     | BPR_loss           | 0.6156 [0.5835, 0.6478] | 0.5606 [0.5228, 0.6050] | 0.5972 [0.5695, 0.6246] |
+| pop_r20     | popularity         | 0.5184 [0.4997, 0.5393] | 0.4899 [0.4789, 0.5005] | 0.5089 [0.4944, 0.5243] |
+| pop_r20     | S_rel (corrected)  | 0.6677 [0.6336, 0.7000] | 0.6166 [0.5736, 0.6692] | 0.6506 [0.6217, 0.6803] |
+| pop_r10     | SC                 | 0.6966 [0.6482, 0.7440] | 0.6179 [0.5547, 0.6885] | 0.6704 [0.6282, 0.7119] |
+| pop_r10     | S_rank (corrected) | 0.7180 [0.6722, 0.7632] | 0.6438 [0.5839, 0.7120] | 0.6933 [0.6524, 0.7337] |
+| pop_r10     | S_rank (plain)     | 0.7144 [0.6690, 0.7593] | 0.6423 [0.5827, 0.7105] | 0.6903 [0.6501, 0.7306] |
+| pop_r10     | SVD_heldout        | 0.6935 [0.6462, 0.7399] | 0.6174 [0.5542, 0.6879] | 0.6681 [0.6266, 0.7084] |
+| pop_r10     | SVD_insample       | 0.6033 [0.5611, 0.6448] | 0.5363 [0.4849, 0.6000] | 0.5810 [0.5450, 0.6171] |
+| pop_r10     | CE_loss            | 0.6643 [0.6214, 0.7059] | 0.5883 [0.5343, 0.6523] | 0.6390 [0.6016, 0.6767] |
+| pop_r10     | Sim                | 0.6509 [0.6119, 0.6916] | 0.6284 [0.5773, 0.6902] | 0.6434 [0.6098, 0.6761] |
+| pop_r10     | BPR_loss           | 0.6287 [0.5866, 0.6700] | 0.5613 [0.5110, 0.6218] | 0.6062 [0.5707, 0.6408] |
+| pop_r10     | popularity         | 0.5153 [0.4971, 0.5356] | 0.4877 [0.4746, 0.4999] | 0.5061 [0.4916, 0.5213] |
+| pop_r10     | S_rel (corrected)  | 0.6912 [0.6543, 0.7237] | 0.6411 [0.5968, 0.6933] | 0.6745 [0.6445, 0.7046] |
+| pop_r30     | SC                 | 0.6466 [0.6097, 0.6832] | 0.5866 [0.5414, 0.6440] | 0.6266 [0.5942, 0.6589] |
+| pop_r30     | S_rank (corrected) | 0.6569 [0.6170, 0.6976] | 0.5901 [0.5405, 0.6516] | 0.6346 [0.5992, 0.6702] |
+| pop_r30     | S_rank (plain)     | 0.6539 [0.6148, 0.6933] | 0.5889 [0.5395, 0.6500] | 0.6323 [0.5972, 0.6675] |
+| pop_r30     | SVD_heldout        | 0.6438 [0.6077, 0.6805] | 0.5856 [0.5404, 0.6426] | 0.6244 [0.5925, 0.6564] |
+| pop_r30     | SVD_insample       | 0.5828 [0.5551, 0.6105] | 0.5391 [0.5092, 0.5822] | 0.5682 [0.5453, 0.5926] |
+| pop_r30     | CE_loss            | 0.6126 [0.5799, 0.6437] | 0.5538 [0.5163, 0.6000] | 0.5930 [0.5645, 0.6206] |
+| pop_r30     | Sim                | 0.6039 [0.5762, 0.6333] | 0.5791 [0.5453, 0.6252] | 0.5956 [0.5722, 0.6193] |
+| pop_r30     | BPR_loss           | 0.5897 [0.5631, 0.6170] | 0.5428 [0.5135, 0.5799] | 0.5741 [0.5507, 0.5962] |
+| pop_r30     | popularity         | 0.5211 [0.5027, 0.5419] | 0.4936 [0.4838, 0.5033] | 0.5120 [0.4979, 0.5271] |
+| pop_r30     | S_rel (corrected)  | 0.6397 [0.6085, 0.6705] | 0.5920 [0.5511, 0.6422] | 0.6238 [0.5964, 0.6517] |
+| uni_r20     | SC                 | 0.7648 [0.7225, 0.8038] | 0.6881 [0.6417, 0.7454] | 0.7393 [0.7027, 0.7743] |
+| uni_r20     | S_rank (corrected) | 0.7831 [0.7421, 0.8211] | 0.7056 [0.6602, 0.7626] | 0.7573 [0.7216, 0.7927] |
+| uni_r20     | S_rank (plain)     | 0.7738 [0.7331, 0.8116] | 0.7001 [0.6547, 0.7584] | 0.7492 [0.7143, 0.7847] |
+| uni_r20     | SVD_heldout        | 0.7556 [0.7139, 0.7944] | 0.6831 [0.6368, 0.7414] | 0.7314 [0.6958, 0.7668] |
+| uni_r20     | SVD_insample       | 0.7108 [0.6718, 0.7521] | 0.6703 [0.6206, 0.7262] | 0.6973 [0.6638, 0.7309] |
+| uni_r20     | CE_loss            | 0.7369 [0.7087, 0.7620] | 0.7003 [0.6639, 0.7352] | 0.7247 [0.7019, 0.7471] |
+| uni_r20     | Sim                | 0.6136 [0.5288, 0.6989] | 0.4769 [0.3977, 0.5815] | 0.5680 [0.4998, 0.6394] |
+| uni_r20     | BPR_loss           | 0.7159 [0.6860, 0.7466] | 0.6952 [0.6561, 0.7308] | 0.7090 [0.6847, 0.7326] |
+| uni_r20     | popularity         | 0.7546 [0.7186, 0.7919] | 0.7191 [0.6746, 0.7621] | 0.7428 [0.7123, 0.7736] |
+| uni_r20     | S_rel (corrected)  | 0.5053 [0.4714, 0.5388] | 0.4724 [0.4246, 0.5249] | 0.4943 [0.4664, 0.5246] |
+
+Per dataset AUC, added, pop_r20:
+| dataset                           |     SC |   S_rank (corrected) |   S_rank (plain) |   SVD_heldout |   SVD_insample |   CE_loss |    Sim |   BPR_loss |   popularity |   S_rel (corrected) |
+|:----------------------------------|-------:|---------------------:|-----------------:|--------------:|---------------:|----------:|-------:|-----------:|-------------:|--------------------:|
+| gowalla                           | 0.7631 |               0.7898 |           0.7889 |        0.7627 |         0.5935 |    0.7028 | 0.6451 |     0.668  |       0.471  |              0.7533 |
+| foursquare_TKY                    | 0.6123 |               0.617  |           0.6144 |        0.6095 |         0.5682 |    0.5875 | 0.6062 |     0.5646 |       0.5151 |              0.6055 |
+| tmall-buy                         | 0.5767 |               0.5688 |           0.5684 |        0.5762 |         0.506  |    0.5324 | 0.5655 |     0.527  |       0.4832 |              0.5879 |
+| retailrocket-view                 | 0.6091 |               0.6205 |           0.617  |        0.6055 |         0.5233 |    0.5979 | 0.6514 |     0.576  |       0.4801 |              0.6113 |
+| ta-feng                           | 0.5508 |               0.5522 |           0.5517 |        0.5506 |         0.5242 |    0.53   | 0.5655 |     0.5258 |       0.5042 |              0.5509 |
+| mind                              | 0.5836 |               0.5788 |           0.5739 |        0.5784 |         0.5403 |    0.5441 | 0.6157 |     0.5328 |       0.5087 |              0.5755 |
+| Amazon_Electronics                | 0.5342 |               0.5195 |           0.5191 |        0.5337 |         0.5166 |    0.4958 | 0.5219 |     0.504  |       0.4856 |              0.5409 |
+| KGRec-music                       | 0.8063 |               0.8151 |           0.8134 |        0.8044 |         0.739  |    0.7456 | 0.795  |     0.7031 |       0.512  |              0.7746 |
+| Amazon_Clothing_Shoes_and_Jewelry | 0.5333 |               0.512  |           0.5121 |        0.5332 |         0.5126 |    0.49   | 0.5203 |     0.5013 |       0.4779 |              0.5459 |
+| Alibaba-iFashion                  | 0.5848 |               0.5914 |           0.5924 |        0.5857 |         0.5125 |    0.501  | 0.5462 |     0.503  |       0.4612 |              0.6203 |
+
+```
+
+## H5' and H6'
+
+```
+H5' (replication, EASE): NDCG@10(SC removal) - NDCG@10(random removal) = +0.00883 [+0.00030, +0.02325]; CI above 0: True; SC better on 6 of 10
+Per dataset (NDCG@10): 
+|                                   |   clean |   noisy |   SC_removal |   random_removal_mean3 |   SC_minus_random |
+|:----------------------------------|--------:|--------:|-------------:|-----------------------:|------------------:|
+| gowalla                           |  0.0841 |  0.0648 |       0.0588 |                0.05177 |           0.00703 |
+| foursquare_TKY                    |  0.1796 |  0.1441 |       0.1274 |                0.1278  |          -0.0004  |
+| tmall-buy                         |  0.0458 |  0.0423 |       0.0325 |                0.03557 |          -0.00307 |
+| retailrocket-view                 |  0.1265 |  0.0859 |       0.0714 |                0.06157 |           0.00983 |
+| ta-feng                           |  0.0644 |  0.0485 |       0.0428 |                0.0412  |           0.0016  |
+| mind                              |  0.0243 |  0.0188 |       0.0187 |                0.01693 |           0.00177 |
+| Amazon_Electronics                |  0.0114 |  0.0088 |       0.0068 |                0.00687 |          -7e-05   |
+| KGRec-music                       |  0.3662 |  0.1801 |       0.196  |                0.12637 |           0.06963 |
+| Amazon_Clothing_Shoes_and_Jewelry |  0.0134 |  0.0121 |       0.0078 |                0.00813 |          -0.00033 |
+| Alibaba-iFashion                  |  0.0196 |  0.0101 |       0.0094 |                0.00707 |           0.00233 |
+Share of injected removed: SC mean 0.337, Random_s0 mean 0.216
+
+H6' (replication, EASE, 50% kept): RPA(SC_low) - RPA(Random) = +0.2013 [+0.1050, +0.3258]; CI above 0: True; SC_low better on 9 of 10
+| dataset                           |   RPA_SC_low |   RPA_Random_mean3 |   Random_SD3 |    diff |
+|:----------------------------------|-------------:|-------------------:|-------------:|--------:|
+| gowalla                           |      -0.2889 |            -0.4419 |       0.0185 |  0.153  |
+| foursquare_TKY                    |      -0.3079 |            -0.299  |       0.0146 | -0.0089 |
+| tmall-buy                         |      -0.3668 |            -0.4461 |       0.0025 |  0.0793 |
+| retailrocket-view                 |      -0.3138 |            -0.4611 |       0.0084 |  0.1473 |
+| ta-feng                           |      -0.2578 |            -0.3835 |       0      |  0.1258 |
+| mind                              |      -0.1523 |            -0.2593 |       0.0506 |  0.107  |
+| Amazon_Electronics                |      -0.2895 |            -0.4795 |       0.0268 |  0.1901 |
+| KGRec-music                       |      -0.0743 |            -0.6873 |       0.0022 |  0.6131 |
+| Amazon_Clothing_Shoes_and_Jewelry |      -0.5075 |            -0.6841 |       0.0086 |  0.1766 |
+| Alibaba-iFashion                  |      -0.2602 |            -0.6905 |       0.0128 |  0.4303 |
+```
+
+H5 / H6 on 20, 10 and 30 (30 = pooled; bootstrap 2,000 resamples over datasets, seed 0)
+| test   | set       |   n | mean [bootstrap 95% CI]       | positive   | leave-one-dataset-out mean range                                    |
+|:-------|:----------|----:|:------------------------------|:-----------|:--------------------------------------------------------------------|
+| H5     | 20 main   |  20 | +0.01076 [+0.00507, +0.01819] | 19/20      | [+0.00854 (without anime), +0.01145 (without steam)]                |
+| H5     | 10 added  |  10 | +0.00883 [+0.00030, +0.02325] | 6/10       | [+0.00208 (without KGRec-music), +0.01016 (without tmall-buy)]      |
+| H5     | 30 pooled |  30 | +0.01012 [+0.00455, +0.01660] | 25/30      | [+0.00807 (without KGRec-music), +0.01057 (without tmall-buy)]      |
+| H6     | 20 main   |  20 | +0.26902 [+0.19375, +0.33878] | 18/20      | [+0.25538 (without netflix), +0.29023 (without steam)]              |
+| H6     | 10 added  |  10 | +0.20135 [+0.10500, +0.32576] | 9/10       | [+0.15560 (without KGRec-music), +0.22471 (without foursquare_TKY)] |
+| H6     | 30 pooled |  30 | +0.24647 [+0.18526, +0.30887] | 27/30      | [+0.23382 (without KGRec-music), +0.25958 (without steam)]          |
+
+Note: RecBole stores NDCG@10 rounded to 4 decimals and no per-user values are stored, so the run values (e.g. ta-feng, three Random seeds all 0.0397 at 50%) are used as stored.
+
+
+## H15
+
+```
+H15 (EXP6_DESIGN amendment 1): long tail = test items outside the top 10% most popular (clean training counts); own EASE evaluation, 50% kept.
+
+Rule (ii), full-data long-tail NDCG@10 > 0: 10/10 added pass; fail: none
+
+H15 primary, 10 added datasets: long-tail RPA(SC_low) - RPA(pop_head) = +0.2573 [+0.1079, +0.4452] (9/10); exact sign-flip p = 0.002930; Holm with H14 (p = 0.000977): adjusted p H14 = 0.001953, H15 = 0.002930; H15 supported: True; H14 supported: True
+H15 secondary (not in the Holm family), 10 added: absolute long-tail NDCG@10 SC_low - pop_head = +0.0058 [+0.0004, +0.0153] (9/10); exact sign-flip p = 0.022461
+
+| dataset                           |    full |   SC_low |   pop_head | rule_ii   |   rpa_SC_low |   rpa_pop_head |   rpa_diff |   abs_diff |
+|:----------------------------------|--------:|---------:|-----------:|:----------|-------------:|---------------:|-----------:|-----------:|
+| gowalla                           | 0.03174 |  0.01153 |    0.01361 | True      |     -0.63659 |       -0.57114 |   -0.06545 |   -0.00208 |
+| foursquare_TKY                    | 0.00342 |  0.00414 |    0.00094 | True      |      0.21188 |       -0.72517 |    0.93705 |    0.0032  |
+| tmall-buy                         | 0.00985 |  0.00457 |    0.00277 | True      |     -0.53605 |       -0.71858 |    0.18253 |    0.0018  |
+| retailrocket-view                 | 0.08247 |  0.04522 |    0.04102 | True      |     -0.45176 |       -0.50264 |    0.05088 |    0.0042  |
+| ta-feng                           | 0.00971 |  0.00352 |    0.00153 | True      |     -0.63776 |       -0.84214 |    0.20438 |    0.00199 |
+| mind                              | 0.00266 |  0.00132 |    0.00043 | True      |     -0.50501 |       -0.83963 |    0.33462 |    0.00089 |
+| Amazon_Electronics                | 0.00098 |  0.00042 |    0.00034 | True      |     -0.57618 |       -0.64951 |    0.07333 |    7e-05   |
+| KGRec-music                       | 0.09663 |  0.06413 |    0.01708 | True      |     -0.3363  |       -0.82321 |    0.48691 |    0.04705 |
+| Amazon_Clothing_Shoes_and_Jewelry | 0.00066 |  0.00047 |    0.0003  | True      |     -0.28734 |       -0.54341 |    0.25607 |    0.00017 |
+| Alibaba-iFashion                  | 0.0076  |  0.00327 |    0.00242 | True      |     -0.56925 |       -0.68225 |    0.113   |    0.00086 |
+```
+
+## Selection, EASE: RPA by rule and rate (main grid), mean [CI] (datasets positive / n); 30 = pooled
+
+| rule      |   keep % | 20 main                           | 10 added                          | 30 pooled                         |
+|:----------|---------:|:----------------------------------|:----------------------------------|:----------------------------------|
+| SC_low    |       10 | -0.4971 [-0.5487, -0.4440] (0/20) | -0.5580 [-0.6239, -0.4888] (0/10) | -0.5174 [-0.5583, -0.4743] (0/30) |
+| SC_low    |       30 | -0.3290 [-0.3747, -0.2813] (0/20) | -0.4188 [-0.4870, -0.3459] (0/10) | -0.3589 [-0.3995, -0.3146] (0/30) |
+| SC_low    |       50 | -0.2060 [-0.2414, -0.1700] (0/20) | -0.2819 [-0.3521, -0.2148] (0/10) | -0.2313 [-0.2672, -0.1963] (0/30) |
+| SC_low    |       70 | -0.1136 [-0.1360, -0.0916] (0/20) | -0.1890 [-0.2542, -0.1312] (0/10) | -0.1388 [-0.1687, -0.1112] (0/30) |
+| SC_low    |       90 | -0.0341 [-0.0415, -0.0267] (0/20) | -0.0634 [-0.0960, -0.0356] (1/10) | -0.0439 [-0.0573, -0.0323] (1/30) |
+| SC_high   |       10 | -0.8084 [-0.8427, -0.7706] (0/20) | -0.7660 [-0.8452, -0.6860] (0/10) | -0.7943 [-0.8291, -0.7564] (0/30) |
+| SC_high   |       30 | -0.7292 [-0.7734, -0.6742] (0/20) | -0.6996 [-0.7820, -0.6016] (0/10) | -0.7193 [-0.7622, -0.6708] (0/30) |
+| SC_high   |       50 | -0.6028 [-0.6674, -0.5250] (0/20) | -0.5944 [-0.6786, -0.5032] (0/10) | -0.6000 [-0.6549, -0.5419] (0/30) |
+| SC_high   |       70 | -0.4740 [-0.5444, -0.3986] (0/20) | -0.4384 [-0.5194, -0.3597] (0/10) | -0.4621 [-0.5176, -0.4066] (0/30) |
+| SC_high   |       90 | -0.2502 [-0.3219, -0.1816] (2/20) | -0.1777 [-0.2361, -0.1254] (0/10) | -0.2261 [-0.2807, -0.1759] (2/30) |
+| Temporal  |       10 | -0.5256 [-0.6153, -0.4194] (0/14) | -0.5041 [-0.6527, -0.2669] (1/8)  | -0.5178 [-0.6051, -0.4185] (1/22) |
+| Temporal  |       30 | -0.3602 [-0.4641, -0.2295] (2/14) | -0.3431 [-0.5385, -0.0645] (1/8)  | -0.3540 [-0.4605, -0.2339] (3/22) |
+| Temporal  |       50 | -0.2492 [-0.3409, -0.1310] (2/14) | -0.2176 [-0.3742, -0.0110] (1/8)  | -0.2377 [-0.3240, -0.1357] (3/22) |
+| Temporal  |       70 | -0.1751 [-0.2597, -0.0734] (2/14) | -0.1240 [-0.2201, +0.0096] (1/8)  | -0.1565 [-0.2245, -0.0773] (3/22) |
+| Temporal  |       90 | -0.0847 [-0.1383, -0.0339] (2/14) | -0.0300 [-0.0518, -0.0008] (1/8)  | -0.0648 [-0.1034, -0.0295] (3/22) |
+| Random    |       10 | -0.7578 [-0.7995, -0.7106] (0/20) | -0.7728 [-0.8481, -0.6927] (0/10) | -0.7628 [-0.8023, -0.7187] (0/30) |
+| Random    |       30 | -0.6189 [-0.6696, -0.5567] (0/20) | -0.6550 [-0.7431, -0.5597] (0/10) | -0.6309 [-0.6807, -0.5752] (0/30) |
+| Random    |       50 | -0.4750 [-0.5264, -0.4118] (0/20) | -0.4832 [-0.5751, -0.3916] (0/10) | -0.4777 [-0.5255, -0.4233] (0/30) |
+| Random    |       70 | -0.3244 [-0.3717, -0.2745] (0/20) | -0.3092 [-0.3861, -0.2421] (0/10) | -0.3193 [-0.3607, -0.2768] (0/30) |
+| Random    |       90 | -0.1295 [-0.1643, -0.0959] (0/20) | -0.0906 [-0.1374, -0.0577] (0/10) | -0.1165 [-0.1448, -0.0900] (0/30) |
+| SVDho_low |       50 | -0.2308 [-0.2876, -0.1823] (0/20) | -0.2967 [-0.3698, -0.2208] (0/10) | -0.2527 [-0.2981, -0.2077] (0/30) |
+| SVDho_low |       70 | -0.1289 [-0.1606, -0.0987] (0/20) | -0.2050 [-0.2727, -0.1369] (0/10) | -0.1542 [-0.1888, -0.1207] (0/30) |
+| SVDho_low |       90 | -0.0412 [-0.0482, -0.0343] (0/20) | -0.0702 [-0.1066, -0.0365] (0/10) | -0.0509 [-0.0654, -0.0377] (0/30) |
+| Sim       |       50 | -0.2510 [-0.3373, -0.1700] (0/20) | -0.4469 [-0.6334, -0.2709] (0/10) | -0.3163 [-0.4120, -0.2302] (0/30) |
+| Sim       |       70 | -0.1593 [-0.2277, -0.0969] (0/20) | -0.3406 [-0.5244, -0.1796] (0/10) | -0.2197 [-0.3042, -0.1436] (0/30) |
+| Sim       |       90 | -0.0383 [-0.0646, -0.0174] (5/20) | -0.1542 [-0.2792, -0.0575] (0/10) | -0.0769 [-0.1304, -0.0374] (5/30) |
+| pop_head  |       50 | -0.1691 [-0.2087, -0.1276] (0/20) | -0.1649 [-0.2089, -0.1276] (0/10) | -0.1677 [-0.1983, -0.1391] (0/30) |
+| pop_head  |       70 | -0.0992 [-0.1277, -0.0702] (1/20) | -0.0910 [-0.1191, -0.0668] (0/10) | -0.0965 [-0.1183, -0.0763] (1/30) |
+| pop_head  |       90 | -0.0267 [-0.0384, -0.0168] (2/20) | -0.0206 [-0.0311, -0.0113] (0/10) | -0.0247 [-0.0331, -0.0173] (2/30) |
+| CE_low    |       50 | -0.2029 [-0.2356, -0.1642] (0/20) | -0.1944 [-0.2545, -0.1418] (0/10) | -0.2001 [-0.2304, -0.1713] (0/30) |
+| CE_low    |       70 | -0.1118 [-0.1390, -0.0826] (1/20) | -0.1086 [-0.1398, -0.0806] (0/10) | -0.1107 [-0.1312, -0.0911] (1/30) |
+| CE_low    |       90 | -0.0255 [-0.0365, -0.0151] (3/20) | -0.0276 [-0.0369, -0.0198] (0/10) | -0.0262 [-0.0340, -0.0189] (3/30) |
+| Srel      |       50 | -0.4724 [-0.5191, -0.4159] (0/20) | -0.5852 [-0.6793, -0.4883] (0/10) | -0.5100 [-0.5614, -0.4577] (0/30) |
+| Srel      |       70 | -0.2768 [-0.3091, -0.2385] (0/20) | -0.3704 [-0.4610, -0.2766] (0/10) | -0.3080 [-0.3519, -0.2657] (0/30) |
+| comb      |       50 | -0.1874 [-0.2213, -0.1536] (0/20) | -0.2277 [-0.2664, -0.1900] (0/10) | -0.2008 [-0.2281, -0.1731] (0/30) |
+| comb      |       70 | -0.1088 [-0.1316, -0.0874] (0/20) | -0.1153 [-0.1421, -0.0869] (0/10) | -0.1110 [-0.1287, -0.0932] (0/30) |
+| Srank     |       50 | -0.2155 [-0.2511, -0.1785] (0/20) | -0.2912 [-0.3603, -0.2202] (0/10) | -0.2407 [-0.2763, -0.2044] (0/30) |
+| Srank     |       70 | -0.1189 [-0.1399, -0.0979] (0/20) | -0.1876 [-0.2522, -0.1273] (0/10) | -0.1418 [-0.1705, -0.1141] (0/30) |
+| pop_tail  |       50 | -0.6114 [-0.6870, -0.5371] (0/20) | -0.7136 [-0.8133, -0.6028] (0/10) | -0.6455 [-0.7082, -0.5821] (0/30) |
+| pop_tail  |       70 | -0.4482 [-0.5334, -0.3710] (0/20) | -0.5644 [-0.6841, -0.4335] (0/10) | -0.4869 [-0.5577, -0.4179] (0/30) |
+
+## Selection, LightGCN at 50%: RPA
+
+| set       | SC_low                            | Random_s0                         | SC_low - Random_s0                 |
+|:----------|:----------------------------------|:----------------------------------|:-----------------------------------|
+| 20 main   | -0.2051 [-0.2850, -0.1348] (1/20) | -0.3162 [-0.3710, -0.2610] (0/20) | +0.1112 [+0.0347, +0.1841] (15/20) |
+| 10 added  | -0.1498 [-0.2199, -0.0831] (1/10) | -0.2393 [-0.3540, -0.1399] (1/10) | +0.0896 [+0.0029, +0.1998] (7/10)  |
+| 30 pooled | -0.1866 [-0.2451, -0.1335] (2/30) | -0.2906 [-0.3438, -0.2336] (1/30) | +0.1040 [+0.0432, +0.1617] (22/30) |
+
+## Long tail (Step 3, cap lifted), 50% kept: long-tail RPA, mean [CI] (datasets positive / n)
+
+Groups: 11 main (as reported; rules marked * new, exploratory): 11; 8 main newly included (exploratory): 8; 10 added: 10; pooled (all passing rule ii): 29. Rules marked * were not in the earlier long-tail report (new on the 11 as well, exploratory). Pooled = all datasets passing rule (ii), labelled pooled.
+
+Rule (ii) failures (full-data long-tail NDCG@10 = 0): | dataset   | group   |   full_longtail_ndcg |
+|:----------|:--------|---------------------:|
+| steam     | main    |                    0 |
+
+| rule              | 11 main                            | 8 main newly included            | 10 added                          | pooled                             |
+|:------------------|:-----------------------------------|:---------------------------------|:----------------------------------|:-----------------------------------|
+| SC_low            | -0.3779 [-0.5148, -0.2133] (1/11)  | -0.4870 [-0.5853, -0.3383] (0/8) | -0.4324 [-0.5544, -0.2635] (1/10) | -0.4268 [-0.5031, -0.3391] (2/29)  |
+| pop_head          | -0.7806 [-0.9294, -0.6011] (0/11)  | -0.6499 [-0.7166, -0.5789] (0/8) | -0.6898 [-0.7590, -0.6115] (0/10) | -0.7132 [-0.7853, -0.6416] (0/29)  |
+| SC_high *         | +1.0452 [+0.3334, +1.8836] (9/11)  | +0.2924 [-0.2260, +0.9009] (3/8) | -0.1007 [-0.3664, +0.1395] (5/10) | +0.4424 [+0.0912, +0.8755] (17/29) |
+| SVDho_low *       | -0.3566 [-0.4968, -0.1850] (1/11)  | -0.4763 [-0.5814, -0.3156] (1/8) | -0.3974 [-0.5354, -0.1977] (1/10) | -0.4037 [-0.4889, -0.3029] (3/29)  |
+| Sim *             | -0.0857 [-0.4399, +0.3408] (4/11)  | +0.4946 [+0.0387, +1.0370] (5/8) | +0.3789 [+0.0721, +0.7647] (7/10) | +0.2346 [-0.0086, +0.5042] (16/29) |
+| CE_low            | -0.4934 [-0.5778, -0.4050] (0/11)  | -0.4854 [-0.5727, -0.3695] (0/8) | -0.5380 [-0.5988, -0.4786] (0/10) | -0.5066 [-0.5532, -0.4571] (0/29)  |
+| Temporal *        | +0.1287 [-0.4053, +0.9282] (1/6)   | +0.1532 [-0.2388, +0.7015] (3/7) | -0.0196 [-0.3636, +0.3642] (2/8)  | +0.0804 [-0.1857, +0.3929] (6/21)  |
+| Random            | -0.6321 [-0.8208, -0.3630] (1/11)  | -0.4396 [-0.5577, -0.3117] (0/8) | -0.5309 [-0.6393, -0.4024] (0/10) | -0.5441 [-0.6502, -0.4300] (1/29)  |
+| Srel              | +2.6179 [+1.4093, +3.9241] (11/11) | +0.2319 [-0.2118, +0.7066] (4/8) | +0.4882 [-0.1006, +1.2436] (5/10) | +1.2253 [+0.5925, +1.9720] (20/29) |
+| comb              | -0.6163 [-0.7501, -0.4755] (0/11)  | -0.5536 [-0.6120, -0.4887] (0/8) | -0.5246 [-0.6222, -0.4035] (0/10) | -0.5674 [-0.6339, -0.4987] (0/29)  |
+| Srank             | -0.3759 [-0.5039, -0.2358] (1/11)  | -0.4995 [-0.5856, -0.3815] (0/8) | -0.4079 [-0.5361, -0.2506] (1/10) | -0.4210 [-0.4959, -0.3407] (2/29)  |
+| pop_tail          | +4.0835 [+2.1028, +6.2807] (11/11) | +0.6127 [-0.0597, +1.5016] (5/8) | +1.7775 [+0.1738, +4.2421] (6/10) | +2.3309 [+1.2015, +3.6159] (22/29) |
+| SC_low - pop_head | +0.4027 [+0.3031, +0.5003] (11/11) | +0.1629 [+0.0417, +0.3551] (8/8) | +0.2573 [+0.1079, +0.4452] (9/10) | +0.2864 [+0.2020, +0.3816] (28/29) |
+
+| rule                                 | 11 main                               | 8 main newly included               | 10 added                             | pooled                                |
+|:-------------------------------------|:--------------------------------------|:------------------------------------|:-------------------------------------|:--------------------------------------|
+| SC_low - pop_head (absolute NDCG@10) | +0.00838 [+0.00231, +0.01777] (11/11) | +0.00077 [+0.00021, +0.00148] (8/8) | +0.00581 [+0.00044, +0.01531] (9/10) | +0.00540 [+0.00166, +0.01033] (28/29) |
+
+Side check, ta-feng (own EASE evaluation, unrounded; not RecBole): overall and long-tail NDCG@10 at 50%
+
+|           |   ndcg_longtail |   ndcg_all |
+|:----------|----------------:|-----------:|
+| Random_s0 |        0.003183 |   0.039714 |
+| Random_s1 |        0.003264 |   0.039685 |
+| Random_s2 |        0.002818 |   0.039701 |
+| SC_low    |        0.003519 |   0.047757 |
+
+
+## H11 and H13 (Step 5)
+
+## H11 breakdown (pre-specified on 30, as reported in Experiment 5; 20 and 10 descriptive)
+
+| set                             | spread                            | n_beat                              |
+|:--------------------------------|:----------------------------------|:------------------------------------|
+| 20 main                         | +0.350 [-0.23, +0.79], p = 0.0649 | +0.719 [+0.39, +0.90], p = 0.000175 |
+| 10 added                        | +0.248 [-0.48, +0.80], p = 0.244  | +0.851 [+0.39, +1.00], p = 0.000896 |
+| 30 (pre-specified, as reported) | +0.354 [-0.09, +0.71], p = 0.0275 | +0.788 [+0.56, +0.90], p = 1.14e-07 |
+
+## H13 on the datasets with 1-5 ratings (same rule; 7 main as reported, 2 added)
+
+| set                  |   n | mean AUC(SC) [bootstrap CI]   | CI above 0.5   |   one-sided t p | AUC > 0.5   |
+|:---------------------|----:|:------------------------------|:---------------|----------------:|:------------|
+| 7 main (as reported) |   7 | 0.5580 [0.5338, 0.5797]       | True           |          0.0026 | 7/7         |
+| 2 added              |   2 | 0.5217 [0.5015, 0.5419]       | True           |        nan      | 2/2         |
+| 9 pooled             |   9 | 0.5500 [0.5276, 0.5720]       | True           |          0.0016 | 9/9         |
+
+Added datasets, AUC per score:
+
+| dataset                           |   share_noise |     SC |   SVD_heldout |   SVD_insample |   CE_loss |    Sim |   popularity |
+|:----------------------------------|--------------:|-------:|--------------:|---------------:|----------:|-------:|-------------:|
+| Amazon_Electronics                |        0.107  | 0.5419 |        0.541  |         0.5485 |    0.534  | 0.4753 |       0.5306 |
+| Amazon_Clothing_Shoes_and_Jewelry |        0.0995 | 0.5015 |        0.5015 |         0.5103 |    0.5076 | 0.497  |       0.5055 |
+
+Excluded added datasets: gowalla (no ratings in the training file); foursquare_TKY (no ratings in the training file); tmall-buy (no ratings in the training file); retailrocket-view (no ratings in the training file); ta-feng (no ratings in the training file); mind (no ratings in the training file); KGRec-music (no ratings in the training file); Alibaba-iFashion (no ratings in the training file)
+
 
 ## H12 (subsample check) on 20 / 10 / 30
 
@@ -92,3 +415,58 @@ Datasets with a non-positive delta:
 | 400k: rho                 | +0.848 [+0.53, +0.97], p = 1.16e-06 | +0.770 [+0.25, +0.99], p = 0.00461  | +0.895 [+0.75, +0.96], p = 1.19e-11 |
 | 400k: excluded (infinite) | none                                | none                                | none                                |
 ```
+
+
+## Deviations and corrections
+
+From EXP6_DEVIATIONS.md:
+
+### 2026-12-16 20:10 -03: EASE on CPU, segmentation faults with 2 BLAS threads (infrastructure)
+What: 16 EASE runs on the two largest catalogs (gowalla, 36,810 items; Alibaba-iFashion, 40,682 items) exited with
+signal 11 within 35-220 s (results/exp6/ext30/failures.log; failed records kept in results/exp6/ext30/failed_runs/).
+All 16 ran on the second CPU worker, started with OMP/MKL_NUM_THREADS = 2. A rerun of gowalla B_Random_s0_q50 with
+faulthandler and 2 threads crashed in numpy.linalg.inv (OpenBLAS) called by RecBole's EASE.__init__; the same run
+with 4 threads passed that point; four other runs on these two datasets with 4 threads (first CPU worker) had
+already succeeded (gowalla B_SC_low_q50, A_noisy, A_Random_s1; Alibaba-iFashion B_Random_s2_q50).
+Change: the second CPU worker runs with 4 threads, like the first. The 16 runs are re-run unchanged (same condition,
+same code, same settings). Nothing else changes; no result had been looked at for these runs. Thread count changes
+only the order of floating-point operations in the inverse.
+Delay: about 4 hours on H5' and H6', which need these runs.
+
+### 2026-12-18 09:35 -03: one EASE run killed (signal 9), most likely out of memory (infrastructure)
+What: Alibaba-iFashion B_CE_low_q70 (EASE, CPU) was killed with signal 9 after 2,554 s (2026-12-17 12:30). At that
+time three processes on the largest catalog (40,682 items) ran at once: this run (about 40 GB), Alibaba-iFashion
+B_pop_tail_q70 on the other CPU worker (about 40 GB) and the Step 3 long-tail evaluation of Alibaba-iFashion on the
+CPU (about 45 GB), above the 125 GB of the machine. The kernel log is not readable by this account, so the out-of-
+memory kill is inferred from the memory use, not confirmed.
+Change: the run is re-run unchanged on the remaining CPU worker (the second CPU worker had finished its queue); no
+other CPU EASE run is started alongside the long-tail CPU evaluation. Failed record kept in failed_runs/.
+
+
+Corrections in the analysis code, caught before any result was reported (not deviations of the design):
+- H12 report script (2026-12-18): the first version used the stored seed-0 metric on the 400k side; Experiment 5 averages
+  the metric over the 400k instances of the three seeds. The 20-main Spearman came out +0.698 instead of the reported
+  +0.683; the metric was computed on the 24 400k instances of the added datasets (exp6x_h12.py metric400) and the script
+  fixed; the 20-main values now reproduce Experiment 5 exactly (18/20, +0.683). The first output was deleted, not reported.
+- Step 4 prepare (2026-12-16): exp1_rerun.prepare stopped on a column mismatch (the recency variant of the Experiment 1
+  structural metrics exists only with timestamps); the wrapper fills those descriptive columns with NaN (not used by H12).
+- Long-tail table (2026-12-18): the bootstrap resamples by position; the 11 main datasets are taken in the order of the
+  earlier report so the reported intervals are reproduced exactly.
+- RecBole stores NDCG@10 rounded to 4 decimals and no per-user values; the run values are used as stored (ta-feng: the
+  three Random seeds at 50% are all 0.0397). Side check with the unrounded own-EASE evaluation (different evaluator):
+  overall NDCG@10 0.039714 / 0.039685 / 0.039701 for Random_s0-s2 (SC_low 0.047757); see the long-tail section.
+
+## Wall-clock cost
+
+| step                                                      |   process_hours | wall                                |
+|:----------------------------------------------------------|----------------:|:------------------------------------|
+| Step 2 scores (50 conditions)                             |            11.3 | 2026-12-16 12:19 - 2026-12-16 14:55 |
+| Step 2 training, GPU (290 runs)                           |             4.8 |                                     |
+| Step 2 training, CPU EASE (270 runs + 17 failed attempts) |            84.2 | 2026-12-16 12:49 - 2026-12-18 10:07 |
+| Step 4 H12 models on 100k samples (270 runs)              |             6.5 | 2026-12-16 14:52 - 2026-12-16 21:42 |
+| Step 4 metric on 400k instances (24)                      |           nan   | 2026-12-18 09:31 - 2026-12-18 09:58 |
+| Step 3 long tail (310 evaluations)                        |           nan   | 2026-12-17 11:38 - 2026-12-18 19:29 |
+
+Total elapsed: 2026-12-16 12:19 to 2026-12-18 19:29 (about 55 hours), mostly CPU EASE on the five catalogs above
+25,000 items and the CPU long-tail evaluations of the large catalogs. Per-dataset values of every analysis:
+results/exp6/per_dataset_30.csv (one row per dataset, analysis and quantity; column group = main/added).

@@ -1,0 +1,2614 @@
+dataset,group,analysis,quantity,value
+Alibaba-iFashion,added,selection EASE,RPA CE_low q50,-0.346938775510204
+Alibaba-iFashion,added,selection EASE,RPA CE_low q70,-0.17857142857142855
+Alibaba-iFashion,added,selection EASE,RPA CE_low q90,-0.04081632653061218
+Alibaba-iFashion,added,selection EASE,RPA Random q10,-0.9523809523809523
+Alibaba-iFashion,added,selection EASE,RPA Random q30,-0.8792517006802721
+Alibaba-iFashion,added,selection EASE,RPA Random q50,-0.6904761904761904
+Alibaba-iFashion,added,selection EASE,RPA Random q70,-0.46428571428571425
+Alibaba-iFashion,added,selection EASE,RPA Random q90,-0.14795918367346939
+Alibaba-iFashion,added,selection EASE,RPA SC_high q10,-0.9693877551020408
+Alibaba-iFashion,added,selection EASE,RPA SC_high q30,-0.9132653061224489
+Alibaba-iFashion,added,selection EASE,RPA SC_high q50,-0.7959183673469388
+Alibaba-iFashion,added,selection EASE,RPA SC_high q70,-0.6683673469387755
+Alibaba-iFashion,added,selection EASE,RPA SC_high q90,-0.3571428571428571
+Alibaba-iFashion,added,selection EASE,RPA SC_low q10,-0.6479591836734694
+Alibaba-iFashion,added,selection EASE,RPA SC_low q30,-0.42857142857142855
+Alibaba-iFashion,added,selection EASE,RPA SC_low q50,-0.260204081632653
+Alibaba-iFashion,added,selection EASE,RPA SC_low q70,-0.17857142857142855
+Alibaba-iFashion,added,selection EASE,RPA SC_low q90,-0.03571428571428568
+Alibaba-iFashion,added,selection EASE,RPA SVDho_low q50,-0.25
+Alibaba-iFashion,added,selection EASE,RPA SVDho_low q70,-0.17346938775510207
+Alibaba-iFashion,added,selection EASE,RPA SVDho_low q90,-0.030612244897959176
+Alibaba-iFashion,added,selection EASE,RPA Sim q50,-0.7040816326530612
+Alibaba-iFashion,added,selection EASE,RPA Sim q70,-0.5255102040816326
+Alibaba-iFashion,added,selection EASE,RPA Sim q90,-0.19897959183673475
+Alibaba-iFashion,added,selection EASE,RPA Srank q50,-0.2908163265306123
+Alibaba-iFashion,added,selection EASE,RPA Srank q70,-0.16836734693877556
+Alibaba-iFashion,added,selection EASE,RPA Srel q50,-0.7244897959183674
+Alibaba-iFashion,added,selection EASE,RPA Srel q70,-0.4183673469387755
+Alibaba-iFashion,added,selection EASE,RPA comb q50,-0.260204081632653
+Alibaba-iFashion,added,selection EASE,RPA comb q70,-0.16326530612244888
+Alibaba-iFashion,added,selection EASE,RPA pop_head q50,-0.28061224489795916
+Alibaba-iFashion,added,selection EASE,RPA pop_head q70,-0.16326530612244888
+Alibaba-iFashion,added,selection EASE,RPA pop_head q90,-0.051020408163265356
+Alibaba-iFashion,added,selection EASE,RPA pop_tail q50,-0.7806122448979592
+Alibaba-iFashion,added,selection EASE,RPA pop_tail q70,-0.596938775510204
+Amazon_Books,main,selection EASE,RPA CE_low q50,-0.3126684636118599
+Amazon_Books,main,selection EASE,RPA CE_low q70,-0.2075471698113208
+Amazon_Books,main,selection EASE,RPA CE_low q90,-0.04043126684636122
+Amazon_Books,main,selection EASE,RPA Random q10,-0.7825696316262354
+Amazon_Books,main,selection EASE,RPA Random q30,-0.6990116801437557
+Amazon_Books,main,selection EASE,RPA Random q50,-0.5220125786163522
+Amazon_Books,main,selection EASE,RPA Random q70,-0.326145552560647
+Amazon_Books,main,selection EASE,RPA Random q90,-0.07097933513027856
+Amazon_Books,main,selection EASE,RPA SC_high q10,-0.8194070080862533
+Amazon_Books,main,selection EASE,RPA SC_high q30,-0.7493261455525607
+Amazon_Books,main,selection EASE,RPA SC_high q50,-0.5902964959568734
+Amazon_Books,main,selection EASE,RPA SC_high q70,-0.38544474393531
+Amazon_Books,main,selection EASE,RPA SC_high q90,-0.11859838274932617
+Amazon_Books,main,selection EASE,RPA SC_low q10,-0.5633423180592992
+Amazon_Books,main,selection EASE,RPA SC_low q30,-0.4663072776280323
+Amazon_Books,main,selection EASE,RPA SC_low q50,-0.32614555256064687
+Amazon_Books,main,selection EASE,RPA SC_low q70,-0.2129380053908356
+Amazon_Books,main,selection EASE,RPA SC_low q90,-0.03773584905660373
+Amazon_Books,main,selection EASE,RPA SVDho_low q50,-0.3288409703504044
+Amazon_Books,main,selection EASE,RPA SVDho_low q70,-0.215633423180593
+Amazon_Books,main,selection EASE,RPA SVDho_low q90,-0.03773584905660373
+Amazon_Books,main,selection EASE,RPA Sim q50,-0.3881401617250674
+Amazon_Books,main,selection EASE,RPA Sim q70,-0.24258760107816713
+Amazon_Books,main,selection EASE,RPA Sim q90,-0.03773584905660373
+Amazon_Books,main,selection EASE,RPA Srank q50,-0.3315363881401618
+Amazon_Books,main,selection EASE,RPA Srank q70,-0.215633423180593
+Amazon_Books,main,selection EASE,RPA Srel q50,-0.4636118598382749
+Amazon_Books,main,selection EASE,RPA Srel q70,-0.2749326145552561
+Amazon_Books,main,selection EASE,RPA Temporal q10,-0.5876010781671159
+Amazon_Books,main,selection EASE,RPA Temporal q30,-0.4393530997304583
+Amazon_Books,main,selection EASE,RPA Temporal q50,-0.22911051212938005
+Amazon_Books,main,selection EASE,RPA Temporal q70,-0.12398921832884097
+Amazon_Books,main,selection EASE,RPA Temporal q90,-0.021563342318059356
+Amazon_Books,main,selection EASE,RPA comb q50,-0.29380053908355797
+Amazon_Books,main,selection EASE,RPA comb q70,-0.19676549865229112
+Amazon_Books,main,selection EASE,RPA pop_head q50,-0.3180592991913747
+Amazon_Books,main,selection EASE,RPA pop_head q70,-0.20215633423180593
+Amazon_Books,main,selection EASE,RPA pop_head q90,-0.061994609164420574
+Amazon_Books,main,selection EASE,RPA pop_tail q50,-0.5660377358490566
+Amazon_Books,main,selection EASE,RPA pop_tail q70,-0.37466307277628036
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA CE_low q50,-0.17164179104477612
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA CE_low q70,-0.08955223880597012
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA CE_low q90,-0.014925373134328396
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Random q10,-0.8009950248756219
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Random q30,-0.818407960199005
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Random q50,-0.6840796019900497
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Random q70,-0.41542288557213936
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Random q90,-0.08706467661691554
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_high q10,-0.8059701492537313
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_high q30,-0.8134328358208955
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_high q50,-0.8059701492537313
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_high q70,-0.6343283582089553
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_high q90,-0.15671641791044785
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_low q10,-0.6641791044776121
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_low q30,-0.5970149253731343
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_low q50,-0.5074626865671642
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_low q70,-0.4104477611940298
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SC_low q90,-0.17910447761194037
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SVDho_low q50,-0.5
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SVDho_low q70,-0.41791044776119407
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA SVDho_low q90,-0.17910447761194037
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Sim q50,-0.917910447761194
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Sim q70,-0.8656716417910448
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Sim q90,-0.6044776119402985
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Srank q50,-0.5
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Srank q70,-0.40298507462686567
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Srel q50,-0.835820895522388
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Srel q70,-0.6268656716417911
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Temporal q10,-0.746268656716418
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Temporal q30,-0.746268656716418
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Temporal q50,-0.5895522388059702
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Temporal q70,-0.3358208955223881
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA Temporal q90,-0.05223880597014932
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA comb q50,-0.3358208955223881
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA comb q70,-0.15671641791044785
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA pop_head q50,-0.12686567164179105
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA pop_head q70,-0.0671641791044776
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA pop_head q90,-0.007462686567164263
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA pop_tail q50,-0.9552238805970149
+Amazon_Clothing_Shoes_and_Jewelry,added,selection EASE,RPA pop_tail q70,-0.9029850746268656
+Amazon_Electronics,added,selection EASE,RPA CE_low q50,-0.1403508771929825
+Amazon_Electronics,added,selection EASE,RPA CE_low q70,-0.07017543859649125
+Amazon_Electronics,added,selection EASE,RPA CE_low q90,-0.01754385964912285
+Amazon_Electronics,added,selection EASE,RPA Random q10,-0.6403508771929824
+Amazon_Electronics,added,selection EASE,RPA Random q30,-0.6374269005847953
+Amazon_Electronics,added,selection EASE,RPA Random q50,-0.4795321637426901
+Amazon_Electronics,added,selection EASE,RPA Random q70,-0.2807017543859649
+Amazon_Electronics,added,selection EASE,RPA Random q90,-0.04678362573099402
+Amazon_Electronics,added,selection EASE,RPA SC_high q10,-0.7105263157894737
+Amazon_Electronics,added,selection EASE,RPA SC_high q30,-0.7456140350877193
+Amazon_Electronics,added,selection EASE,RPA SC_high q50,-0.6754385964912281
+Amazon_Electronics,added,selection EASE,RPA SC_high q70,-0.4736842105263158
+Amazon_Electronics,added,selection EASE,RPA SC_high q90,-0.12280701754385966
+Amazon_Electronics,added,selection EASE,RPA SC_low q10,-0.4649122807017544
+Amazon_Electronics,added,selection EASE,RPA SC_low q30,-0.4210526315789474
+Amazon_Electronics,added,selection EASE,RPA SC_low q50,-0.2894736842105264
+Amazon_Electronics,added,selection EASE,RPA SC_low q70,-0.21929824561403513
+Amazon_Electronics,added,selection EASE,RPA SC_low q90,-0.052631578947368404
+Amazon_Electronics,added,selection EASE,RPA SVDho_low q50,-0.3070175438596491
+Amazon_Electronics,added,selection EASE,RPA SVDho_low q70,-0.25438596491228066
+Amazon_Electronics,added,selection EASE,RPA SVDho_low q90,-0.052631578947368404
+Amazon_Electronics,added,selection EASE,RPA Sim q50,-0.7105263157894737
+Amazon_Electronics,added,selection EASE,RPA Sim q70,-0.543859649122807
+Amazon_Electronics,added,selection EASE,RPA Sim q90,-0.13157894736842102
+Amazon_Electronics,added,selection EASE,RPA Srank q50,-0.32456140350877194
+Amazon_Electronics,added,selection EASE,RPA Srank q70,-0.22807017543859648
+Amazon_Electronics,added,selection EASE,RPA Srel q50,-0.5877192982456141
+Amazon_Electronics,added,selection EASE,RPA Srel q70,-0.3859649122807018
+Amazon_Electronics,added,selection EASE,RPA Temporal q10,-0.4473684210526316
+Amazon_Electronics,added,selection EASE,RPA Temporal q30,-0.368421052631579
+Amazon_Electronics,added,selection EASE,RPA Temporal q50,-0.1666666666666667
+Amazon_Electronics,added,selection EASE,RPA Temporal q70,-0.09649122807017546
+Amazon_Electronics,added,selection EASE,RPA Temporal q90,-0.01754385964912285
+Amazon_Electronics,added,selection EASE,RPA comb q50,-0.20175438596491227
+Amazon_Electronics,added,selection EASE,RPA comb q70,-0.11403508771929831
+Amazon_Electronics,added,selection EASE,RPA pop_head q50,-0.1403508771929825
+Amazon_Electronics,added,selection EASE,RPA pop_head q70,-0.07894736842105261
+Amazon_Electronics,added,selection EASE,RPA pop_head q90,-0.01754385964912285
+Amazon_Electronics,added,selection EASE,RPA pop_tail q50,-0.8508771929824561
+Amazon_Electronics,added,selection EASE,RPA pop_tail q70,-0.7192982456140351
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA CE_low q50,-0.1647058823529412
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA CE_low q70,-0.06470588235294118
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA CE_low q90,-0.005882352941176639
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Random q10,-0.7470588235294118
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Random q30,-0.7137254901960784
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Random q50,-0.5352941176470589
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Random q70,-0.33137254901960794
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Random q90,-0.06666666666666667
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_high q10,-0.8176470588235294
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_high q30,-0.8294117647058824
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_high q50,-0.7764705882352941
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_high q70,-0.6176470588235295
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_high q90,-0.19411764705882356
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_low q10,-0.411764705882353
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_low q30,-0.3470588235294118
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_low q50,-0.24705882352941178
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_low q70,-0.15294117647058833
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SC_low q90,-0.029411764705882377
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SVDho_low q50,-0.25294117647058834
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SVDho_low q70,-0.15882352941176475
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA SVDho_low q90,-0.029411764705882377
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Sim q50,-0.6705882352941176
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Sim q70,-0.48823529411764716
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Sim q90,-0.12352941176470594
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Srank q50,-0.2647058823529412
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Srank q70,-0.15294117647058833
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Srel q50,-0.611764705882353
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Srel q70,-0.37647058823529417
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Temporal q10,-0.6823529411764706
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Temporal q30,-0.611764705882353
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Temporal q50,-0.4352941176470589
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Temporal q70,-0.2176470588235295
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA Temporal q90,-0.01764705882352951
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA comb q50,-0.19411764705882356
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA comb q70,-0.09411764705882357
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA pop_head q50,-0.1647058823529412
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA pop_head q70,-0.0823529411764707
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA pop_head q90,-0.005882352941176639
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA pop_tail q50,-0.8588235294117648
+Amazon_Grocery_and_Gourmet_Food,main,selection EASE,RPA pop_tail q70,-0.6647058823529411
+Amazon_Movies_and_TV,main,selection EASE,RPA CE_low q50,-0.23381294964028773
+Amazon_Movies_and_TV,main,selection EASE,RPA CE_low q70,-0.1294964028776978
+Amazon_Movies_and_TV,main,selection EASE,RPA CE_low q90,-0.02877697841726614
+Amazon_Movies_and_TV,main,selection EASE,RPA Random q10,-0.7062350119904076
+Amazon_Movies_and_TV,main,selection EASE,RPA Random q30,-0.6546762589928058
+Amazon_Movies_and_TV,main,selection EASE,RPA Random q50,-0.47002398081534763
+Amazon_Movies_and_TV,main,selection EASE,RPA Random q70,-0.28177458033573133
+Amazon_Movies_and_TV,main,selection EASE,RPA Random q90,-0.05755395683453228
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_high q10,-0.7697841726618705
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_high q30,-0.737410071942446
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_high q50,-0.564748201438849
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_high q70,-0.3669064748201438
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_high q90,-0.08992805755395679
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_low q10,-0.5107913669064749
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_low q30,-0.4280575539568345
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_low q50,-0.30935251798561153
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_low q70,-0.20503597122302147
+Amazon_Movies_and_TV,main,selection EASE,RPA SC_low q90,-0.04676258992805752
+Amazon_Movies_and_TV,main,selection EASE,RPA SVDho_low q50,-0.3129496402877698
+Amazon_Movies_and_TV,main,selection EASE,RPA SVDho_low q70,-0.21582733812949637
+Amazon_Movies_and_TV,main,selection EASE,RPA SVDho_low q90,-0.05395683453237403
+Amazon_Movies_and_TV,main,selection EASE,RPA Sim q50,-0.4136690647482015
+Amazon_Movies_and_TV,main,selection EASE,RPA Sim q70,-0.24460431654676248
+Amazon_Movies_and_TV,main,selection EASE,RPA Sim q90,-0.05755395683453228
+Amazon_Movies_and_TV,main,selection EASE,RPA Srank q50,-0.29856115107913667
+Amazon_Movies_and_TV,main,selection EASE,RPA Srank q70,-0.21223021582733811
+Amazon_Movies_and_TV,main,selection EASE,RPA Srel q50,-0.5107913669064749
+Amazon_Movies_and_TV,main,selection EASE,RPA Srel q70,-0.3129496402877698
+Amazon_Movies_and_TV,main,selection EASE,RPA Temporal q10,-0.48201438848920863
+Amazon_Movies_and_TV,main,selection EASE,RPA Temporal q30,-0.3489208633093524
+Amazon_Movies_and_TV,main,selection EASE,RPA Temporal q50,-0.20863309352517986
+Amazon_Movies_and_TV,main,selection EASE,RPA Temporal q70,-0.11510791366906468
+Amazon_Movies_and_TV,main,selection EASE,RPA Temporal q90,-0.014388489208633008
+Amazon_Movies_and_TV,main,selection EASE,RPA comb q50,-0.2697841726618705
+Amazon_Movies_and_TV,main,selection EASE,RPA comb q70,-0.17625899280575533
+Amazon_Movies_and_TV,main,selection EASE,RPA pop_head q50,-0.21942446043165462
+Amazon_Movies_and_TV,main,selection EASE,RPA pop_head q70,-0.13309352517985606
+Amazon_Movies_and_TV,main,selection EASE,RPA pop_head q90,-0.03597122302158264
+Amazon_Movies_and_TV,main,selection EASE,RPA pop_tail q50,-0.672661870503597
+Amazon_Movies_and_TV,main,selection EASE,RPA pop_tail q70,-0.44604316546762585
+BeerAdvocate,main,selection EASE,RPA CE_low q50,-0.16894977168949765
+BeerAdvocate,main,selection EASE,RPA CE_low q70,-0.10958904109589039
+BeerAdvocate,main,selection EASE,RPA CE_low q90,-0.04337899543378993
+BeerAdvocate,main,selection EASE,RPA Random q10,-0.743531202435312
+BeerAdvocate,main,selection EASE,RPA Random q30,-0.6012176560121765
+BeerAdvocate,main,selection EASE,RPA Random q50,-0.4931506849315069
+BeerAdvocate,main,selection EASE,RPA Random q70,-0.39041095890410954
+BeerAdvocate,main,selection EASE,RPA Random q90,-0.1940639269406393
+BeerAdvocate,main,selection EASE,RPA SC_high q10,-0.769406392694064
+BeerAdvocate,main,selection EASE,RPA SC_high q30,-0.7534246575342466
+BeerAdvocate,main,selection EASE,RPA SC_high q50,-0.7420091324200914
+BeerAdvocate,main,selection EASE,RPA SC_high q70,-0.684931506849315
+BeerAdvocate,main,selection EASE,RPA SC_high q90,-0.5136986301369862
+BeerAdvocate,main,selection EASE,RPA SC_low q10,-0.3698630136986301
+BeerAdvocate,main,selection EASE,RPA SC_low q30,-0.1803652968036529
+BeerAdvocate,main,selection EASE,RPA SC_low q50,-0.13470319634703187
+BeerAdvocate,main,selection EASE,RPA SC_low q70,-0.08219178082191779
+BeerAdvocate,main,selection EASE,RPA SC_low q90,-0.04337899543378993
+BeerAdvocate,main,selection EASE,RPA SVDho_low q50,-0.13926940639269408
+BeerAdvocate,main,selection EASE,RPA SVDho_low q70,-0.07762557077625572
+BeerAdvocate,main,selection EASE,RPA SVDho_low q90,-0.04109589041095882
+BeerAdvocate,main,selection EASE,RPA Sim q50,-0.07305936073059364
+BeerAdvocate,main,selection EASE,RPA Sim q70,-0.052511415525114076
+BeerAdvocate,main,selection EASE,RPA Sim q90,-0.027397260273972598
+BeerAdvocate,main,selection EASE,RPA Srank q50,-0.16210045662100447
+BeerAdvocate,main,selection EASE,RPA Srank q70,-0.10045662100456623
+BeerAdvocate,main,selection EASE,RPA Srel q50,-0.48173515981735154
+BeerAdvocate,main,selection EASE,RPA Srel q70,-0.31050228310502276
+BeerAdvocate,main,selection EASE,RPA Temporal q10,-0.6575342465753424
+BeerAdvocate,main,selection EASE,RPA Temporal q30,-0.4337899543378995
+BeerAdvocate,main,selection EASE,RPA Temporal q50,-0.3744292237442922
+BeerAdvocate,main,selection EASE,RPA Temporal q70,-0.30821917808219174
+BeerAdvocate,main,selection EASE,RPA Temporal q90,-0.2146118721461187
+BeerAdvocate,main,selection EASE,RPA comb q50,-0.13470319634703187
+BeerAdvocate,main,selection EASE,RPA comb q70,-0.06392694063926933
+BeerAdvocate,main,selection EASE,RPA pop_head q50,-0.09589041095890401
+BeerAdvocate,main,selection EASE,RPA pop_head q70,-0.05707762557077615
+BeerAdvocate,main,selection EASE,RPA pop_head q90,-0.013698630136986219
+BeerAdvocate,main,selection EASE,RPA pop_tail q50,-0.6757990867579908
+BeerAdvocate,main,selection EASE,RPA pop_tail q70,-0.4885844748858447
+Behance,main,selection EASE,RPA CE_low q50,-0.23857868020304568
+Behance,main,selection EASE,RPA CE_low q70,-0.13705583756345166
+Behance,main,selection EASE,RPA CE_low q90,-0.02030456852791866
+Behance,main,selection EASE,RPA Random q10,-0.8003384094754653
+Behance,main,selection EASE,RPA Random q30,-0.6598984771573603
+Behance,main,selection EASE,RPA Random q50,-0.45008460236886627
+Behance,main,selection EASE,RPA Random q70,-0.2690355329949237
+Behance,main,selection EASE,RPA Random q90,-0.07445008460236878
+Behance,main,selection EASE,RPA SC_high q10,-0.8274111675126903
+Behance,main,selection EASE,RPA SC_high q30,-0.6649746192893401
+Behance,main,selection EASE,RPA SC_high q50,-0.4416243654822335
+Behance,main,selection EASE,RPA SC_high q70,-0.3553299492385787
+Behance,main,selection EASE,RPA SC_high q90,-0.10152284263959382
+Behance,main,selection EASE,RPA SC_low q10,-0.482233502538071
+Behance,main,selection EASE,RPA SC_low q30,-0.4010152284263959
+Behance,main,selection EASE,RPA SC_low q50,-0.2741116751269035
+Behance,main,selection EASE,RPA SC_low q70,-0.1573604060913705
+Behance,main,selection EASE,RPA SC_low q90,-0.015228426395938995
+Behance,main,selection EASE,RPA SVDho_low q50,-0.26903553299492383
+Behance,main,selection EASE,RPA SVDho_low q70,-0.1675126903553298
+Behance,main,selection EASE,RPA SVDho_low q90,-0.0253807106598985
+Behance,main,selection EASE,RPA Sim q50,-0.2081218274111675
+Behance,main,selection EASE,RPA Sim q70,-0.15228426395939082
+Behance,main,selection EASE,RPA Sim q90,-0.0253807106598985
+Behance,main,selection EASE,RPA Srank q50,-0.28934010152284256
+Behance,main,selection EASE,RPA Srank q70,-0.1421319796954315
+Behance,main,selection EASE,RPA Srel q50,-0.3553299492385787
+Behance,main,selection EASE,RPA Srel q70,-0.2081218274111675
+Behance,main,selection EASE,RPA Temporal q10,-0.416243654822335
+Behance,main,selection EASE,RPA Temporal q30,-0.22335025380710657
+Behance,main,selection EASE,RPA Temporal q50,-0.18781725888324866
+Behance,main,selection EASE,RPA Temporal q70,-0.09644670050761417
+Behance,main,selection EASE,RPA Temporal q90,-0.02030456852791866
+Behance,main,selection EASE,RPA comb q50,-0.299492385786802
+Behance,main,selection EASE,RPA comb q70,-0.17766497461928935
+Behance,main,selection EASE,RPA pop_head q50,-0.299492385786802
+Behance,main,selection EASE,RPA pop_head q70,-0.182741116751269
+Behance,main,selection EASE,RPA pop_head q90,-0.055837563451776664
+Behance,main,selection EASE,RPA pop_tail q50,-0.3908629441624365
+Behance,main,selection EASE,RPA pop_tail q70,-0.2335025380710659
+DianPing,main,selection EASE,RPA CE_low q50,-0.30624999999999997
+DianPing,main,selection EASE,RPA CE_low q70,-0.14375
+DianPing,main,selection EASE,RPA CE_low q90,-0.03125000000000003
+DianPing,main,selection EASE,RPA Random q10,-0.7895833333333333
+DianPing,main,selection EASE,RPA Random q30,-0.7020833333333334
+DianPing,main,selection EASE,RPA Random q50,-0.4875
+DianPing,main,selection EASE,RPA Random q70,-0.3291666666666667
+DianPing,main,selection EASE,RPA Random q90,-0.12708333333333333
+DianPing,main,selection EASE,RPA SC_high q10,-0.7875
+DianPing,main,selection EASE,RPA SC_high q30,-0.675
+DianPing,main,selection EASE,RPA SC_high q50,-0.47500000000000003
+DianPing,main,selection EASE,RPA SC_high q70,-0.30624999999999997
+DianPing,main,selection EASE,RPA SC_high q90,-0.11249999999999996
+DianPing,main,selection EASE,RPA SC_low q10,-0.625
+DianPing,main,selection EASE,RPA SC_low q30,-0.47500000000000003
+DianPing,main,selection EASE,RPA SC_low q50,-0.31875000000000003
+DianPing,main,selection EASE,RPA SC_low q70,-0.15625000000000003
+DianPing,main,selection EASE,RPA SC_low q90,-0.05624999999999998
+DianPing,main,selection EASE,RPA SVDho_low q50,-0.32499999999999996
+DianPing,main,selection EASE,RPA SVDho_low q70,-0.16249999999999998
+DianPing,main,selection EASE,RPA SVDho_low q90,-0.06250000000000006
+DianPing,main,selection EASE,RPA Sim q50,-0.2625
+DianPing,main,selection EASE,RPA Sim q70,-0.13750000000000004
+DianPing,main,selection EASE,RPA Sim q90,-0.025000000000000064
+DianPing,main,selection EASE,RPA Srank q50,-0.30000000000000004
+DianPing,main,selection EASE,RPA Srank q70,-0.16249999999999998
+DianPing,main,selection EASE,RPA Srel q50,-0.4875
+DianPing,main,selection EASE,RPA Srel q70,-0.31250000000000006
+DianPing,main,selection EASE,RPA Temporal q10,-0.625
+DianPing,main,selection EASE,RPA Temporal q30,-0.4875
+DianPing,main,selection EASE,RPA Temporal q50,-0.3375
+DianPing,main,selection EASE,RPA Temporal q70,-0.23749999999999996
+DianPing,main,selection EASE,RPA Temporal q90,-0.05624999999999998
+DianPing,main,selection EASE,RPA comb q50,-0.2875
+DianPing,main,selection EASE,RPA comb q70,-0.17500000000000002
+DianPing,main,selection EASE,RPA pop_head q50,-0.30000000000000004
+DianPing,main,selection EASE,RPA pop_head q70,-0.20625000000000004
+DianPing,main,selection EASE,RPA pop_head q90,-0.050000000000000024
+DianPing,main,selection EASE,RPA pop_tail q50,-0.4625
+DianPing,main,selection EASE,RPA pop_tail q70,-0.30000000000000004
+Food,main,selection EASE,RPA CE_low q50,-0.05797101449275365
+Food,main,selection EASE,RPA CE_low q70,0.0
+Food,main,selection EASE,RPA CE_low q90,0.007246376811594159
+Food,main,selection EASE,RPA Random q10,-0.8019323671497585
+Food,main,selection EASE,RPA Random q30,-0.5314009661835749
+Food,main,selection EASE,RPA Random q50,-0.3285024154589371
+Food,main,selection EASE,RPA Random q70,-0.20048309178743967
+Food,main,selection EASE,RPA Random q90,-0.06521739130434781
+Food,main,selection EASE,RPA SC_high q10,-0.8043478260869564
+Food,main,selection EASE,RPA SC_high q30,-0.7753623188405797
+Food,main,selection EASE,RPA SC_high q50,-0.7753623188405797
+Food,main,selection EASE,RPA SC_high q70,-0.7391304347826088
+Food,main,selection EASE,RPA SC_high q90,-0.48550724637681153
+Food,main,selection EASE,RPA SC_low q10,-0.21739130434782603
+Food,main,selection EASE,RPA SC_low q30,-0.15217391304347822
+Food,main,selection EASE,RPA SC_low q50,-0.11594202898550718
+Food,main,selection EASE,RPA SC_low q70,-0.07971014492753625
+Food,main,selection EASE,RPA SC_low q90,-0.04347826086956521
+Food,main,selection EASE,RPA SVDho_low q50,-0.10869565217391301
+Food,main,selection EASE,RPA SVDho_low q70,-0.07971014492753625
+Food,main,selection EASE,RPA SVDho_low q90,-0.05072463768115937
+Food,main,selection EASE,RPA Sim q50,-0.681159420289855
+Food,main,selection EASE,RPA Sim q70,-0.48550724637681153
+Food,main,selection EASE,RPA Sim q90,-0.23188405797101447
+Food,main,selection EASE,RPA Srank q50,-0.13768115942028977
+Food,main,selection EASE,RPA Srank q70,-0.08695652173913042
+Food,main,selection EASE,RPA Srel q50,-0.3405797101449275
+Food,main,selection EASE,RPA Srel q70,-0.14492753623188406
+Food,main,selection EASE,RPA Temporal q10,-0.7391304347826088
+Food,main,selection EASE,RPA Temporal q30,-0.4782608695652174
+Food,main,selection EASE,RPA Temporal q50,-0.28260869565217384
+Food,main,selection EASE,RPA Temporal q70,-0.10869565217391301
+Food,main,selection EASE,RPA Temporal q90,-0.014492753623188444
+Food,main,selection EASE,RPA comb q50,-0.10144927536231886
+Food,main,selection EASE,RPA comb q70,-0.07971014492753625
+Food,main,selection EASE,RPA pop_head q50,-0.10144927536231886
+Food,main,selection EASE,RPA pop_head q70,-0.028985507246376763
+Food,main,selection EASE,RPA pop_head q90,-0.021739130434782605
+Food,main,selection EASE,RPA pop_tail q50,-0.9347826086956522
+Food,main,selection EASE,RPA pop_tail q70,-0.8478260869565217
+GoodReads,main,selection EASE,RPA CE_low q50,-0.22562553925798107
+GoodReads,main,selection EASE,RPA CE_low q70,-0.12899050905953413
+GoodReads,main,selection EASE,RPA CE_low q90,-0.03623813632441768
+GoodReads,main,selection EASE,RPA Random q10,-0.8685648547598505
+GoodReads,main,selection EASE,RPA Random q30,-0.7309462180040264
+GoodReads,main,selection EASE,RPA Random q50,-0.5825424216278401
+GoodReads,main,selection EASE,RPA Random q70,-0.42349726775956287
+GoodReads,main,selection EASE,RPA Random q90,-0.19269485188380786
+GoodReads,main,selection EASE,RPA SC_high q10,-0.9387402933563417
+GoodReads,main,selection EASE,RPA SC_high q30,-0.8274374460742019
+GoodReads,main,selection EASE,RPA SC_high q50,-0.7036238136324419
+GoodReads,main,selection EASE,RPA SC_high q70,-0.5871440897325281
+GoodReads,main,selection EASE,RPA SC_high q90,-0.3856773080241588
+GoodReads,main,selection EASE,RPA SC_low q10,-0.43917169974115616
+GoodReads,main,selection EASE,RPA SC_low q30,-0.2088006902502157
+GoodReads,main,selection EASE,RPA SC_low q50,-0.09836065573770499
+GoodReads,main,selection EASE,RPA SC_low q70,-0.05176876617773948
+GoodReads,main,selection EASE,RPA SC_low q90,-0.008196721311475464
+GoodReads,main,selection EASE,RPA SVDho_low q50,-0.09534081104400348
+GoodReads,main,selection EASE,RPA SVDho_low q70,-0.05565142364106986
+GoodReads,main,selection EASE,RPA SVDho_low q90,-0.007765314926660897
+GoodReads,main,selection EASE,RPA Sim q50,-0.21397756686798966
+GoodReads,main,selection EASE,RPA Sim q70,-0.1000862812769629
+GoodReads,main,selection EASE,RPA Sim q90,-0.024590163934426274
+GoodReads,main,selection EASE,RPA Srank q50,-0.09361518550474546
+GoodReads,main,selection EASE,RPA Srank q70,-0.0465918895599655
+GoodReads,main,selection EASE,RPA Srel q50,-0.5263157894736843
+GoodReads,main,selection EASE,RPA Srel q70,-0.2864538395168249
+GoodReads,main,selection EASE,RPA comb q50,-0.11302847282139776
+GoodReads,main,selection EASE,RPA comb q70,-0.039689387402933624
+GoodReads,main,selection EASE,RPA pop_head q50,-0.13287316652286452
+GoodReads,main,selection EASE,RPA pop_head q70,-0.06255392579810187
+GoodReads,main,selection EASE,RPA pop_head q90,-0.012510785159620421
+GoodReads,main,selection EASE,RPA pop_tail q50,-0.6130284728213977
+GoodReads,main,selection EASE,RPA pop_tail q70,-0.457290767903365
+KGRec-music,added,selection EASE,RPA CE_low q50,-0.3342435827416713
+KGRec-music,added,selection EASE,RPA CE_low q70,-0.18541780447842712
+KGRec-music,added,selection EASE,RPA CE_low q90,-0.05570726379027861
+KGRec-music,added,selection EASE,RPA Random q10,-0.9180775532495905
+KGRec-music,added,selection EASE,RPA Random q30,-0.80202075368651
+KGRec-music,added,selection EASE,RPA Random q50,-0.6873293282359367
+KGRec-music,added,selection EASE,RPA Random q70,-0.5320407791734936
+KGRec-music,added,selection EASE,RPA Random q90,-0.25914800655379566
+KGRec-music,added,selection EASE,RPA SC_high q10,-0.9339158929546696
+KGRec-music,added,selection EASE,RPA SC_high q30,-0.7523211359912616
+KGRec-music,added,selection EASE,RPA SC_high q50,-0.5996723102129984
+KGRec-music,added,selection EASE,RPA SC_high q70,-0.4628618241398143
+KGRec-music,added,selection EASE,RPA SC_high q90,-0.2864554888039324
+KGRec-music,added,selection EASE,RPA SC_low q10,-0.5660841070453304
+KGRec-music,added,selection EASE,RPA SC_low q30,-0.2214636810486073
+KGRec-music,added,selection EASE,RPA SC_low q50,-0.07427635172037138
+KGRec-music,added,selection EASE,RPA SC_low q70,-0.016657564172583423
+KGRec-music,added,selection EASE,RPA SC_low q90,0.001092299290005341
+KGRec-music,added,selection EASE,RPA SVDho_low q50,-0.07209175314036055
+KGRec-music,added,selection EASE,RPA SVDho_low q70,-0.013926815947569766
+KGRec-music,added,selection EASE,RPA SVDho_low q90,0.0
+KGRec-music,added,selection EASE,RPA Sim q50,-0.08492626979792467
+KGRec-music,added,selection EASE,RPA Sim q70,-0.020207536865101086
+KGRec-music,added,selection EASE,RPA Sim q90,-0.006280720917531469
+KGRec-music,added,selection EASE,RPA Srank q50,-0.07946477334789735
+KGRec-music,added,selection EASE,RPA Srank q70,-0.016384489350081934
+KGRec-music,added,selection EASE,RPA Srel q50,-0.39295466957946484
+KGRec-music,added,selection EASE,RPA Srel q70,-0.20180229382850906
+KGRec-music,added,selection EASE,RPA comb q50,-0.1097760786455489
+KGRec-music,added,selection EASE,RPA comb q70,-0.025122883670125724
+KGRec-music,added,selection EASE,RPA pop_head q50,-0.15428727471327155
+KGRec-music,added,selection EASE,RPA pop_head q70,-0.05243036592026228
+KGRec-music,added,selection EASE,RPA pop_head q90,-0.0008192244675041575
+KGRec-music,added,selection EASE,RPA pop_tail q50,-0.44620425996723106
+KGRec-music,added,selection EASE,RPA pop_tail q70,-0.27307482250136544
+RateBeer,main,selection EASE,RPA CE_low q50,-0.20673076923076916
+RateBeer,main,selection EASE,RPA CE_low q70,-0.11538461538461536
+RateBeer,main,selection EASE,RPA CE_low q90,-0.0256410256410256
+RateBeer,main,selection EASE,RPA Random q10,-0.7884615384615385
+RateBeer,main,selection EASE,RPA Random q30,-0.6394230769230768
+RateBeer,main,selection EASE,RPA Random q50,-0.5496794871794871
+RateBeer,main,selection EASE,RPA Random q70,-0.3819444444444444
+RateBeer,main,selection EASE,RPA Random q90,-0.20619658119658107
+RateBeer,main,selection EASE,RPA SC_high q10,-0.875
+RateBeer,main,selection EASE,RPA SC_high q30,-0.8141025641025641
+RateBeer,main,selection EASE,RPA SC_high q50,-0.7628205128205128
+RateBeer,main,selection EASE,RPA SC_high q70,-0.6201923076923077
+RateBeer,main,selection EASE,RPA SC_high q90,-0.38461538461538464
+RateBeer,main,selection EASE,RPA SC_low q10,-0.39262820512820507
+RateBeer,main,selection EASE,RPA SC_low q30,-0.1794871794871794
+RateBeer,main,selection EASE,RPA SC_low q50,-0.08173076923076925
+RateBeer,main,selection EASE,RPA SC_low q70,-0.05769230769230768
+RateBeer,main,selection EASE,RPA SC_low q90,-0.030448717948717934
+RateBeer,main,selection EASE,RPA SVDho_low q50,-0.10096153846153846
+RateBeer,main,selection EASE,RPA SVDho_low q70,-0.03365384615384612
+RateBeer,main,selection EASE,RPA SVDho_low q90,-0.028846153846153785
+RateBeer,main,selection EASE,RPA Sim q50,-0.09775641025641017
+RateBeer,main,selection EASE,RPA Sim q70,-0.0801282051282051
+RateBeer,main,selection EASE,RPA Sim q90,-0.02403846153846145
+RateBeer,main,selection EASE,RPA Srank q50,-0.07371794871794872
+RateBeer,main,selection EASE,RPA Srank q70,-0.05608974358974353
+RateBeer,main,selection EASE,RPA Srel q50,-0.5769230769230769
+RateBeer,main,selection EASE,RPA Srel q70,-0.32692307692307687
+RateBeer,main,selection EASE,RPA Temporal q10,-0.6490384615384615
+RateBeer,main,selection EASE,RPA Temporal q30,-0.4342948717948718
+RateBeer,main,selection EASE,RPA Temporal q50,-0.3717948717948718
+RateBeer,main,selection EASE,RPA Temporal q70,-0.3237179487179487
+RateBeer,main,selection EASE,RPA Temporal q90,-0.20833333333333331
+RateBeer,main,selection EASE,RPA comb q50,-0.06089743589743587
+RateBeer,main,selection EASE,RPA comb q70,-0.0512820512820512
+RateBeer,main,selection EASE,RPA pop_head q50,-0.06891025641025639
+RateBeer,main,selection EASE,RPA pop_head q70,-0.04006410256410249
+RateBeer,main,selection EASE,RPA pop_head q90,-0.004807692307692223
+RateBeer,main,selection EASE,RPA pop_tail q50,-0.673076923076923
+RateBeer,main,selection EASE,RPA pop_tail q70,-0.4935897435897435
+RentTheRunway,main,selection EASE,RPA CE_low q50,-0.24096385542168675
+RentTheRunway,main,selection EASE,RPA CE_low q70,-0.22891566265060237
+RentTheRunway,main,selection EASE,RPA CE_low q90,-0.09638554216867475
+RentTheRunway,main,selection EASE,RPA Random q10,-0.5943775100401606
+RentTheRunway,main,selection EASE,RPA Random q30,-0.5301204819277108
+RentTheRunway,main,selection EASE,RPA Random q50,-0.5542168674698795
+RentTheRunway,main,selection EASE,RPA Random q70,-0.2971887550200803
+RentTheRunway,main,selection EASE,RPA Random q90,-0.09638554216867475
+RentTheRunway,main,selection EASE,RPA SC_high q10,-0.710843373493976
+RentTheRunway,main,selection EASE,RPA SC_high q30,-0.710843373493976
+RentTheRunway,main,selection EASE,RPA SC_high q50,-0.5180722891566265
+RentTheRunway,main,selection EASE,RPA SC_high q70,-0.4216867469879519
+RentTheRunway,main,selection EASE,RPA SC_high q90,-0.1566265060240964
+RentTheRunway,main,selection EASE,RPA SC_low q10,-0.39759036144578314
+RentTheRunway,main,selection EASE,RPA SC_low q30,-0.3132530120481928
+RentTheRunway,main,selection EASE,RPA SC_low q50,-0.28915662650602414
+RentTheRunway,main,selection EASE,RPA SC_low q70,-0.12048192771084337
+RentTheRunway,main,selection EASE,RPA SC_low q90,-0.036144578313253004
+RentTheRunway,main,selection EASE,RPA SVDho_low q50,-0.3012048192771085
+RentTheRunway,main,selection EASE,RPA SVDho_low q70,-0.14457831325301201
+RentTheRunway,main,selection EASE,RPA SVDho_low q90,-0.04819277108433727
+RentTheRunway,main,selection EASE,RPA Sim q50,-0.4216867469879519
+RentTheRunway,main,selection EASE,RPA Sim q70,-0.4216867469879519
+RentTheRunway,main,selection EASE,RPA Sim q90,-0.06024096385542174
+RentTheRunway,main,selection EASE,RPA Srank q50,-0.34939759036144574
+RentTheRunway,main,selection EASE,RPA Srank q70,-0.14457831325301201
+RentTheRunway,main,selection EASE,RPA Srel q50,-0.6385542168674698
+RentTheRunway,main,selection EASE,RPA Srel q70,-0.3373493975903615
+RentTheRunway,main,selection EASE,RPA Temporal q10,-0.5301204819277109
+RentTheRunway,main,selection EASE,RPA Temporal q30,-0.4698795180722891
+RentTheRunway,main,selection EASE,RPA Temporal q50,-0.3253012048192771
+RentTheRunway,main,selection EASE,RPA Temporal q70,-0.34939759036144574
+RentTheRunway,main,selection EASE,RPA Temporal q90,-0.14457831325301201
+RentTheRunway,main,selection EASE,RPA comb q50,-0.19277108433734938
+RentTheRunway,main,selection EASE,RPA comb q70,-0.13253012048192775
+RentTheRunway,main,selection EASE,RPA pop_head q50,-0.16867469879518074
+RentTheRunway,main,selection EASE,RPA pop_head q70,-0.16867469879518074
+RentTheRunway,main,selection EASE,RPA pop_head q90,-0.036144578313253004
+RentTheRunway,main,selection EASE,RPA pop_tail q50,-0.6265060240963856
+RentTheRunway,main,selection EASE,RPA pop_tail q70,-0.5180722891566265
+Twitch-100k,main,selection EASE,RPA CE_low q50,-0.25
+Twitch-100k,main,selection EASE,RPA CE_low q70,-0.19565217391304343
+Twitch-100k,main,selection EASE,RPA CE_low q90,-0.05434782608695657
+Twitch-100k,main,selection EASE,RPA Random q10,-0.6231884057971014
+Twitch-100k,main,selection EASE,RPA Random q30,-0.40579710144927544
+Twitch-100k,main,selection EASE,RPA Random q50,-0.23550724637681159
+Twitch-100k,main,selection EASE,RPA Random q70,-0.18840579710144928
+Twitch-100k,main,selection EASE,RPA Random q90,-0.09057971014492755
+Twitch-100k,main,selection EASE,RPA SC_high q10,-0.5869565217391305
+Twitch-100k,main,selection EASE,RPA SC_high q30,-0.3695652173913044
+Twitch-100k,main,selection EASE,RPA SC_high q50,-0.11956521739130438
+Twitch-100k,main,selection EASE,RPA SC_high q70,-0.08695652173913047
+Twitch-100k,main,selection EASE,RPA SC_high q90,0.021739130434782667
+Twitch-100k,main,selection EASE,RPA SC_low q10,-0.5108695652173914
+Twitch-100k,main,selection EASE,RPA SC_low q30,-0.42391304347826086
+Twitch-100k,main,selection EASE,RPA SC_low q50,-0.3043478260869565
+Twitch-100k,main,selection EASE,RPA SC_low q70,-0.1847826086956522
+Twitch-100k,main,selection EASE,RPA SC_low q90,-0.07608695652173905
+Twitch-100k,main,selection EASE,RPA SVDho_low q50,-0.3043478260869565
+Twitch-100k,main,selection EASE,RPA SVDho_low q70,-0.1847826086956522
+Twitch-100k,main,selection EASE,RPA SVDho_low q90,-0.07608695652173905
+Twitch-100k,main,selection EASE,RPA Sim q50,-0.04347826086956515
+Twitch-100k,main,selection EASE,RPA Sim q70,-0.032608695652173905
+Twitch-100k,main,selection EASE,RPA Sim q90,0.021739130434782667
+Twitch-100k,main,selection EASE,RPA Srank q50,-0.3152173913043478
+Twitch-100k,main,selection EASE,RPA Srank q70,-0.1630434782608695
+Twitch-100k,main,selection EASE,RPA Srel q50,-0.1630434782608695
+Twitch-100k,main,selection EASE,RPA Srel q70,-0.10869565217391296
+Twitch-100k,main,selection EASE,RPA Temporal q10,-0.10869565217391296
+Twitch-100k,main,selection EASE,RPA Temporal q30,0.22826086956521732
+Twitch-100k,main,selection EASE,RPA Temporal q50,0.3369565217391305
+Twitch-100k,main,selection EASE,RPA Temporal q70,0.3152173913043478
+Twitch-100k,main,selection EASE,RPA Temporal q90,0.05434782608695657
+Twitch-100k,main,selection EASE,RPA comb q50,-0.3152173913043478
+Twitch-100k,main,selection EASE,RPA comb q70,-0.1847826086956522
+Twitch-100k,main,selection EASE,RPA pop_head q50,-0.25
+Twitch-100k,main,selection EASE,RPA pop_head q70,-0.20652173913043476
+Twitch-100k,main,selection EASE,RPA pop_head q90,-0.09782608695652172
+Twitch-100k,main,selection EASE,RPA pop_tail q50,-0.2173913043478261
+Twitch-100k,main,selection EASE,RPA pop_tail q70,-0.06521739130434781
+anime,main,selection EASE,RPA CE_low q50,-0.27808069792802625
+anime,main,selection EASE,RPA CE_low q70,-0.15076335877862598
+anime,main,selection EASE,RPA CE_low q90,-0.04034896401308625
+anime,main,selection EASE,RPA Random q10,-0.8719556524900036
+anime,main,selection EASE,RPA Random q30,-0.7430025445292621
+anime,main,selection EASE,RPA Random q50,-0.6166848418756816
+anime,main,selection EASE,RPA Random q70,-0.4613776808433297
+anime,main,selection EASE,RPA Random q90,-0.20928753180661588
+anime,main,selection EASE,RPA SC_high q10,-0.8557797164667393
+anime,main,selection EASE,RPA SC_high q30,-0.7625408942202835
+anime,main,selection EASE,RPA SC_high q50,-0.6453107960741549
+anime,main,selection EASE,RPA SC_high q70,-0.5288985823336968
+anime,main,selection EASE,RPA SC_high q90,-0.32933478735005456
+anime,main,selection EASE,RPA SC_low q10,-0.6616684841875682
+anime,main,selection EASE,RPA SC_low q30,-0.3901308615049073
+anime,main,selection EASE,RPA SC_low q50,-0.21919302071973834
+anime,main,selection EASE,RPA SC_low q70,-0.10741548527808067
+anime,main,selection EASE,RPA SC_low q90,-0.028625954198473306
+anime,main,selection EASE,RPA SVDho_low q50,-0.22818974918211557
+anime,main,selection EASE,RPA SVDho_low q70,-0.10932388222464565
+anime,main,selection EASE,RPA SVDho_low q90,-0.032442748091603114
+anime,main,selection EASE,RPA Sim q50,-0.20801526717557262
+anime,main,selection EASE,RPA Sim q70,-0.1098691384950927
+anime,main,selection EASE,RPA Sim q90,-0.023718647764449402
+anime,main,selection EASE,RPA Srank q50,-0.22491821155943298
+anime,main,selection EASE,RPA Srank q70,-0.11395856052344602
+anime,main,selection EASE,RPA Srel q50,-0.43756815703380586
+anime,main,selection EASE,RPA Srel q70,-0.24727371864776446
+anime,main,selection EASE,RPA comb q50,-0.24018538713195203
+anime,main,selection EASE,RPA comb q70,-0.11723009814612878
+anime,main,selection EASE,RPA pop_head q50,-0.23882224645583428
+anime,main,selection EASE,RPA pop_head q70,-0.11532170119956381
+anime,main,selection EASE,RPA pop_head q90,-0.029716466739367557
+anime,main,selection EASE,RPA pop_tail q50,-0.5242639040348964
+anime,main,selection EASE,RPA pop_tail q70,-0.3530534351145038
+book-crossing,main,selection EASE,RPA CE_low q50,-0.29574861367837335
+book-crossing,main,selection EASE,RPA CE_low q70,-0.1626617375231054
+book-crossing,main,selection EASE,RPA CE_low q90,-0.03512014787430682
+book-crossing,main,selection EASE,RPA Random q10,-0.8983364140480592
+book-crossing,main,selection EASE,RPA Random q30,-0.7430683918669131
+book-crossing,main,selection EASE,RPA Random q50,-0.5452865064695009
+book-crossing,main,selection EASE,RPA Random q70,-0.34134319162045607
+book-crossing,main,selection EASE,RPA Random q90,-0.11275415896487974
+book-crossing,main,selection EASE,RPA SC_high q10,-0.9205175600739371
+book-crossing,main,selection EASE,RPA SC_high q30,-0.8502772643253235
+book-crossing,main,selection EASE,RPA SC_high q50,-0.7467652495378928
+book-crossing,main,selection EASE,RPA SC_high q70,-0.5434380776340111
+book-crossing,main,selection EASE,RPA SC_high q90,-0.1977818853974122
+book-crossing,main,selection EASE,RPA SC_low q10,-0.5896487985212568
+book-crossing,main,selection EASE,RPA SC_low q30,-0.38817005545286515
+book-crossing,main,selection EASE,RPA SC_low q50,-0.23659889094269868
+book-crossing,main,selection EASE,RPA SC_low q70,-0.13678373382624776
+book-crossing,main,selection EASE,RPA SC_low q90,-0.04436229205175599
+book-crossing,main,selection EASE,RPA SVDho_low q50,-0.22735674676524964
+book-crossing,main,selection EASE,RPA SVDho_low q70,-0.13678373382624776
+book-crossing,main,selection EASE,RPA SVDho_low q90,-0.04621072088724588
+book-crossing,main,selection EASE,RPA Sim q50,-0.32347504621072093
+book-crossing,main,selection EASE,RPA Sim q70,-0.1552680221811461
+book-crossing,main,selection EASE,RPA Sim q90,-0.03881700554528659
+book-crossing,main,selection EASE,RPA Srank q50,-0.2513863216266174
+book-crossing,main,selection EASE,RPA Srank q70,-0.1330868761552681
+book-crossing,main,selection EASE,RPA Srel q50,-0.41404805914972276
+book-crossing,main,selection EASE,RPA Srel q70,-0.20147874306839186
+book-crossing,main,selection EASE,RPA comb q50,-0.20517560073937163
+book-crossing,main,selection EASE,RPA comb q70,-0.11829944547134941
+book-crossing,main,selection EASE,RPA pop_head q50,-0.23475046210720893
+book-crossing,main,selection EASE,RPA pop_head q70,-0.12199630314232905
+book-crossing,main,selection EASE,RPA pop_head q90,-0.029574861367837414
+book-crossing,main,selection EASE,RPA pop_tail q50,-0.6654343807763402
+book-crossing,main,selection EASE,RPA pop_tail q70,-0.3918669131238448
+foursquare_TKY,added,selection EASE,RPA CE_low q50,-0.06347438752783977
+foursquare_TKY,added,selection EASE,RPA CE_low q70,-0.039532293986637095
+foursquare_TKY,added,selection EASE,RPA CE_low q90,-0.013363028953229472
+foursquare_TKY,added,selection EASE,RPA Random q10,-0.8216406829992576
+foursquare_TKY,added,selection EASE,RPA Random q30,-0.4417223459539718
+foursquare_TKY,added,selection EASE,RPA Random q50,-0.2989977728285079
+foursquare_TKY,added,selection EASE,RPA Random q70,-0.20322939866369713
+foursquare_TKY,added,selection EASE,RPA Random q90,-0.07275426874536008
+foursquare_TKY,added,selection EASE,RPA SC_high q10,-0.5579064587973275
+foursquare_TKY,added,selection EASE,RPA SC_high q30,-0.3802895322939867
+foursquare_TKY,added,selection EASE,RPA SC_high q50,-0.3073496659242762
+foursquare_TKY,added,selection EASE,RPA SC_high q70,-0.22216035634743886
+foursquare_TKY,added,selection EASE,RPA SC_high q90,-0.1135857461024499
+foursquare_TKY,added,selection EASE,RPA SC_low q10,-0.7243875278396436
+foursquare_TKY,added,selection EASE,RPA SC_low q30,-0.5306236080178174
+foursquare_TKY,added,selection EASE,RPA SC_low q50,-0.3079064587973275
+foursquare_TKY,added,selection EASE,RPA SC_low q70,-0.17650334075723834
+foursquare_TKY,added,selection EASE,RPA SC_low q90,-0.09688195991091313
+foursquare_TKY,added,selection EASE,RPA SVDho_low q50,-0.4320712694877506
+foursquare_TKY,added,selection EASE,RPA SVDho_low q70,-0.28953229398663705
+foursquare_TKY,added,selection EASE,RPA SVDho_low q90,-0.15478841870824064
+foursquare_TKY,added,selection EASE,RPA Sim q50,-0.13251670378619163
+foursquare_TKY,added,selection EASE,RPA Sim q70,-0.05456570155902006
+foursquare_TKY,added,selection EASE,RPA Sim q90,-0.005567928730512254
+foursquare_TKY,added,selection EASE,RPA Srank q50,-0.34298440979955463
+foursquare_TKY,added,selection EASE,RPA Srank q70,-0.20489977728285078
+foursquare_TKY,added,selection EASE,RPA Srel q50,-0.6419821826280624
+foursquare_TKY,added,selection EASE,RPA Srel q70,-0.41314031180400895
+foursquare_TKY,added,selection EASE,RPA Temporal q10,-0.5885300668151449
+foursquare_TKY,added,selection EASE,RPA Temporal q30,-0.2577951002227172
+foursquare_TKY,added,selection EASE,RPA Temporal q50,-0.15979955456570158
+foursquare_TKY,added,selection EASE,RPA Temporal q70,-0.09242761692650335
+foursquare_TKY,added,selection EASE,RPA Temporal q90,-0.026726057906458787
+foursquare_TKY,added,selection EASE,RPA comb q50,-0.2422048997772829
+foursquare_TKY,added,selection EASE,RPA comb q70,-0.09020044543429855
+foursquare_TKY,added,selection EASE,RPA pop_head q50,-0.06236080178173728
+foursquare_TKY,added,selection EASE,RPA pop_head q70,-0.027282850779510107
+foursquare_TKY,added,selection EASE,RPA pop_head q90,-0.002783964365256127
+foursquare_TKY,added,selection EASE,RPA pop_tail q50,-0.8435412026726059
+foursquare_TKY,added,selection EASE,RPA pop_tail q70,-0.6820712694877505
+gowalla,added,selection EASE,RPA CE_low q50,-0.21759809750297263
+gowalla,added,selection EASE,RPA CE_low q70,-0.12841854934601654
+gowalla,added,selection EASE,RPA CE_low q90,-0.04280618311533879
+gowalla,added,selection EASE,RPA Random q10,-0.8414585810543004
+gowalla,added,selection EASE,RPA Random q30,-0.6714229092350377
+gowalla,added,selection EASE,RPA Random q50,-0.4419342053111375
+gowalla,added,selection EASE,RPA Random q70,-0.27665477606024574
+gowalla,added,selection EASE,RPA Random q90,-0.08481965913594917
+gowalla,added,selection EASE,RPA SC_high q10,-0.821640903686088
+gowalla,added,selection EASE,RPA SC_high q30,-0.718192627824019
+gowalla,added,selection EASE,RPA SC_high q50,-0.595719381688466
+gowalla,added,selection EASE,RPA SC_high q70,-0.47324613555291317
+gowalla,added,selection EASE,RPA SC_high q90,-0.2651605231866825
+gowalla,added,selection EASE,RPA SC_low q10,-0.5279429250891795
+gowalla,added,selection EASE,RPA SC_low q30,-0.3983353151010701
+gowalla,added,selection EASE,RPA SC_low q50,-0.2889417360285374
+gowalla,added,selection EASE,RPA SC_low q70,-0.17954815695600462
+gowalla,added,selection EASE,RPA SC_low q90,-0.06302021403091557
+gowalla,added,selection EASE,RPA SVDho_low q50,-0.2913198573127229
+gowalla,added,selection EASE,RPA SVDho_low q70,-0.17954815695600462
+gowalla,added,selection EASE,RPA SVDho_low q90,-0.06420927467300819
+gowalla,added,selection EASE,RPA Sim q50,-0.530321046373365
+gowalla,added,selection EASE,RPA Sim q70,-0.4030915576694411
+gowalla,added,selection EASE,RPA Sim q90,-0.1700356718192627
+gowalla,added,selection EASE,RPA Srank q50,-0.2758620689655172
+gowalla,added,selection EASE,RPA Srank q70,-0.1819262782401902
+gowalla,added,selection EASE,RPA Srel q50,-0.6599286563614744
+gowalla,added,selection EASE,RPA Srel q70,-0.5124851367419738
+gowalla,added,selection EASE,RPA Temporal q10,-0.713436385255648
+gowalla,added,selection EASE,RPA Temporal q30,-0.5041617122473245
+gowalla,added,selection EASE,RPA Temporal q50,-0.33769322235434
+gowalla,added,selection EASE,RPA Temporal q70,-0.1997621878715814
+gowalla,added,selection EASE,RPA Temporal q90,-0.07372175980975026
+gowalla,added,selection EASE,RPA comb q50,-0.22829964328180732
+gowalla,added,selection EASE,RPA comb q70,-0.1414982164090368
+gowalla,added,selection EASE,RPA pop_head q50,-0.20689655172413793
+gowalla,added,selection EASE,RPA pop_head q70,-0.12485136741973836
+gowalla,added,selection EASE,RPA pop_head q90,-0.04280618311533879
+gowalla,added,selection EASE,RPA pop_tail q50,-0.6646848989298454
+gowalla,added,selection EASE,RPA pop_tail q70,-0.5612366230677764
+lastfm,main,selection EASE,RPA CE_low q50,-0.15782551512494522
+lastfm,main,selection EASE,RPA CE_low q70,-0.0675142481367821
+lastfm,main,selection EASE,RPA CE_low q90,0.0021920210434020187
+lastfm,main,selection EASE,RPA Random q10,-0.8468507964343124
+lastfm,main,selection EASE,RPA Random q30,-0.6324711383895951
+lastfm,main,selection EASE,RPA Random q50,-0.48487505480052606
+lastfm,main,selection EASE,RPA Random q70,-0.3266111354669005
+lastfm,main,selection EASE,RPA Random q90,-0.11968434896975007
+lastfm,main,selection EASE,RPA SC_high q10,-0.8526961858833845
+lastfm,main,selection EASE,RPA SC_high q30,-0.7316966242875932
+lastfm,main,selection EASE,RPA SC_high q50,-0.6063130206049977
+lastfm,main,selection EASE,RPA SC_high q70,-0.4563787812362999
+lastfm,main,selection EASE,RPA SC_high q90,-0.23191582639193337
+lastfm,main,selection EASE,RPA SC_low q10,-0.5992985532661113
+lastfm,main,selection EASE,RPA SC_low q30,-0.3735203857957036
+lastfm,main,selection EASE,RPA SC_low q50,-0.2362998684787374
+lastfm,main,selection EASE,RPA SC_low q70,-0.11749232792634805
+lastfm,main,selection EASE,RPA SC_low q90,-0.03331871985971063
+lastfm,main,selection EASE,RPA SVDho_low q50,-0.2590968873301183
+lastfm,main,selection EASE,RPA SVDho_low q70,-0.1521262604121
+lastfm,main,selection EASE,RPA SVDho_low q90,-0.056992547128452364
+lastfm,main,selection EASE,RPA Sim q50,-0.09425690486628668
+lastfm,main,selection EASE,RPA Sim q70,-0.022797018851381017
+lastfm,main,selection EASE,RPA Sim q90,0.010083296799649262
+lastfm,main,selection EASE,RPA Srank q50,-0.2590968873301183
+lastfm,main,selection EASE,RPA Srank q70,-0.14774221832529597
+lastfm,main,selection EASE,RPA Srel q50,-0.568610258658483
+lastfm,main,selection EASE,RPA Srel q70,-0.3410784743533538
+lastfm,main,selection EASE,RPA comb q50,-0.22270933800964482
+lastfm,main,selection EASE,RPA comb q70,-0.12099956159579126
+lastfm,main,selection EASE,RPA pop_head q50,-0.16571679088119246
+lastfm,main,selection EASE,RPA pop_head q70,-0.07584392810170983
+lastfm,main,selection EASE,RPA pop_head q90,-0.014905743095133654
+lastfm,main,selection EASE,RPA pop_tail q50,-0.6510302498903989
+lastfm,main,selection EASE,RPA pop_tail q70,-0.45594037702761947
+mind,added,selection EASE,RPA CE_low q50,-0.13580246913580238
+mind,added,selection EASE,RPA CE_low q70,-0.0781893004115226
+mind,added,selection EASE,RPA CE_low q90,-0.024691358024691353
+mind,added,selection EASE,RPA Random q10,-0.522633744855967
+mind,added,selection EASE,RPA Random q30,-0.37997256515775035
+mind,added,selection EASE,RPA Random q50,-0.2592592592592593
+mind,added,selection EASE,RPA Random q70,-0.17283950617283947
+mind,added,selection EASE,RPA Random q90,-0.03978052126200265
+mind,added,selection EASE,RPA SC_high q10,-0.5514403292181069
+mind,added,selection EASE,RPA SC_high q30,-0.5102880658436213
+mind,added,selection EASE,RPA SC_high q50,-0.4362139917695473
+mind,added,selection EASE,RPA SC_high q70,-0.3333333333333333
+mind,added,selection EASE,RPA SC_high q90,-0.1646090534979424
+mind,added,selection EASE,RPA SC_low q10,-0.3209876543209876
+mind,added,selection EASE,RPA SC_low q30,-0.22222222222222218
+mind,added,selection EASE,RPA SC_low q50,-0.15226337448559665
+mind,added,selection EASE,RPA SC_low q70,-0.08230452674897112
+mind,added,selection EASE,RPA SC_low q90,-0.012345679012345605
+mind,added,selection EASE,RPA SVDho_low q50,-0.13580246913580238
+mind,added,selection EASE,RPA SVDho_low q70,-0.05349794238683124
+mind,added,selection EASE,RPA SVDho_low q90,-0.004115226337448535
+mind,added,selection EASE,RPA Sim q50,-0.11111111111111102
+mind,added,selection EASE,RPA Sim q70,-0.057613168724279774
+mind,added,selection EASE,RPA Sim q90,-0.028806584362139887
+mind,added,selection EASE,RPA Srank q50,-0.13168724279835384
+mind,added,selection EASE,RPA Srank q70,-0.057613168724279774
+mind,added,selection EASE,RPA Srel q50,-0.2962962962962962
+mind,added,selection EASE,RPA Srel q70,-0.08641975308641967
+mind,added,selection EASE,RPA Temporal q10,0.23868312757201646
+mind,added,selection EASE,RPA Temporal q30,0.4979423868312759
+mind,added,selection EASE,RPA Temporal q50,0.37860082304526765
+mind,added,selection EASE,RPA Temporal q70,0.26337448559670795
+mind,added,selection EASE,RPA Temporal q90,0.05761316872427992
+mind,added,selection EASE,RPA comb q50,-0.1481481481481481
+mind,added,selection EASE,RPA comb q70,-0.05349794238683124
+mind,added,selection EASE,RPA pop_head q50,-0.1563786008230452
+mind,added,selection EASE,RPA pop_head q70,-0.11522633744855969
+mind,added,selection EASE,RPA pop_head q90,-0.01646090534979414
+mind,added,selection EASE,RPA pop_tail q50,-0.43209876543209874
+mind,added,selection EASE,RPA pop_tail q70,-0.21810699588477364
+ml-1m,main,selection EASE,RPA CE_low q50,-0.1997549019607844
+ml-1m,main,selection EASE,RPA CE_low q70,-0.05637254901960792
+ml-1m,main,selection EASE,RPA CE_low q90,-0.02083333333333342
+ml-1m,main,selection EASE,RPA Random q10,-0.7267156862745098
+ml-1m,main,selection EASE,RPA Random q30,-0.6858660130718955
+ml-1m,main,selection EASE,RPA Random q50,-0.6245915032679739
+ml-1m,main,selection EASE,RPA Random q70,-0.5273692810457516
+ml-1m,main,selection EASE,RPA Random q90,-0.29575163398692816
+ml-1m,main,selection EASE,RPA SC_high q10,-0.7634803921568628
+ml-1m,main,selection EASE,RPA SC_high q30,-0.7169117647058825
+ml-1m,main,selection EASE,RPA SC_high q50,-0.642156862745098
+ml-1m,main,selection EASE,RPA SC_high q70,-0.5441176470588236
+ml-1m,main,selection EASE,RPA SC_high q90,-0.48897058823529416
+ml-1m,main,selection EASE,RPA SC_low q10,-0.6311274509803921
+ml-1m,main,selection EASE,RPA SC_low q30,-0.3553921568627451
+ml-1m,main,selection EASE,RPA SC_low q50,-0.14460784313725494
+ml-1m,main,selection EASE,RPA SC_low q70,-0.07230392156862747
+ml-1m,main,selection EASE,RPA SC_low q90,-0.03799019607843144
+ml-1m,main,selection EASE,RPA SVDho_low q50,-0.16544117647058837
+ml-1m,main,selection EASE,RPA SVDho_low q70,-0.07598039215686288
+ml-1m,main,selection EASE,RPA SVDho_low q90,-0.041666666666666664
+ml-1m,main,selection EASE,RPA Sim q50,-0.049019607843137296
+ml-1m,main,selection EASE,RPA Sim q70,-0.01960784313725495
+ml-1m,main,selection EASE,RPA Sim q90,-0.01715686274509819
+ml-1m,main,selection EASE,RPA Srank q50,-0.15686274509803927
+ml-1m,main,selection EASE,RPA Srank q70,-0.06862745098039225
+ml-1m,main,selection EASE,RPA Srel q50,-0.40073529411764713
+ml-1m,main,selection EASE,RPA Srel q70,-0.2990196078431373
+ml-1m,main,selection EASE,RPA Temporal q10,-0.47794117647058826
+ml-1m,main,selection EASE,RPA Temporal q30,-0.4044117647058824
+ml-1m,main,selection EASE,RPA Temporal q50,-0.4019607843137255
+ml-1m,main,selection EASE,RPA Temporal q70,-0.36764705882352944
+ml-1m,main,selection EASE,RPA Temporal q90,-0.2500000000000001
+ml-1m,main,selection EASE,RPA comb q50,-0.08946078431372549
+ml-1m,main,selection EASE,RPA comb q70,-0.051470588235294226
+ml-1m,main,selection EASE,RPA pop_head q50,-0.012254901960784324
+ml-1m,main,selection EASE,RPA pop_head q70,-0.003676470588235399
+ml-1m,main,selection EASE,RPA pop_head q90,-0.002450980392156933
+ml-1m,main,selection EASE,RPA pop_tail q50,-0.48284313725490197
+ml-1m,main,selection EASE,RPA pop_tail q70,-0.36764705882352944
+netflix,main,selection EASE,RPA CE_low q50,-0.22939424031777553
+netflix,main,selection EASE,RPA CE_low q70,-0.10228401191658396
+netflix,main,selection EASE,RPA CE_low q90,-0.003972194637537216
+netflix,main,selection EASE,RPA Random q10,-0.801390268123138
+netflix,main,selection EASE,RPA Random q30,-0.706388613042039
+netflix,main,selection EASE,RPA Random q50,-0.6097318768619662
+netflix,main,selection EASE,RPA Random q70,-0.493545183714002
+netflix,main,selection EASE,RPA Random q90,-0.27375041377027476
+netflix,main,selection EASE,RPA SC_high q10,-0.8738828202581926
+netflix,main,selection EASE,RPA SC_high q30,-0.8123138033763654
+netflix,main,selection EASE,RPA SC_high q50,-0.6941410129096325
+netflix,main,selection EASE,RPA SC_high q70,-0.6127110228401191
+netflix,main,selection EASE,RPA SC_high q90,-0.44786494538232374
+netflix,main,selection EASE,RPA SC_low q10,-0.5719960278053624
+netflix,main,selection EASE,RPA SC_low q30,-0.21052631578947364
+netflix,main,selection EASE,RPA SC_low q50,-0.0814299900695134
+netflix,main,selection EASE,RPA SC_low q70,-0.04766633565044686
+netflix,main,selection EASE,RPA SC_low q90,-0.011916583912611646
+netflix,main,selection EASE,RPA SVDho_low q50,-0.10029791459781527
+netflix,main,selection EASE,RPA SVDho_low q70,-0.03475670307845088
+netflix,main,selection EASE,RPA SVDho_low q90,-0.015888778550149
+netflix,main,selection EASE,RPA Sim q50,-0.1072492552135055
+netflix,main,selection EASE,RPA Sim q70,-0.009930486593843107
+netflix,main,selection EASE,RPA Sim q90,0.0019860973187686764
+netflix,main,selection EASE,RPA Srank q50,-0.09533267130089372
+netflix,main,selection EASE,RPA Srank q70,-0.04071499503475663
+netflix,main,selection EASE,RPA Srel q50,-0.32770605759682225
+netflix,main,selection EASE,RPA Srel q70,-0.1608738828202581
+netflix,main,selection EASE,RPA Temporal q10,-0.58987090367428
+netflix,main,selection EASE,RPA Temporal q30,-0.46276067527308834
+netflix,main,selection EASE,RPA Temporal q50,-0.39920556107249255
+netflix,main,selection EASE,RPA Temporal q70,-0.3356504468718967
+netflix,main,selection EASE,RPA Temporal q90,-0.23336643495531276
+netflix,main,selection EASE,RPA comb q50,-0.08540218470705062
+netflix,main,selection EASE,RPA comb q70,-0.04170804369414097
+netflix,main,selection EASE,RPA pop_head q50,-0.08838133068520349
+netflix,main,selection EASE,RPA pop_head q70,-0.03177755710029786
+netflix,main,selection EASE,RPA pop_head q90,0.0019860973187686764
+netflix,main,selection EASE,RPA pop_tail q50,-0.46077457795431975
+netflix,main,selection EASE,RPA pop_tail q70,-0.2939424031777557
+pinterest,main,selection EASE,RPA CE_low q50,-0.1193277310924369
+pinterest,main,selection EASE,RPA CE_low q70,-0.055462184873949535
+pinterest,main,selection EASE,RPA CE_low q90,-0.008403361344537823
+pinterest,main,selection EASE,RPA Random q10,-0.8151260504201681
+pinterest,main,selection EASE,RPA Random q30,-0.565266106442577
+pinterest,main,selection EASE,RPA Random q50,-0.36414565826330536
+pinterest,main,selection EASE,RPA Random q70,-0.21624649859943976
+pinterest,main,selection EASE,RPA Random q90,-0.07843137254901948
+pinterest,main,selection EASE,RPA SC_high q10,-0.9092436974789916
+pinterest,main,selection EASE,RPA SC_high q30,-0.8016806722689076
+pinterest,main,selection EASE,RPA SC_high q50,-0.6621848739495798
+pinterest,main,selection EASE,RPA SC_high q70,-0.4991596638655462
+pinterest,main,selection EASE,RPA SC_high q90,-0.2739495798319327
+pinterest,main,selection EASE,RPA SC_low q10,-0.3428571428571428
+pinterest,main,selection EASE,RPA SC_low q30,-0.14789915966386546
+pinterest,main,selection EASE,RPA SC_low q50,-0.07899159663865539
+pinterest,main,selection EASE,RPA SC_low q70,-0.03025210084033607
+pinterest,main,selection EASE,RPA SC_low q90,-0.015126050420168034
+pinterest,main,selection EASE,RPA SVDho_low q50,-0.07899159663865539
+pinterest,main,selection EASE,RPA SVDho_low q70,-0.033613445378151176
+pinterest,main,selection EASE,RPA SVDho_low q90,-0.01680672268907553
+pinterest,main,selection EASE,RPA Sim q50,-0.08907563025210083
+pinterest,main,selection EASE,RPA Sim q70,-0.03193277310924368
+pinterest,main,selection EASE,RPA Sim q90,0.005042016806722717
+pinterest,main,selection EASE,RPA Srank q50,-0.08739495798319322
+pinterest,main,selection EASE,RPA Srank q70,-0.04873949579831933
+pinterest,main,selection EASE,RPA Srel q50,-0.5176470588235293
+pinterest,main,selection EASE,RPA Srel q70,-0.3495798319327731
+pinterest,main,selection EASE,RPA comb q50,-0.12100840336134451
+pinterest,main,selection EASE,RPA comb q70,-0.06554621848739497
+pinterest,main,selection EASE,RPA pop_head q50,-0.12773109243697472
+pinterest,main,selection EASE,RPA pop_head q70,-0.07899159663865539
+pinterest,main,selection EASE,RPA pop_head q90,-0.025210084033613352
+pinterest,main,selection EASE,RPA pop_tail q50,-0.5411764705882351
+pinterest,main,selection EASE,RPA pop_tail q70,-0.40336134453781514
+retailrocket-view,added,selection EASE,RPA CE_low q50,-0.26640316205533604
+retailrocket-view,added,selection EASE,RPA CE_low q70,-0.15968379446640313
+retailrocket-view,added,selection EASE,RPA CE_low q90,-0.02924901185770747
+retailrocket-view,added,selection EASE,RPA Random q10,-0.655072463768116
+retailrocket-view,added,selection EASE,RPA Random q30,-0.6234519104084322
+retailrocket-view,added,selection EASE,RPA Random q50,-0.461133069828722
+retailrocket-view,added,selection EASE,RPA Random q70,-0.2927536231884059
+retailrocket-view,added,selection EASE,RPA Random q90,-0.05059288537549409
+retailrocket-view,added,selection EASE,RPA SC_high q10,-0.7391304347826086
+retailrocket-view,added,selection EASE,RPA SC_high q30,-0.7122529644268775
+retailrocket-view,added,selection EASE,RPA SC_high q50,-0.5826086956521739
+retailrocket-view,added,selection EASE,RPA SC_high q70,-0.4031620553359684
+retailrocket-view,added,selection EASE,RPA SC_high q90,-0.09407114624505936
+retailrocket-view,added,selection EASE,RPA SC_low q10,-0.4980237154150198
+retailrocket-view,added,selection EASE,RPA SC_low q30,-0.4434782608695652
+retailrocket-view,added,selection EASE,RPA SC_low q50,-0.3138339920948616
+retailrocket-view,added,selection EASE,RPA SC_low q70,-0.2
+retailrocket-view,added,selection EASE,RPA SC_low q90,-0.041106719367588904
+retailrocket-view,added,selection EASE,RPA SVDho_low q50,-0.31541501976284586
+retailrocket-view,added,selection EASE,RPA SVDho_low q70,-0.20237154150197625
+retailrocket-view,added,selection EASE,RPA SVDho_low q90,-0.04189723320158102
+retailrocket-view,added,selection EASE,RPA Sim q50,-0.3264822134387352
+retailrocket-view,added,selection EASE,RPA Sim q70,-0.18498023715415024
+retailrocket-view,added,selection EASE,RPA Sim q90,-0.027667984189723344
+retailrocket-view,added,selection EASE,RPA Srank q50,-0.3185770750988142
+retailrocket-view,added,selection EASE,RPA Srank q70,-0.2
+retailrocket-view,added,selection EASE,RPA Srel q50,-0.5233201581027669
+retailrocket-view,added,selection EASE,RPA Srel q70,-0.341501976284585
+retailrocket-view,added,selection EASE,RPA Temporal q10,-0.55098814229249
+retailrocket-view,added,selection EASE,RPA Temporal q30,-0.46719367588932803
+retailrocket-view,added,selection EASE,RPA Temporal q50,-0.31699604743083
+retailrocket-view,added,selection EASE,RPA Temporal q70,-0.19051383399209484
+retailrocket-view,added,selection EASE,RPA Temporal q90,-0.0355731225296443
+retailrocket-view,added,selection EASE,RPA comb q50,-0.26877470355731226
+retailrocket-view,added,selection EASE,RPA comb q70,-0.15968379446640313
+retailrocket-view,added,selection EASE,RPA pop_head q50,-0.2608695652173913
+retailrocket-view,added,selection EASE,RPA pop_head q70,-0.14466403162055333
+retailrocket-view,added,selection EASE,RPA pop_head q90,-0.030830039525691705
+retailrocket-view,added,selection EASE,RPA pop_tail q50,-0.5849802371541503
+retailrocket-view,added,selection EASE,RPA pop_tail q70,-0.40632411067193674
+steam,main,selection EASE,RPA CE_low q50,-0.003448275862069064
+steam,main,selection EASE,RPA CE_low q70,0.00862068965517242
+steam,main,selection EASE,RPA CE_low q90,0.01551724137931031
+steam,main,selection EASE,RPA Random q10,-0.42068965517241386
+steam,main,selection EASE,RPA Random q30,-0.16839080459770125
+steam,main,selection EASE,RPA Random q50,-0.09540229885057484
+steam,main,selection EASE,RPA Random q70,-0.05862068965517241
+steam,main,selection EASE,RPA Random q90,-0.008045977011494324
+steam,main,selection EASE,RPA SC_high q10,-0.646551724137931
+steam,main,selection EASE,RPA SC_high q30,-0.4551724137931034
+steam,main,selection EASE,RPA SC_high q50,-0.27241379310344827
+steam,main,selection EASE,RPA SC_high q70,-0.08965517241379316
+steam,main,selection EASE,RPA SC_high q90,0.0224137931034482
+steam,main,selection EASE,RPA SC_low q10,-0.6362068965517241
+steam,main,selection EASE,RPA SC_low q30,-0.48620689655172417
+steam,main,selection EASE,RPA SC_low q50,-0.2293103448275863
+steam,main,selection EASE,RPA SC_low q70,-0.10344827586206905
+steam,main,selection EASE,RPA SC_low q90,-0.005172413793103477
+steam,main,selection EASE,RPA SVDho_low q50,-0.6155172413793104
+steam,main,selection EASE,RPA SVDho_low q70,-0.3241379310344828
+steam,main,selection EASE,RPA SVDho_low q90,-0.051724137931034524
+steam,main,selection EASE,RPA Sim q50,-0.044827586206896634
+steam,main,selection EASE,RPA Sim q70,-0.00862068965517242
+steam,main,selection EASE,RPA Sim q90,0.0017241379310344125
+steam,main,selection EASE,RPA Srank q50,-0.21206896551724147
+steam,main,selection EASE,RPA Srank q70,-0.10862068965517241
+steam,main,selection EASE,RPA Srel q50,-0.5103448275862069
+steam,main,selection EASE,RPA Srel q70,-0.24310344827586208
+steam,main,selection EASE,RPA Temporal q10,-0.14482758620689662
+steam,main,selection EASE,RPA Temporal q30,0.06551724137931031
+steam,main,selection EASE,RPA Temporal q50,0.07586206896551714
+steam,main,selection EASE,RPA Temporal q70,0.04827586206896546
+steam,main,selection EASE,RPA Temporal q90,0.02413793103448273
+steam,main,selection EASE,RPA comb q50,-0.13275862068965527
+steam,main,selection EASE,RPA comb q70,-0.06551724137931042
+steam,main,selection EASE,RPA pop_head q50,-0.001724137931034532
+steam,main,selection EASE,RPA pop_head q70,0.006896551724137889
+steam,main,selection EASE,RPA pop_head q90,0.0034482758620689447
+steam,main,selection EASE,RPA pop_tail q50,-0.9310344827586208
+steam,main,selection EASE,RPA pop_tail q70,-0.853448275862069
+ta-feng,added,selection EASE,RPA CE_low q50,-0.11956521739130432
+ta-feng,added,selection EASE,RPA CE_low q70,-0.07608695652173916
+ta-feng,added,selection EASE,RPA CE_low q90,-0.021739130434782584
+ta-feng,added,selection EASE,RPA Random q10,-0.8167701863354038
+ta-feng,added,selection EASE,RPA Random q30,-0.5797101449275361
+ta-feng,added,selection EASE,RPA Random q50,-0.3835403726708075
+ta-feng,added,selection EASE,RPA Random q70,-0.2298136645962733
+ta-feng,added,selection EASE,RPA Random q90,-0.0745341614906831
+ta-feng,added,selection EASE,RPA SC_high q10,-0.7795031055900621
+ta-feng,added,selection EASE,RPA SC_high q30,-0.6552795031055901
+ta-feng,added,selection EASE,RPA SC_high q50,-0.5450310559006211
+ta-feng,added,selection EASE,RPA SC_high q70,-0.3944099378881987
+ta-feng,added,selection EASE,RPA SC_high q90,-0.1599378881987577
+ta-feng,added,selection EASE,RPA SC_low q10,-0.593167701863354
+ta-feng,added,selection EASE,RPA SC_low q30,-0.40993788819875776
+ta-feng,added,selection EASE,RPA SC_low q50,-0.25776397515527943
+ta-feng,added,selection EASE,RPA SC_low q70,-0.16925465838509318
+ta-feng,added,selection EASE,RPA SC_low q90,-0.062111801242235976
+ta-feng,added,selection EASE,RPA SVDho_low q50,-0.296583850931677
+ta-feng,added,selection EASE,RPA SVDho_low q70,-0.20962732919254656
+ta-feng,added,selection EASE,RPA SVDho_low q90,-0.08695652173913045
+ta-feng,added,selection EASE,RPA Sim q50,-0.24378881987577639
+ta-feng,added,selection EASE,RPA Sim q70,-0.12577639751552788
+ta-feng,added,selection EASE,RPA Sim q90,-0.03416149068322982
+ta-feng,added,selection EASE,RPA Srank q50,-0.2701863354037267
+ta-feng,added,selection EASE,RPA Srank q70,-0.15838509316770188
+ta-feng,added,selection EASE,RPA Srel q50,-0.48602484472049695
+ta-feng,added,selection EASE,RPA Srel q70,-0.2593167701863354
+ta-feng,added,selection EASE,RPA Temporal q10,-0.6071428571428571
+ta-feng,added,selection EASE,RPA Temporal q30,-0.3509316770186336
+ta-feng,added,selection EASE,RPA Temporal q50,-0.19099378881987575
+ta-feng,added,selection EASE,RPA Temporal q70,-0.13043478260869562
+ta-feng,added,selection EASE,RPA Temporal q90,-0.03726708074534161
+ta-feng,added,selection EASE,RPA comb q50,-0.2003105590062112
+ta-feng,added,selection EASE,RPA comb q70,-0.10248447204968947
+ta-feng,added,selection EASE,RPA pop_head q50,-0.10559006211180125
+ta-feng,added,selection EASE,RPA pop_head q70,-0.057453416149068355
+ta-feng,added,selection EASE,RPA pop_head q90,-0.013975155279503075
+ta-feng,added,selection EASE,RPA pop_tail q50,-0.7282608695652174
+ta-feng,added,selection EASE,RPA pop_tail q70,-0.5434782608695653
+tmall-buy,added,selection EASE,RPA CE_low q50,-0.14847161572052403
+tmall-buy,added,selection EASE,RPA CE_low q70,-0.0807860262008734
+tmall-buy,added,selection EASE,RPA CE_low q90,-0.015283842794759809
+tmall-buy,added,selection EASE,RPA Random q10,-0.7583697234352256
+tmall-buy,added,selection EASE,RPA Random q30,-0.7161572052401747
+tmall-buy,added,selection EASE,RPA Random q50,-0.44614264919941776
+tmall-buy,added,selection EASE,RPA Random q70,-0.22416302765647744
+tmall-buy,added,selection EASE,RPA Random q90,-0.042212518195050994
+tmall-buy,added,selection EASE,RPA SC_high q10,-0.7903930131004367
+tmall-buy,added,selection EASE,RPA SC_high q30,-0.794759825327511
+tmall-buy,added,selection EASE,RPA SC_high q50,-0.6004366812227074
+tmall-buy,added,selection EASE,RPA SC_high q70,-0.31877729257641924
+tmall-buy,added,selection EASE,RPA SC_high q90,-0.056768558951965024
+tmall-buy,added,selection EASE,RPA SC_low q10,-0.5720524017467249
+tmall-buy,added,selection EASE,RPA SC_low q30,-0.5152838427947598
+tmall-buy,added,selection EASE,RPA SC_low q50,-0.3668122270742358
+tmall-buy,added,selection EASE,RPA SC_low q70,-0.25764192139737985
+tmall-buy,added,selection EASE,RPA SC_low q90,-0.091703056768559
+tmall-buy,added,selection EASE,RPA SVDho_low q50,-0.3668122270742358
+tmall-buy,added,selection EASE,RPA SVDho_low q70,-0.25545851528384284
+tmall-buy,added,selection EASE,RPA SVDho_low q90,-0.0873362445414848
+tmall-buy,added,selection EASE,RPA Sim q50,-0.7074235807860262
+tmall-buy,added,selection EASE,RPA Sim q70,-0.6244541484716157
+tmall-buy,added,selection EASE,RPA Sim q90,-0.33406113537117904
+tmall-buy,added,selection EASE,RPA Srank q50,-0.3777292576419214
+tmall-buy,added,selection EASE,RPA Srank q70,-0.25764192139737985
+tmall-buy,added,selection EASE,RPA Srel q50,-0.7030567685589519
+tmall-buy,added,selection EASE,RPA Srel q70,-0.4585152838427948
+tmall-buy,added,selection EASE,RPA Temporal q10,-0.6179039301310043
+tmall-buy,added,selection EASE,RPA Temporal q30,-0.5480349344978166
+tmall-buy,added,selection EASE,RPA Temporal q50,-0.35807860262008734
+tmall-buy,added,selection EASE,RPA Temporal q70,-0.20960698689956325
+tmall-buy,added,selection EASE,RPA Temporal q90,-0.054585152838428
+tmall-buy,added,selection EASE,RPA comb q50,-0.28165938864628826
+tmall-buy,added,selection EASE,RPA comb q70,-0.14628820960698685
+tmall-buy,added,selection EASE,RPA pop_head q50,-0.15502183406113543
+tmall-buy,added,selection EASE,RPA pop_head q70,-0.07860262008733622
+tmall-buy,added,selection EASE,RPA pop_head q90,-0.0218340611353712
+tmall-buy,added,selection EASE,RPA pop_tail q50,-0.8493449781659389
+tmall-buy,added,selection EASE,RPA pop_tail q70,-0.740174672489083
+yahoo-music,main,selection EASE,RPA CE_low q50,-0.2345679012345679
+yahoo-music,main,selection EASE,RPA CE_low q70,-0.10737869652598332
+yahoo-music,main,selection EASE,RPA CE_low q90,-0.0189491817398794
+yahoo-music,main,selection EASE,RPA Random q10,-0.7998851564743038
+yahoo-music,main,selection EASE,RPA Random q30,-0.6583405110536894
+yahoo-music,main,selection EASE,RPA Random q50,-0.5265575653172552
+yahoo-music,main,selection EASE,RPA Random q70,-0.391807828500335
+yahoo-music,main,selection EASE,RPA Random q90,-0.176954732510288
+yahoo-music,main,selection EASE,RPA SC_high q10,-0.8300315819695665
+yahoo-music,main,selection EASE,RPA SC_high q30,-0.7648578811369509
+yahoo-music,main,selection EASE,RPA SC_high q50,-0.6741314958369222
+yahoo-music,main,selection EASE,RPA SC_high q70,-0.5518231409704278
+yahoo-music,main,selection EASE,RPA SC_high q90,-0.30921619293712316
+yahoo-music,main,selection EASE,RPA SC_low q10,-0.6204421475739305
+yahoo-music,main,selection EASE,RPA SC_low q30,-0.37324145851277635
+yahoo-music,main,selection EASE,RPA SC_low q50,-0.2026988228538616
+yahoo-music,main,selection EASE,RPA SC_low q70,-0.10335917312661493
+yahoo-music,main,selection EASE,RPA SC_low q90,-0.0338788400803904
+yahoo-music,main,selection EASE,RPA SVDho_low q50,-0.21533161068044793
+yahoo-music,main,selection EASE,RPA SVDho_low q70,-0.1168532873959231
+yahoo-music,main,selection EASE,RPA SVDho_low q90,-0.04823428079242027
+yahoo-music,main,selection EASE,RPA Sim q50,-0.17743324720068912
+yahoo-music,main,selection EASE,RPA Sim q70,-0.08584553545793851
+yahoo-music,main,selection EASE,RPA Sim q90,-0.021246052253804243
+yahoo-music,main,selection EASE,RPA Srank q50,-0.208153890324433
+yahoo-music,main,selection EASE,RPA Srank q70,-0.11197243755383285
+yahoo-music,main,selection EASE,RPA Srel q50,-0.4421475739305197
+yahoo-music,main,selection EASE,RPA Srel q70,-0.2520815389032443
+yahoo-music,main,selection EASE,RPA comb q50,-0.21791559000861332
+yahoo-music,main,selection EASE,RPA comb q70,-0.12316968130921617
+yahoo-music,main,selection EASE,RPA pop_head q50,-0.22394487510766584
+yahoo-music,main,selection EASE,RPA pop_head q70,-0.10364628194085565
+yahoo-music,main,selection EASE,RPA pop_head q90,-0.021246052253804243
+yahoo-music,main,selection EASE,RPA pop_tail q50,-0.5635946023542923
+yahoo-music,main,selection EASE,RPA pop_tail q70,-0.37955785242606954
+yelp2022,main,selection EASE,RPA CE_low q50,-0.1336032388663968
+yelp2022,main,selection EASE,RPA CE_low q70,-0.08097165991902827
+yelp2022,main,selection EASE,RPA CE_low q90,-0.024291497975708495
+yelp2022,main,selection EASE,RPA Random q10,-0.7300944669365721
+yelp2022,main,selection EASE,RPA Random q30,-0.6072874493927125
+yelp2022,main,selection EASE,RPA Random q50,-0.4237516869095816
+yelp2022,main,selection EASE,RPA Random q70,-0.2510121457489879
+yelp2022,main,selection EASE,RPA Random q90,-0.07287449392712549
+yelp2022,main,selection EASE,RPA SC_high q10,-0.8097165991902834
+yelp2022,main,selection EASE,RPA SC_high q30,-0.7813765182186234
+yelp2022,main,selection EASE,RPA SC_high q50,-0.6437246963562752
+yelp2022,main,selection EASE,RPA SC_high q70,-0.4817813765182186
+yelp2022,main,selection EASE,RPA SC_high q90,-0.22672064777327938
+yelp2022,main,selection EASE,RPA SC_low q10,-0.368421052631579
+yelp2022,main,selection EASE,RPA SC_low q30,-0.27935222672064774
+yelp2022,main,selection EASE,RPA SC_low q50,-0.19028340080971656
+yelp2022,main,selection EASE,RPA SC_low q70,-0.0931174089068826
+yelp2022,main,selection EASE,RPA SC_low q90,-0.04858299595141699
+yelp2022,main,selection EASE,RPA SVDho_low q50,-0.1862348178137652
+yelp2022,main,selection EASE,RPA SVDho_low q70,-0.09716599190283398
+yelp2022,main,selection EASE,RPA SVDho_low q90,-0.05263157894736838
+yelp2022,main,selection EASE,RPA Sim q50,-0.4534412955465587
+yelp2022,main,selection EASE,RPA Sim q70,-0.30364372469635625
+yelp2022,main,selection EASE,RPA Sim q90,-0.0688259109311741
+yelp2022,main,selection EASE,RPA Srank q50,-0.19838056680161936
+yelp2022,main,selection EASE,RPA Srank q70,-0.12145748987854248
+yelp2022,main,selection EASE,RPA Srel q50,-0.6720647773279352
+yelp2022,main,selection EASE,RPA Srel q70,-0.44129554655870445
+yelp2022,main,selection EASE,RPA Temporal q10,-0.6680161943319839
+yelp2022,main,selection EASE,RPA Temporal q30,-0.5425101214574899
+yelp2022,main,selection EASE,RPA Temporal q50,-0.3481781376518219
+yelp2022,main,selection EASE,RPA Temporal q70,-0.23076923076923078
+yelp2022,main,selection EASE,RPA Temporal q90,-0.0688259109311741
+yelp2022,main,selection EASE,RPA comb q50,-0.17004048582995948
+yelp2022,main,selection EASE,RPA comb q70,-0.10121457489878538
+yelp2022,main,selection EASE,RPA pop_head q50,-0.17004048582995948
+yelp2022,main,selection EASE,RPA pop_head q70,-0.0890688259109312
+yelp2022,main,selection EASE,RPA pop_head q90,-0.020242914979757103
+yelp2022,main,selection EASE,RPA pop_tail q50,-0.7165991902834008
+yelp2022,main,selection EASE,RPA pop_tail q70,-0.5748987854251012
+Amazon_Books,main,selection LightGCN q50,RPA SC_low - Random_s0,0.10162601626016257
+Amazon_Grocery_and_Gourmet_Food,main,selection LightGCN q50,RPA SC_low - Random_s0,0.19148936170212777
+Amazon_Movies_and_TV,main,selection LightGCN q50,RPA SC_low - Random_s0,0.044554455445544455
+BeerAdvocate,main,selection LightGCN q50,RPA SC_low - Random_s0,0.21641791044776115
+Behance,main,selection LightGCN q50,RPA SC_low - Random_s0,-0.09933774834437087
+DianPing,main,selection LightGCN q50,RPA SC_low - Random_s0,-0.03125
+Food,main,selection LightGCN q50,RPA SC_low - Random_s0,0.006756756756756729
+GoodReads,main,selection LightGCN q50,RPA SC_low - Random_s0,0.24626865671641793
+RateBeer,main,selection LightGCN q50,RPA SC_low - Random_s0,0.42619542619542616
+RentTheRunway,main,selection LightGCN q50,RPA SC_low - Random_s0,0.3396226415094339
+Twitch-100k,main,selection LightGCN q50,RPA SC_low - Random_s0,-0.16161616161616169
+anime,main,selection LightGCN q50,RPA SC_low - Random_s0,-0.18264248704663205
+book-crossing,main,selection LightGCN q50,RPA SC_low - Random_s0,0.03750000000000009
+lastfm,main,selection LightGCN q50,RPA SC_low - Random_s0,-0.09288824383164007
+ml-1m,main,selection LightGCN q50,RPA SC_low - Random_s0,0.38916876574307313
+netflix,main,selection LightGCN q50,RPA SC_low - Random_s0,0.24571428571428577
+pinterest,main,selection LightGCN q50,RPA SC_low - Random_s0,0.22424242424242422
+steam,main,selection LightGCN q50,RPA SC_low - Random_s0,0.0336700336700337
+yahoo-music,main,selection LightGCN q50,RPA SC_low - Random_s0,0.24891774891774882
+yelp2022,main,selection LightGCN q50,RPA SC_low - Random_s0,0.03879310344827591
+gowalla,added,selection LightGCN q50,RPA SC_low - Random_s0,0.006242197253433224
+foursquare_TKY,added,selection LightGCN q50,RPA SC_low - Random_s0,-0.07199159222280604
+tmall-buy,added,selection LightGCN q50,RPA SC_low - Random_s0,0.04749999999999997
+retailrocket-view,added,selection LightGCN q50,RPA SC_low - Random_s0,0.037667071688942955
+ta-feng,added,selection LightGCN q50,RPA SC_low - Random_s0,0.09048723897911819
+mind,added,selection LightGCN q50,RPA SC_low - Random_s0,-0.02898550724637689
+Amazon_Electronics,added,selection LightGCN q50,RPA SC_low - Random_s0,-0.009090909090909191
+KGRec-music,added,selection LightGCN q50,RPA SC_low - Random_s0,0.4118518518518519
+Amazon_Clothing_Shoes_and_Jewelry,added,selection LightGCN q50,RPA SC_low - Random_s0,0.048192771084337394
+Alibaba-iFashion,added,selection LightGCN q50,RPA SC_low - Random_s0,0.36363636363636365
+Amazon_Books,main,long tail q50,RPA SC_low,-0.5841472621887858
+Amazon_Books,main,long tail q50,abs diff SC_low,-0.014203155790496623
+Amazon_Books,main,long tail q50,RPA pop_head,-0.6537623211957233
+Amazon_Books,main,long tail q50,abs diff pop_head,-0.015895800081484675
+Amazon_Books,main,long tail q50,RPA SC_high,-0.3652741106765009
+Amazon_Books,main,long tail q50,abs diff SC_high,-0.008881399325118751
+Amazon_Books,main,long tail q50,RPA SVDho_low,-0.5833679603228094
+Amazon_Books,main,long tail q50,abs diff SVDho_low,-0.014184207579100726
+Amazon_Books,main,long tail q50,RPA Sim,-0.1954664018336545
+Amazon_Books,main,long tail q50,abs diff Sim,-0.004752636769448693
+Amazon_Books,main,long tail q50,RPA CE_low,-0.5923255659211971
+Amazon_Books,main,long tail q50,abs diff CE_low,-0.014402005857135983
+Amazon_Books,main,long tail q50,RPA Temporal,-0.24740707962639633
+Amazon_Books,main,long tail q50,abs diff Temporal,-0.006015540126711853
+Amazon_Books,main,long tail q50,RPA Random,-0.5829048397717593
+Amazon_Books,main,long tail q50,abs diff Random,-0.014172947108048105
+Amazon_Books,main,long tail q50,RPA Srel,-0.30431726996697644
+Amazon_Books,main,long tail q50,abs diff Srel,-0.007399273907206481
+Amazon_Books,main,long tail q50,RPA comb,-0.6280692413676395
+Amazon_Books,main,long tail q50,abs diff comb,-0.015271089774414874
+Amazon_Books,main,long tail q50,RPA Srank,-0.6063363981853779
+Amazon_Books,main,long tail q50,abs diff Srank,-0.01474267001202226
+Amazon_Books,main,long tail q50,RPA pop_tail,-0.248486472978499
+Amazon_Books,main,long tail q50,abs diff pop_tail,-0.006041784864865202
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA SC_low,-0.5810912319768723
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff SC_low,-0.001390513686163132
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA pop_head,-0.7634959065476998
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff pop_head,-0.0018269962597307929
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA SC_high,-0.07443257118321922
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff SC_high,-0.00017811232252545363
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA SVDho_low,-0.5812487670083328
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff SVDho_low,-0.0013908906572913157
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA Sim,0.5938117527825122
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff Sim,0.001420953068659389
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA CE_low,-0.6354896958635742
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff CE_low,-0.001520685687353679
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA Temporal,-0.07742482782132667
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff Temporal,-0.0001852725988793851
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA Random,-0.5291897171002417
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff Random,-0.0012663167222491647
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA Srel,-0.17924155819723017
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff Srel,-0.0004289134409317225
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA comb,-0.6635486289994822
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff comb,-0.0015878288972277683
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA Srank,-0.6164275929468612
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff Srank,-0.0014750713095518222
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,RPA pop_tail,0.2905221350234728
+Amazon_Grocery_and_Gourmet_Food,main,long tail q50,abs diff pop_tail,0.0006952006546530557
+Amazon_Movies_and_TV,main,long tail q50,RPA SC_low,-0.616184788001168
+Amazon_Movies_and_TV,main,long tail q50,abs diff SC_low,-0.008190625449620789
+Amazon_Movies_and_TV,main,long tail q50,RPA pop_head,-0.6164948288069887
+Amazon_Movies_and_TV,main,long tail q50,abs diff pop_head,-0.008194746661575426
+Amazon_Movies_and_TV,main,long tail q50,RPA SC_high,-0.3549786739469774
+Amazon_Movies_and_TV,main,long tail q50,abs diff SC_high,-0.004718547775796831
+Amazon_Movies_and_TV,main,long tail q50,RPA SVDho_low,-0.6120465935721543
+Amazon_Movies_and_TV,main,long tail q50,abs diff SVDho_low,-0.008135618573005564
+Amazon_Movies_and_TV,main,long tail q50,RPA Sim,-0.18731673088988632
+Amazon_Movies_and_TV,main,long tail q50,abs diff Sim,-0.00248990434856948
+Amazon_Movies_and_TV,main,long tail q50,RPA CE_low,-0.5911831894611164
+Amazon_Movies_and_TV,main,long tail q50,abs diff CE_low,-0.007858292141056603
+Amazon_Movies_and_TV,main,long tail q50,RPA Temporal,-0.3638222626769258
+Amazon_Movies_and_TV,main,long tail q50,abs diff Temporal,-0.0048361010233420425
+Amazon_Movies_and_TV,main,long tail q50,RPA Random,-0.6149221174564936
+Amazon_Movies_and_TV,main,long tail q50,abs diff Random,-0.008173841423628772
+Amazon_Movies_and_TV,main,long tail q50,RPA Srel,-0.461051556930193
+Amazon_Movies_and_TV,main,long tail q50,abs diff Srel,-0.006128519705962895
+Amazon_Movies_and_TV,main,long tail q50,RPA comb,-0.5897860714119957
+Amazon_Movies_and_TV,main,long tail q50,abs diff comb,-0.007839720973978018
+Amazon_Movies_and_TV,main,long tail q50,RPA Srank,-0.6020929851892622
+Amazon_Movies_and_TV,main,long tail q50,abs diff Srank,-0.008003310408760003
+Amazon_Movies_and_TV,main,long tail q50,RPA pop_tail,-0.3340640270481059
+Amazon_Movies_and_TV,main,long tail q50,abs diff pop_tail,-0.0044405401999924685
+BeerAdvocate,main,long tail q50,RPA SC_low,-0.5062733711174401
+BeerAdvocate,main,long tail q50,abs diff SC_low,-0.0008391798217303072
+BeerAdvocate,main,long tail q50,RPA pop_head,-1.0
+BeerAdvocate,main,long tail q50,abs diff pop_head,-0.0016575626323740477
+BeerAdvocate,main,long tail q50,RPA SC_high,1.9003809167388785
+BeerAdvocate,main,long tail q50,abs diff SC_high,0.0031500003948631014
+BeerAdvocate,main,long tail q50,RPA SVDho_low,-0.46607951565435757
+BeerAdvocate,main,long tail q50,abs diff SVDho_low,-0.0007725559888636581
+BeerAdvocate,main,long tail q50,RPA Sim,-0.5102742048285349
+BeerAdvocate,main,long tail q50,abs diff Sim,-0.0008458114541881603
+BeerAdvocate,main,long tail q50,RPA CE_low,-0.37982465074783767
+BeerAdvocate,main,long tail q50,abs diff CE_low,-0.0006295831479341391
+BeerAdvocate,main,long tail q50,RPA Temporal,-0.008879715655979248
+BeerAdvocate,main,long tail q50,abs diff Temporal,-1.4718684857458007e-05
+BeerAdvocate,main,long tail q50,RPA Random,-0.6882566367250942
+BeerAdvocate,main,long tail q50,abs diff Random,-0.0011408284825189558
+BeerAdvocate,main,long tail q50,RPA Srel,6.014511297776218
+BeerAdvocate,main,long tail q50,abs diff Srel,0.009969429179185398
+BeerAdvocate,main,long tail q50,RPA comb,-0.8738483757258991
+BeerAdvocate,main,long tail q50,abs diff comb,-0.0014484584139640073
+BeerAdvocate,main,long tail q50,RPA Srank,-0.5263926319374499
+BeerAdvocate,main,long tail q50,abs diff Srank,-0.0008725287566565426
+BeerAdvocate,main,long tail q50,RPA pop_tail,10.133439269620734
+BeerAdvocate,main,long tail q50,abs diff pop_tail,0.01679681027075509
+Behance,main,long tail q50,RPA SC_low,-0.6341970323035964
+Behance,main,long tail q50,abs diff SC_low,-0.006057110569178714
+Behance,main,long tail q50,RPA pop_head,-0.8383843975786376
+Behance,main,long tail q50,abs diff pop_head,-0.008007270196712489
+Behance,main,long tail q50,RPA SC_high,0.23250341435816754
+Behance,main,long tail q50,abs diff SC_high,0.0022206015114319046
+Behance,main,long tail q50,RPA SVDho_low,-0.6410130209518313
+Behance,main,long tail q50,abs diff SVDho_low,-0.006122208945200225
+Behance,main,long tail q50,RPA Sim,0.47452091586688977
+Behance,main,long tail q50,abs diff Sim,0.004532070489755589
+Behance,main,long tail q50,RPA CE_low,-0.7026128666937183
+Behance,main,long tail q50,abs diff CE_low,-0.0067105388453697155
+Behance,main,long tail q50,RPA Temporal,-0.24958021129957927
+Behance,main,long tail q50,abs diff Temporal,-0.0023836991640113128
+Behance,main,long tail q50,RPA Random,-0.6302566495615567
+Behance,main,long tail q50,abs diff Random,-0.006019476627772958
+Behance,main,long tail q50,RPA Srel,0.06558232322976242
+Behance,main,long tail q50,abs diff Srel,0.0006263658815043559
+Behance,main,long tail q50,RPA comb,-0.7759005207382429
+Behance,main,long tail q50,abs diff comb,-0.007410497062283758
+Behance,main,long tail q50,RPA Srank,-0.6545178375992166
+Behance,main,long tail q50,abs diff Srank,-0.006251191206994442
+Behance,main,long tail q50,RPA pop_tail,0.5607146142332121
+Behance,main,long tail q50,abs diff pop_tail,0.0053552921933874755
+DianPing,main,long tail q50,RPA SC_low,-0.4185116293372865
+DianPing,main,long tail q50,abs diff SC_low,-0.005476975344628146
+DianPing,main,long tail q50,RPA pop_head,-0.44563988875812927
+DianPing,main,long tail q50,abs diff pop_head,-0.0058319972784891235
+DianPing,main,long tail q50,RPA SC_high,-0.3180058576157184
+DianPing,main,long tail q50,abs diff SC_high,-0.004161677046744479
+DianPing,main,long tail q50,RPA SVDho_low,-0.4280608464581202
+DianPing,main,long tail q50,abs diff SVDho_low,-0.005601943978866878
+DianPing,main,long tail q50,RPA Sim,-0.09365946260700309
+DianPing,main,long tail q50,abs diff Sim,-0.001225702063051311
+DianPing,main,long tail q50,RPA CE_low,-0.42000848007251584
+DianPing,main,long tail q50,abs diff CE_low,-0.005496564321365594
+DianPing,main,long tail q50,RPA Temporal,-0.3443523541370328
+DianPing,main,long tail q50,abs diff Temporal,-0.004506468210834872
+DianPing,main,long tail q50,RPA Random,-0.46138226451959813
+DianPing,main,long tail q50,abs diff Random,-0.006038014502067754
+DianPing,main,long tail q50,RPA Srel,-0.28263198595061884
+DianPing,main,long tail q50,abs diff Srel,-0.0036987464867010676
+DianPing,main,long tail q50,RPA comb,-0.4412158709298833
+DianPing,main,long tail q50,abs diff comb,-0.005774101069946801
+DianPing,main,long tail q50,RPA Srank,-0.4058371417125136
+DianPing,main,long tail q50,abs diff Srank,-0.005311106940119055
+DianPing,main,long tail q50,RPA pop_tail,-0.2501505355323097
+DianPing,main,long tail q50,abs diff pop_tail,-0.0032736684467418297
+Food,main,long tail q50,RPA SC_low,-0.0010936757012848708
+Food,main,long tail q50,abs diff SC_low,-2.9270252797501976e-07
+Food,main,long tail q50,RPA pop_head,-0.7737724188894919
+Food,main,long tail q50,abs diff pop_head,-0.0002070861982397718
+Food,main,long tail q50,RPA SC_high,2.1320546065933312
+Food,main,long tail q50,abs diff SC_high,0.0005706058682637819
+Food,main,long tail q50,RPA SVDho_low,0.04689997200399035
+Food,main,long tail q50,abs diff SVDho_low,1.2551929563213318e-05
+Food,main,long tail q50,RPA Sim,1.9918500557060514
+Food,main,long tail q50,abs diff Sim,0.0005330826550936469
+Food,main,long tail q50,RPA CE_low,-0.12860698031608359
+Food,main,long tail q50,abs diff CE_low,-3.441933308889178e-05
+Food,main,long tail q50,RPA Temporal,1.6841146640816893
+Food,main,long tail q50,abs diff Temporal,0.00045072284132983027
+Food,main,long tail q50,RPA Random,-0.17320747168154446
+Food,main,long tail q50,abs diff Random,-4.635584823342828e-05
+Food,main,long tail q50,RPA Srel,1.4002139703992282
+Food,main,long tail q50,abs diff Srel,0.0003747419535428085
+Food,main,long tail q50,RPA comb,-0.47190127927874714
+Food,main,long tail q50,abs diff comb,-0.00012629584550270364
+Food,main,long tail q50,RPA Srank,-0.14255463386319486
+Food,main,long tail q50,abs diff Srank,-3.815217038953127e-05
+Food,main,long tail q50,RPA pop_tail,3.354656640606906
+Food,main,long tail q50,abs diff pop_tail,0.0008978131982270931
+GoodReads,main,long tail q50,RPA SC_low,-0.5653623567583872
+GoodReads,main,long tail q50,abs diff SC_low,-0.011268005600829722
+GoodReads,main,long tail q50,RPA pop_head,-0.7458463963748551
+GoodReads,main,long tail q50,abs diff pop_head,-0.014865159081155708
+GoodReads,main,long tail q50,RPA SC_high,2.3782656482461295
+GoodReads,main,long tail q50,abs diff SC_high,0.04740023866879206
+GoodReads,main,long tail q50,RPA SVDho_low,-0.5484123654851277
+GoodReads,main,long tail q50,abs diff SVDho_low,-0.010930182266258607
+GoodReads,main,long tail q50,RPA Sim,0.5943876265752013
+GoodReads,main,long tail q50,abs diff Sim,0.011846496366887616
+GoodReads,main,long tail q50,RPA CE_low,-0.5714556817668613
+GoodReads,main,long tail q50,abs diff CE_low,-0.011389449166186347
+GoodReads,main,long tail q50,RPA Random,-0.7304779312218115
+GoodReads,main,long tail q50,abs diff Random,-0.014558856496007369
+GoodReads,main,long tail q50,RPA Srel,2.6048385113738783
+GoodReads,main,long tail q50,abs diff Srel,0.05191596961585715
+GoodReads,main,long tail q50,RPA comb,-0.6991013911797318
+GoodReads,main,long tail q50,abs diff comb,-0.013933503526000727
+GoodReads,main,long tail q50,RPA Srank,-0.5047720152040384
+GoodReads,main,long tail q50,abs diff Srank,-0.010060404316752085
+GoodReads,main,long tail q50,RPA pop_tail,3.8965921091355518
+GoodReads,main,long tail q50,abs diff pop_tail,0.07766138156356293
+RateBeer,main,long tail q50,RPA SC_low,-0.3842852890705135
+RateBeer,main,long tail q50,abs diff SC_low,-0.0011269077042434326
+RateBeer,main,long tail q50,RPA pop_head,-1.0
+RateBeer,main,long tail q50,abs diff pop_head,-0.002932476824624565
+RateBeer,main,long tail q50,RPA SC_high,1.4711455647130869
+RateBeer,main,long tail q50,abs diff SC_high,0.004314100274170346
+RateBeer,main,long tail q50,RPA SVDho_low,-0.37394451196337714
+RateBeer,main,long tail q50,abs diff SVDho_low,-0.0010965836150281468
+RateBeer,main,long tail q50,RPA Sim,-0.26749929279497253
+RateBeer,main,long tail q50,abs diff Sim,-0.0007844354767247179
+RateBeer,main,long tail q50,RPA CE_low,-0.5066933091723489
+RateBeer,main,long tail q50,abs diff CE_low,-0.0014858663863402427
+RateBeer,main,long tail q50,RPA Temporal,-0.7129527763336936
+RateBeer,main,long tail q50,abs diff Temporal,-0.0020907174936502975
+RateBeer,main,long tail q50,RPA Random,-0.9407641740523884
+RateBeer,main,long tail q50,abs diff Random,-0.0027587691378456996
+RateBeer,main,long tail q50,RPA Srel,3.541505704321674
+RateBeer,main,long tail q50,abs diff Srel,0.010385383402199007
+RateBeer,main,long tail q50,RPA comb,-0.23327055820778161
+RateBeer,main,long tail q50,abs diff comb,-0.0006840605058115552
+RateBeer,main,long tail q50,RPA Srank,-0.4592570503658439
+RateBeer,main,long tail q50,abs diff Srank,-0.001346760656743274
+RateBeer,main,long tail q50,RPA pop_tail,6.442765944229237
+RateBeer,main,long tail q50,abs diff pop_tail,0.01889326181793264
+RentTheRunway,main,long tail q50,RPA SC_low,0.2626038699445606
+RentTheRunway,main,long tail q50,abs diff SC_low,0.00034732314649426384
+RentTheRunway,main,long tail q50,RPA pop_head,-0.17791981532568757
+RentTheRunway,main,long tail q50,abs diff pop_head,-0.00023531896196214513
+RentTheRunway,main,long tail q50,RPA SC_high,0.22811881643976545
+RentTheRunway,main,long tail q50,abs diff SC_high,0.00030171278556227494
+RentTheRunway,main,long tail q50,RPA SVDho_low,0.3362272136090062
+RentTheRunway,main,long tail q50,abs diff SVDho_low,0.00044469829706749115
+RentTheRunway,main,long tail q50,RPA Sim,1.4799614494471833
+RentTheRunway,main,long tail q50,abs diff Sim,0.0019574154311614873
+RentTheRunway,main,long tail q50,RPA CE_low,-0.34613903113781946
+RentTheRunway,main,long tail q50,abs diff CE_low,-0.0004578077902836848
+RentTheRunway,main,long tail q50,RPA Temporal,2.027803730566448
+RentTheRunway,main,long tail q50,abs diff Temporal,0.002681998450067905
+RentTheRunway,main,long tail q50,RPA Random,0.5745188319598485
+RentTheRunway,main,long tail q50,abs diff Random,0.0007598657570378926
+RentTheRunway,main,long tail q50,RPA Srel,0.47482572984813975
+RentTheRunway,main,long tail q50,abs diff Srel,0.0006280104195041289
+RentTheRunway,main,long tail q50,RPA comb,-0.25712328851036936
+RentTheRunway,main,long tail q50,abs diff comb,-0.0003400744612835577
+RentTheRunway,main,long tail q50,RPA Srank,0.16903000393839127
+RentTheRunway,main,long tail q50,abs diff Srank,0.0002235611867875899
+RentTheRunway,main,long tail q50,RPA pop_tail,1.2249719657839755
+RentTheRunway,main,long tail q50,abs diff pop_tail,0.00162016316672399
+Twitch-100k,main,long tail q50,RPA SC_low,-0.608049306457709
+Twitch-100k,main,long tail q50,abs diff SC_low,-0.0030455544098876627
+Twitch-100k,main,long tail q50,RPA pop_head,-0.627516879247481
+Twitch-100k,main,long tail q50,abs diff pop_head,-0.00314306221316944
+Twitch-100k,main,long tail q50,RPA SC_high,0.44991378528696224
+Twitch-100k,main,long tail q50,abs diff SC_high,0.0022534963831017238
+Twitch-100k,main,long tail q50,RPA SVDho_low,-0.6109803522759467
+Twitch-100k,main,long tail q50,abs diff SVDho_low,-0.003060235225115165
+Twitch-100k,main,long tail q50,RPA Sim,0.26877487453412147
+Twitch-100k,main,long tail q50,abs diff Sim,0.0013462206036762084
+Twitch-100k,main,long tail q50,RPA CE_low,-0.4842366981975848
+Twitch-100k,main,long tail q50,abs diff CE_low,-0.002425410564509325
+Twitch-100k,main,long tail q50,RPA Temporal,0.3572010611168598
+Twitch-100k,main,long tail q50,abs diff Temporal,0.001789123440068702
+Twitch-100k,main,long tail q50,RPA Random,-0.30358404107223835
+Twitch-100k,main,long tail q50,abs diff Random,-0.0015205702979012923
+Twitch-100k,main,long tail q50,RPA Srel,0.4246787514060069
+Twitch-100k,main,long tail q50,abs diff Srel,0.0021271009281549243
+Twitch-100k,main,long tail q50,RPA comb,-0.6265619095901571
+Twitch-100k,main,long tail q50,abs diff comb,-0.003138279028614695
+Twitch-100k,main,long tail q50,RPA Srank,-0.6128275100041906
+Twitch-100k,main,long tail q50,abs diff Srank,-0.003069487138249947
+Twitch-100k,main,long tail q50,RPA pop_tail,0.45687742290096567
+Twitch-100k,main,long tail q50,abs diff pop_tail,0.0022883753592290697
+anime,main,long tail q50,RPA SC_low,-0.39138715080287606
+anime,main,long tail q50,abs diff SC_low,-0.03801186991557883
+anime,main,long tail q50,RPA pop_head,-0.8972816925922443
+anime,main,long tail q50,abs diff pop_head,-0.08714479999274455
+anime,main,long tail q50,RPA SC_high,0.13044747408244628
+anime,main,long tail q50,abs diff SC_high,0.012669175279428596
+anime,main,long tail q50,RPA SVDho_low,-0.3808098530926197
+anime,main,long tail q50,abs diff SVDho_low,-0.036984593307760105
+anime,main,long tail q50,RPA Sim,-0.612341218469258
+anime,main,long tail q50,abs diff Sim,-0.059471126460468954
+anime,main,long tail q50,RPA CE_low,-0.456282123542823
+anime,main,long tail q50,abs diff CE_low,-0.04431452767249713
+anime,main,long tail q50,RPA Random,-0.7559854026473898
+anime,main,long tail q50,abs diff Random,-0.07342197801987192
+anime,main,long tail q50,RPA Srel,1.0582027515299641
+anime,main,long tail q50,abs diff Srel,0.1027735970712123
+anime,main,long tail q50,RPA comb,-0.7478395521660752
+anime,main,long tail q50,abs diff comb,-0.07263084574020381
+anime,main,long tail q50,RPA Srank,-0.3704586167062803
+anime,main,long tail q50,abs diff Srank,-0.03597927197777829
+anime,main,long tail q50,RPA pop_tail,1.4402797606148992
+anime,main,long tail q50,abs diff pop_tail,0.13988125770155524
+book-crossing,main,long tail q50,RPA SC_low,-0.5625473968573059
+book-crossing,main,long tail q50,abs diff SC_low,-0.011822301112589906
+book-crossing,main,long tail q50,RPA pop_head,-0.7050008942570759
+book-crossing,main,long tail q50,abs diff pop_head,-0.014816054439349705
+book-crossing,main,long tail q50,RPA SC_high,-0.18562684931200127
+book-crossing,main,long tail q50,abs diff SC_high,-0.003901069526599358
+book-crossing,main,long tail q50,RPA SVDho_low,-0.5515518067493381
+book-crossing,main,long tail q50,abs diff SVDho_low,-0.011591221601968717
+book-crossing,main,long tail q50,RPA Sim,0.3347263974648055
+book-crossing,main,long tail q50,abs diff Sim,0.007034493952453862
+book-crossing,main,long tail q50,RPA CE_low,-0.5792347487857401
+book-crossing,main,long tail q50,abs diff CE_low,-0.012172996716856918
+book-crossing,main,long tail q50,RPA Random,-0.6679895603164563
+book-crossing,main,long tail q50,abs diff Random,-0.014038237073436956
+book-crossing,main,long tail q50,RPA Srel,0.02520322749690702
+book-crossing,main,long tail q50,abs diff Srel,0.0005296622935989162
+book-crossing,main,long tail q50,RPA comb,-0.5988778490581906
+book-crossing,main,long tail q50,abs diff comb,-0.01258580930385501
+book-crossing,main,long tail q50,RPA Srank,-0.5736017243471964
+book-crossing,main,long tail q50,abs diff Srank,-0.012054615027671118
+book-crossing,main,long tail q50,RPA pop_tail,0.27441357459529314
+book-crossing,main,long tail q50,abs diff pop_tail,0.005766980571542173
+lastfm,main,long tail q50,RPA SC_low,-0.37029910942901384
+lastfm,main,long tail q50,abs diff SC_low,-0.015644943982846448
+lastfm,main,long tail q50,RPA pop_head,-0.7887136922558604
+lastfm,main,long tail q50,abs diff pop_head,-0.03332274158820893
+lastfm,main,long tail q50,RPA SC_high,-0.24884872682971318
+lastfm,main,long tail q50,abs diff SC_high,-0.010513728746085062
+lastfm,main,long tail q50,RPA SVDho_low,-0.3386124942103066
+lastfm,main,long tail q50,abs diff SVDho_low,-0.01430620103834656
+lastfm,main,long tail q50,RPA Sim,-0.05504001839008556
+lastfm,main,long tail q50,abs diff Sim,-0.002325412032061068
+lastfm,main,long tail q50,RPA CE_low,-0.4978995362118162
+lastfm,main,long tail q50,abs diff CE_low,-0.021035995374469988
+lastfm,main,long tail q50,RPA Random,-0.7054682344225687
+lastfm,main,long tail q50,abs diff Random,-0.029805664470101738
+lastfm,main,long tail q50,RPA Srel,0.9388390778872517
+lastfm,main,long tail q50,abs diff Srel,0.03966546072741491
+lastfm,main,long tail q50,RPA comb,-0.5900405350217037
+lastfm,main,long tail q50,abs diff comb,-0.024928904453098366
+lastfm,main,long tail q50,RPA Srank,-0.3313622837447261
+lastfm,main,long tail q50,abs diff Srank,-0.013999883432633822
+lastfm,main,long tail q50,RPA pop_tail,1.022098085799348
+lastfm,main,long tail q50,abs diff pop_tail,0.043183110329275
+ml-1m,main,long tail q50,RPA SC_low,-0.19900601329557716
+ml-1m,main,long tail q50,abs diff SC_low,-0.0017348563113382138
+ml-1m,main,long tail q50,RPA pop_head,-0.8836381387026617
+ml-1m,main,long tail q50,abs diff pop_head,-0.007703210453196565
+ml-1m,main,long tail q50,RPA SC_high,0.4235092816927526
+ml-1m,main,long tail q50,abs diff SC_high,0.0036919876846320115
+ml-1m,main,long tail q50,RPA SVDho_low,-0.1939907178403743
+ml-1m,main,long tail q50,abs diff SVDho_low,-0.001691134934131579
+ml-1m,main,long tail q50,RPA Sim,-0.6620702459358588
+ml-1m,main,long tail q50,abs diff Sim,-0.0057716685324734115
+ml-1m,main,long tail q50,RPA CE_low,-0.4681752723313535
+ml-1m,main,long tail q50,abs diff CE_low,-0.0040813682590092205
+ml-1m,main,long tail q50,RPA Temporal,-0.028505636749241194
+ml-1m,main,long tail q50,abs diff Temporal,-0.0002485009523289349
+ml-1m,main,long tail q50,RPA Random,-0.8788010149208147
+ml-1m,main,long tail q50,abs diff Random,-0.007661042306703437
+ml-1m,main,long tail q50,RPA Srel,4.678660677850064
+ml-1m,main,long tail q50,abs diff Srel,0.04078672735141166
+ml-1m,main,long tail q50,RPA comb,-0.6568707377097341
+ml-1m,main,long tail q50,abs diff comb,-0.005726341260635904
+ml-1m,main,long tail q50,RPA Srank,-0.16623796441839642
+ml-1m,main,long tail q50,abs diff Srank,-0.0014491973231327577
+ml-1m,main,long tail q50,RPA pop_tail,4.776175048162561
+ml-1m,main,long tail q50,abs diff pop_tail,0.04163681935607656
+netflix,main,long tail q50,RPA SC_low,-0.6897705427295018
+netflix,main,long tail q50,abs diff SC_low,-0.0020827232560767022
+netflix,main,long tail q50,RPA pop_head,-0.9707880772131801
+netflix,main,long tail q50,abs diff pop_head,-0.002931239854246386
+netflix,main,long tail q50,RPA SC_high,4.299899349497384
+netflix,main,long tail q50,abs diff SC_high,0.012983303604919592
+netflix,main,long tail q50,RPA SVDho_low,-0.6839490113333426
+netflix,main,long tail q50,abs diff SVDho_low,-0.002065145470315103
+netflix,main,long tail q50,RPA Sim,-0.8557496199671051
+netflix,main,long tail q50,abs diff Sim,-0.0025838877198663245
+netflix,main,long tail q50,RPA CE_low,-0.7570829617268496
+netflix,main,long tail q50,abs diff CE_low,-0.0022859693093421765
+netflix,main,long tail q50,RPA Temporal,-0.25567892882928805
+netflix,main,long tail q50,abs diff Temporal,-0.0007720081072965812
+netflix,main,long tail q50,RPA Random,-0.9541828417234605
+netflix,main,long tail q50,abs diff Random,-0.0028811012820913386
+netflix,main,long tail q50,RPA Srel,5.654837487224144
+netflix,main,long tail q50,abs diff Srel,0.01707446290381043
+netflix,main,long tail q50,RPA comb,-0.8436402207188819
+netflix,main,long tail q50,abs diff comb,-0.002547324071712271
+netflix,main,long tail q50,RPA Srank,-0.6551899119524924
+netflix,main,long tail q50,abs diff Srank,-0.001978308991524203
+netflix,main,long tail q50,RPA pop_tail,10.443627290822139
+netflix,main,long tail q50,abs diff pop_tail,0.03153394366526677
+pinterest,main,long tail q50,RPA SC_low,-0.15318053317905886
+pinterest,main,long tail q50,abs diff SC_low,-0.004088840267277353
+pinterest,main,long tail q50,RPA pop_head,-0.30110817571632814
+pinterest,main,long tail q50,abs diff pop_head,-0.008037465388870058
+pinterest,main,long tail q50,RPA SC_high,-0.23377862678937666
+pinterest,main,long tail q50,abs diff SC_high,-0.0062402411259911
+pinterest,main,long tail q50,RPA SVDho_low,-0.15188282340144668
+pinterest,main,long tail q50,abs diff SVDho_low,-0.004054200565457425
+pinterest,main,long tail q50,RPA Sim,0.00017350306233073807
+pinterest,main,long tail q50,abs diff Sim,4.631308515714444e-06
+pinterest,main,long tail q50,RPA CE_low,-0.2028357133646819
+pinterest,main,long tail q50,abs diff CE_low,-0.005414283494352138
+pinterest,main,long tail q50,RPA Random,-0.3903990364029303
+pinterest,main,long tail q50,abs diff Random,-0.010420901841911096
+pinterest,main,long tail q50,RPA Srel,0.28689857832947513
+pinterest,main,long tail q50,abs diff Srel,0.007658169320555377
+pinterest,main,long tail q50,RPA comb,-0.29160929467011637
+pinterest,main,long tail q50,abs diff comb,-0.007783912234890451
+pinterest,main,long tail q50,RPA Srank,-0.14864900322384808
+pinterest,main,long tail q50,abs diff Srank,-0.003967880366115627
+pinterest,main,long tail q50,RPA pop_tail,0.2828607507904687
+pinterest,main,long tail q50,abs diff pop_tail,0.007550387793156515
+steam,main,long tail q50,RPA SC_low,
+steam,main,long tail q50,abs diff SC_low,2.5591260364191208e-05
+steam,main,long tail q50,RPA pop_head,
+steam,main,long tail q50,abs diff pop_head,0.00011060358715157539
+steam,main,long tail q50,RPA SC_high,
+steam,main,long tail q50,abs diff SC_high,0.0
+steam,main,long tail q50,RPA SVDho_low,
+steam,main,long tail q50,abs diff SVDho_low,0.0
+steam,main,long tail q50,RPA Sim,
+steam,main,long tail q50,abs diff Sim,2.5591260364191208e-05
+steam,main,long tail q50,RPA CE_low,
+steam,main,long tail q50,abs diff CE_low,0.0
+steam,main,long tail q50,RPA Temporal,
+steam,main,long tail q50,abs diff Temporal,0.0
+steam,main,long tail q50,RPA Random,
+steam,main,long tail q50,abs diff Random,2.833744226246139e-05
+steam,main,long tail q50,RPA Srel,
+steam,main,long tail q50,abs diff Srel,8.876051942587308e-05
+steam,main,long tail q50,RPA comb,
+steam,main,long tail q50,abs diff comb,4.2506163393692086e-05
+steam,main,long tail q50,RPA Srank,
+steam,main,long tail q50,abs diff Srank,0.0
+steam,main,long tail q50,RPA pop_tail,
+steam,main,long tail q50,abs diff pop_tail,0.0018349777867430097
+yahoo-music,main,long tail q50,RPA SC_low,-0.5254684427895308
+yahoo-music,main,long tail q50,abs diff SC_low,-0.006743901577714055
+yahoo-music,main,long tail q50,RPA pop_head,-0.9823756248669633
+yahoo-music,main,long tail q50,abs diff pop_head,-0.012607882770805545
+yahoo-music,main,long tail q50,RPA SC_high,0.9153601953998112
+yahoo-music,main,long tail q50,abs diff SC_high,0.011747801700826366
+yahoo-music,main,long tail q50,RPA SVDho_low,-0.48054399413618765
+yahoo-music,main,long tail q50,abs diff SVDho_low,-0.00616733781958831
+yahoo-music,main,long tail q50,RPA Sim,-0.5282694910920827
+yahoo-music,main,long tail q50,abs diff Sim,-0.006779850442628858
+yahoo-music,main,long tail q50,RPA CE_low,-0.5388329308611665
+yahoo-music,main,long tail q50,abs diff CE_low,-0.006915422424357445
+yahoo-music,main,long tail q50,RPA Random,-0.8531431321993199
+yahoo-music,main,long tail q50,abs diff Random,-0.010949303224969106
+yahoo-music,main,long tail q50,RPA Srel,3.477930851167554
+yahoo-music,main,long tail q50,abs diff Srel,0.04463602653254624
+yahoo-music,main,long tail q50,RPA comb,-0.8096781696477701
+yahoo-music,main,long tail q50,abs diff comb,-0.010391470621415242
+yahoo-music,main,long tail q50,RPA Srank,-0.48713657384798226
+yahoo-music,main,long tail q50,abs diff Srank,-0.006251947484221178
+yahoo-music,main,long tail q50,RPA pop_tail,4.695138853648069
+yahoo-music,main,long tail q50,abs diff pop_tail,0.060257765727305866
+yelp2022,main,long tail q50,RPA SC_low,-0.5246645430405611
+yelp2022,main,long tail q50,abs diff SC_low,-0.00198796032970517
+yelp2022,main,long tail q50,RPA pop_head,-0.6137738333119442
+yelp2022,main,long tail q50,abs diff pop_head,-0.0023255965134676344
+yelp2022,main,long tail q50,RPA SC_high,1.0552269969358932
+yelp2022,main,long tail q50,abs diff SC_high,0.003998267915314987
+yelp2022,main,long tail q50,RPA SVDho_low,-0.49025276826106967
+yelp2022,main,long tail q50,abs diff SVDho_low,-0.0018575736968674916
+yelp2022,main,long tail q50,RPA Sim,1.2439555837644152
+yelp2022,main,long tail q50,abs diff Sim,0.004713362824382273
+yelp2022,main,long tail q50,RPA CE_low,-0.4518936733593796
+yelp2022,main,long tail q50,abs diff CE_low,-0.001712230620115952
+yelp2022,main,long tail q50,RPA Temporal,0.06420651106407156
+yelp2022,main,long tail q50,abs diff Temporal,0.00024327925070835718
+yelp2022,main,long tail q50,RPA Random,-0.18348205859434352
+yelp2022,main,long tail q50,abs diff Random,-0.0006952157498281634
+yelp2022,main,long tail q50,RPA Srel,1.2321183022208824
+yelp2022,main,long tail q50,abs diff Srel,0.004668511220758136
+yelp2022,main,long tail q50,RPA comb,-0.4085419638931721
+yelp2022,main,long tail q50,abs diff comb,-0.0015479704661053883
+yelp2022,main,long tail q50,RPA Srank,-0.43618615181256165
+yelp2022,main,long tail q50,abs diff Srank,-0.001652714630085253
+yelp2022,main,long tail q50,RPA pop_tail,1.3577533392874794
+yelp2022,main,long tail q50,abs diff pop_tail,0.005144543903016455
+gowalla,added,long tail q50,RPA SC_low,-0.6365897040700224
+gowalla,added,long tail q50,abs diff SC_low,-0.020205177221231673
+gowalla,added,long tail q50,RPA pop_head,-0.5711381464535223
+gowalla,added,long tail q50,abs diff pop_head,-0.01812776328790552
+gowalla,added,long tail q50,RPA SC_high,0.16385858054548003
+gowalla,added,long tail q50,abs diff SC_high,0.005200825018019321
+gowalla,added,long tail q50,RPA SVDho_low,-0.6403344971692696
+gowalla,added,long tail q50,abs diff SVDho_low,-0.02032403589541911
+gowalla,added,long tail q50,RPA Sim,0.18496684891630388
+gowalla,added,long tail q50,abs diff Sim,0.005870795488070943
+gowalla,added,long tail q50,RPA CE_low,-0.5297594761003007
+gowalla,added,long tail q50,abs diff CE_low,-0.016814415990077082
+gowalla,added,long tail q50,RPA Temporal,-0.4361855046729895
+gowalla,added,long tail q50,abs diff Temporal,-0.013844404593575884
+gowalla,added,long tail q50,RPA Random,-0.49838863993547433
+gowalla,added,long tail q50,abs diff Random,-0.01581871451982707
+gowalla,added,long tail q50,RPA Srel,0.11955478048121289
+gowalla,added,long tail q50,abs diff Srel,0.0037946349301977503
+gowalla,added,long tail q50,RPA comb,-0.588196649639278
+gowalla,added,long tail q50,abs diff comb,-0.018669195355991913
+gowalla,added,long tail q50,RPA Srank,-0.6192471128486067
+gowalla,added,long tail q50,abs diff Srank,-0.019654728279214956
+gowalla,added,long tail q50,RPA pop_tail,0.1830756843104181
+gowalla,added,long tail q50,abs diff pop_tail,0.005810770458177843
+foursquare_TKY,added,long tail q50,RPA SC_low,0.21187593125900817
+foursquare_TKY,added,long tail q50,abs diff SC_low,0.0007246524464349573
+foursquare_TKY,added,long tail q50,RPA pop_head,-0.7251749787005561
+foursquare_TKY,added,long tail q50,abs diff pop_head,-0.0024802242486258513
+foursquare_TKY,added,long tail q50,RPA SC_high,-0.8787436987911306
+foursquare_TKY,added,long tail q50,abs diff SC_high,-0.0030054559162732758
+foursquare_TKY,added,long tail q50,RPA SVDho_low,0.37803251271291394
+foursquare_TKY,added,long tail q50,abs diff SVDho_low,0.0012929367840016051
+foursquare_TKY,added,long tail q50,RPA Sim,1.8058278238160392
+foursquare_TKY,added,long tail q50,abs diff Sim,0.006176244477570744
+foursquare_TKY,added,long tail q50,RPA CE_low,-0.3824804713333042
+foursquare_TKY,added,long tail q50,abs diff CE_low,-0.00130814957422631
+foursquare_TKY,added,long tail q50,RPA Temporal,-0.7193804437910706
+foursquare_TKY,added,long tail q50,abs diff Temporal,-0.002460405933854749
+foursquare_TKY,added,long tail q50,RPA Random,-0.6263813509421536
+foursquare_TKY,added,long tail q50,abs diff Random,-0.002142332900505737
+foursquare_TKY,added,long tail q50,RPA Srel,3.1472133641239446
+foursquare_TKY,added,long tail q50,abs diff Srel,0.010764015762494705
+foursquare_TKY,added,long tail q50,RPA comb,-0.08681723448506612
+foursquare_TKY,added,long tail q50,abs diff comb,-0.000296930005161432
+foursquare_TKY,added,long tail q50,RPA Srank,0.15998307208979684
+foursquare_TKY,added,long tail q50,abs diff Srank,0.0005471698644067785
+foursquare_TKY,added,long tail q50,RPA pop_tail,10.858057205671154
+foursquare_TKY,added,long tail q50,abs diff pop_tail,0.037136439570390256
+tmall-buy,added,long tail q50,RPA SC_low,-0.5360519847106638
+tmall-buy,added,long tail q50,abs diff SC_low,-0.005277823824175801
+tmall-buy,added,long tail q50,RPA pop_head,-0.7185837303937466
+tmall-buy,added,long tail q50,abs diff pop_head,-0.007074982352661719
+tmall-buy,added,long tail q50,RPA SC_high,-0.3076823640889075
+tmall-buy,added,long tail q50,abs diff SC_high,-0.0030293578939805093
+tmall-buy,added,long tail q50,RPA SVDho_low,-0.5343365821529387
+tmall-buy,added,long tail q50,abs diff SVDho_low,-0.005260934431457479
+tmall-buy,added,long tail q50,RPA Sim,0.10133394175136316
+tmall-buy,added,long tail q50,abs diff Sim,0.0009977067658123867
+tmall-buy,added,long tail q50,RPA CE_low,-0.5532054812908375
+tmall-buy,added,long tail q50,abs diff CE_low,-0.0054467125429959054
+tmall-buy,added,long tail q50,RPA Temporal,-0.019178844317817207
+tmall-buy,added,long tail q50,abs diff Temporal,-0.0001888297485091294
+tmall-buy,added,long tail q50,RPA Random,-0.5394261430383889
+tmall-buy,added,long tail q50,abs diff Random,-0.005311044880559391
+tmall-buy,added,long tail q50,RPA Srel,-0.18268761993138202
+tmall-buy,added,long tail q50,abs diff Srel,-0.0017986932244570437
+tmall-buy,added,long tail q50,RPA comb,-0.599082840053956
+tmall-buy,added,long tail q50,abs diff comb,-0.005898408691832924
+tmall-buy,added,long tail q50,RPA Srank,-0.5323233661010939
+tmall-buy,added,long tail q50,abs diff Srank,-0.005241112847087496
+tmall-buy,added,long tail q50,RPA pop_tail,-0.11341411832406931
+tmall-buy,added,long tail q50,abs diff pop_tail,-0.0011166449388518764
+retailrocket-view,added,long tail q50,RPA SC_low,-0.4517602194505971
+retailrocket-view,added,long tail q50,abs diff SC_low,-0.037258237640057
+retailrocket-view,added,long tail q50,RPA pop_head,-0.5026353752672628
+retailrocket-view,added,long tail q50,abs diff pop_head,-0.041454088810169924
+retailrocket-view,added,long tail q50,RPA SC_high,-0.4171132805663997
+retailrocket-view,added,long tail q50,abs diff SC_high,-0.03440078400233332
+retailrocket-view,added,long tail q50,RPA SVDho_low,-0.45008175872596784
+retailrocket-view,added,long tail q50,abs diff SVDho_low,-0.03711980914224949
+retailrocket-view,added,long tail q50,RPA Sim,-0.22828813452476
+retailrocket-view,added,long tail q50,abs diff Sim,-0.018827717006319883
+retailrocket-view,added,long tail q50,RPA CE_low,-0.4790803975675847
+retailrocket-view,added,long tail q50,abs diff CE_low,-0.03951142781667175
+retailrocket-view,added,long tail q50,RPA Temporal,-0.2989920387979609
+retailrocket-view,added,long tail q50,abs diff Temporal,-0.024658914075186278
+retailrocket-view,added,long tail q50,RPA Random,-0.5064132004906399
+retailrocket-view,added,long tail q50,abs diff Random,-0.04176565920498327
+retailrocket-view,added,long tail q50,RPA Srel,-0.33589142370035435
+retailrocket-view,added,long tail q50,abs diff Srel,-0.027702134775621702
+retailrocket-view,added,long tail q50,RPA comb,-0.45704473920015176
+retailrocket-view,added,long tail q50,abs diff comb,-0.0376940703764629
+retailrocket-view,added,long tail q50,RPA Srank,-0.4461064606571029
+retailrocket-view,added,long tail q50,abs diff Srank,-0.036791952474568665
+retailrocket-view,added,long tail q50,RPA pop_tail,-0.2938689782077959
+retailrocket-view,added,long tail q50,abs diff pop_tail,-0.02423639743761046
+ta-feng,added,long tail q50,RPA SC_low,-0.6377634221267218
+ta-feng,added,long tail q50,abs diff SC_low,-0.0061949739356570955
+ta-feng,added,long tail q50,RPA pop_head,-0.8421402479536453
+ta-feng,added,long tail q50,abs diff pop_head,-0.008180207119504615
+ta-feng,added,long tail q50,RPA SC_high,-0.02650028447360445
+ta-feng,added,long tail q50,abs diff SC_high,-0.0002574129620887197
+ta-feng,added,long tail q50,RPA SVDho_low,-0.6011564394300818
+ta-feng,added,long tail q50,abs diff SVDho_low,-0.00583938862643302
+ta-feng,added,long tail q50,RPA Sim,0.34497884821689473
+ta-feng,added,long tail q50,abs diff Sim,0.0033509839211694793
+ta-feng,added,long tail q50,RPA CE_low,-0.6182533669970519
+ta-feng,added,long tail q50,abs diff CE_low,-0.006005461212258038
+ta-feng,added,long tail q50,RPA Temporal,-0.17805700505792027
+ta-feng,added,long tail q50,abs diff Temporal,-0.0017295731726298426
+ta-feng,added,long tail q50,RPA Random,-0.6820891950533643
+ta-feng,added,long tail q50,abs diff Random,-0.0066255364270629506
+ta-feng,added,long tail q50,RPA Srel,-0.3858098354441639
+ta-feng,added,long tail q50,abs diff Srel,-0.0037475994887361946
+ta-feng,added,long tail q50,RPA comb,-0.662747617409452
+ta-feng,added,long tail q50,abs diff comb,-0.006437660225290569
+ta-feng,added,long tail q50,RPA Srank,-0.6173468824518361
+ta-feng,added,long tail q50,abs diff Srank,-0.005996655990861111
+ta-feng,added,long tail q50,RPA pop_tail,1.216722565151299
+ta-feng,added,long tail q50,abs diff pop_tail,0.011818747072234015
+mind,added,long tail q50,RPA SC_low,-0.5050086008039927
+mind,added,long tail q50,abs diff SC_low,-0.0013429646213243193
+mind,added,long tail q50,RPA pop_head,-0.8396264206524867
+mind,added,long tail q50,abs diff pop_head,-0.002232810641779758
+mind,added,long tail q50,RPA SC_high,0.18403580592391103
+mind,added,long tail q50,abs diff SC_high,0.000489404687403825
+mind,added,long tail q50,RPA SVDho_low,-0.38318973421096747
+mind,added,long tail q50,abs diff SVDho_low,-0.0010190128553864619
+mind,added,long tail q50,RPA Sim,0.7162036639207751
+mind,added,long tail q50,abs diff Sim,0.0019045936658844509
+mind,added,long tail q50,RPA CE_low,-0.5972281182571199
+mind,added,long tail q50,abs diff CE_low,-0.0015882031165459461
+mind,added,long tail q50,RPA Temporal,1.043373782899039
+mind,added,long tail q50,abs diff Temporal,0.0027746340854788317
+mind,added,long tail q50,RPA Random,-0.3446828755338207
+mind,added,long tail q50,abs diff Random,-0.0009166119283539047
+mind,added,long tail q50,RPA Srel,1.3697019173530118
+mind,added,long tail q50,abs diff Srel,0.0036424354235486092
+mind,added,long tail q50,RPA comb,-0.5041816420637851
+mind,added,long tail q50,abs diff comb,-0.0013407654977259775
+mind,added,long tail q50,RPA Srank,-0.280631786186767
+mind,added,long tail q50,abs diff Srank,-0.0007462814690044367
+mind,added,long tail q50,RPA pop_tail,4.307020839350334
+mind,added,long tail q50,abs diff pop_tail,0.011453620000422658
+Amazon_Electronics,added,long tail q50,RPA SC_low,-0.5761828791638448
+Amazon_Electronics,added,long tail q50,abs diff SC_low,-0.000565478366911299
+Amazon_Electronics,added,long tail q50,RPA pop_head,-0.6495137769523509
+Amazon_Electronics,added,long tail q50,abs diff pop_head,-0.0006374468995163647
+Amazon_Electronics,added,long tail q50,RPA SC_high,0.06045572651602781
+Amazon_Electronics,added,long tail q50,abs diff SC_high,5.9332560436941044e-05
+Amazon_Electronics,added,long tail q50,RPA SVDho_low,-0.5581598508128176
+Amazon_Electronics,added,long tail q50,abs diff SVDho_low,-0.0005477901762216954
+Amazon_Electronics,added,long tail q50,RPA Sim,0.6599339522875403
+Amazon_Electronics,added,long tail q50,abs diff Sim,0.0006476734854573133
+Amazon_Electronics,added,long tail q50,RPA CE_low,-0.600605740646638
+Amazon_Electronics,added,long tail q50,abs diff CE_low,-0.0005894474925587542
+Amazon_Electronics,added,long tail q50,RPA Temporal,0.5560380490818474
+Amazon_Electronics,added,long tail q50,abs diff Temporal,0.0005457077940108949
+Amazon_Electronics,added,long tail q50,RPA Random,-0.5076839868826338
+Amazon_Electronics,added,long tail q50,abs diff Random,-0.000498252069249307
+Amazon_Electronics,added,long tail q50,RPA Srel,-0.009179019436310531
+Amazon_Electronics,added,long tail q50,abs diff Srel,-9.008488638580247e-06
+Amazon_Electronics,added,long tail q50,RPA comb,-0.6285031093335438
+Amazon_Electronics,added,long tail q50,abs diff comb,-0.0006168265748895015
+Amazon_Electronics,added,long tail q50,RPA Srank,-0.5629824509388005
+Amazon_Electronics,added,long tail q50,abs diff Srank,-0.0005525231805196789
+Amazon_Electronics,added,long tail q50,RPA pop_tail,0.528811779028421
+Amazon_Electronics,added,long tail q50,abs diff pop_tail,0.0005189873424257315
+KGRec-music,added,long tail q50,RPA SC_low,-0.3362999809907204
+KGRec-music,added,long tail q50,abs diff SC_low,-0.03249521757887011
+KGRec-music,added,long tail q50,RPA pop_head,-0.8232053304477666
+KGRec-music,added,long tail q50,abs diff pop_head,-0.07954278274468285
+KGRec-music,added,long tail q50,RPA SC_high,0.5993399270612376
+KGRec-music,added,long tail q50,abs diff SC_high,0.0579116337627639
+KGRec-music,added,long tail q50,RPA SVDho_low,-0.32676496824597034
+KGRec-music,added,long tail q50,abs diff SVDho_low,-0.031573890396973836
+KGRec-music,added,long tail q50,RPA Sim,-0.11871720699928527
+KGRec-music,added,long tail q50,abs diff Sim,-0.011471131994812644
+KGRec-music,added,long tail q50,RPA CE_low,-0.4994576832599567
+KGRec-music,added,long tail q50,abs diff CE_low,-0.048260443075726855
+KGRec-music,added,long tail q50,RPA Random,-0.8244496703393971
+KGRec-music,added,long tail q50,abs diff Random,-0.07966301794482018
+KGRec-music,added,long tail q50,RPA Srel,1.2635586016926916
+KGRec-music,added,long tail q50,abs diff Srel,0.12209222125049676
+KGRec-music,added,long tail q50,RPA comb,-0.6970255331841444
+KGRec-music,added,long tail q50,abs diff comb,-0.06735057281930595
+KGRec-music,added,long tail q50,RPA Srank,-0.3196919594184582
+KGRec-music,added,long tail q50,abs diff Srank,-0.03089045604140181
+KGRec-music,added,long tail q50,RPA pop_tail,1.4533453796293643
+KGRec-music,added,long tail q50,abs diff pop_tail,0.14043049954738152
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA SC_low,-0.28734436561126897
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff SC_low,-0.00018906065712720428
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA pop_head,-0.5434106130847431
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff pop_head,-0.00035754161172133793
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA SC_high,0.029213247459178807
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff SC_high,1.9221103395233494e-05
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA SVDho_low,-0.287996151414983
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff SVDho_low,-0.0001894895051127711
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA Sim,0.3937356796103781
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff Sim,0.0002590617225544272
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA CE_low,-0.4124190560852307
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff CE_low,-0.0002713546082220349
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA Temporal,-0.10452048508837165
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff Temporal,-6.877013771272198e-05
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA Random,-0.1110354539022262
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff Random,-7.305671657947767e-05
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA Srel,0.12004631208042774
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff Srel,7.898548697602521e-05
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA comb,-0.37101342022212097
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff comb,-0.00024411141969318952
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA Srank,-0.25717486067350354
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff Srank,-0.00016921037603120123
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,RPA pop_tail,-0.06911854769713106
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail q50,abs diff pop_tail,-4.547713340228145e-05
+Alibaba-iFashion,added,long tail q50,RPA SC_low,-0.5692485608680559
+Alibaba-iFashion,added,long tail q50,abs diff SC_low,-0.004327009413586927
+Alibaba-iFashion,added,long tail q50,RPA pop_head,-0.6822493040195824
+Alibaba-iFashion,added,long tail q50,abs diff pop_head,-0.005185958057415482
+Alibaba-iFashion,added,long tail q50,RPA SC_high,-0.4141692350017641
+Alibaba-iFashion,added,long tail q50,abs diff SC_high,-0.00314821029312381
+Alibaba-iFashion,added,long tail q50,RPA SVDho_low,-0.5696815557020132
+Alibaba-iFashion,added,long tail q50,abs diff SVDho_low,-0.004330300722254815
+Alibaba-iFashion,added,long tail q50,RPA Sim,-0.07051388125151556
+Alibaba-iFashion,added,long tail q50,abs diff Sim,-0.0005359947287325332
+Alibaba-iFashion,added,long tail q50,RPA CE_low,-0.7077501437862095
+Alibaba-iFashion,added,long tail q50,abs diff CE_low,-0.005379796709473389
+Alibaba-iFashion,added,long tail q50,RPA Random,-0.668644039207825
+Alibaba-iFashion,added,long tail q50,abs diff Random,-0.005082540828173752
+Alibaba-iFashion,added,long tail q50,RPA Srel,-0.22496371366093768
+Alibaba-iFashion,added,long tail q50,abs diff Srel,-0.0017100089023360339
+Alibaba-iFashion,added,long tail q50,RPA comb,-0.6516772193368641
+Alibaba-iFashion,added,long tail q50,abs diff comb,-0.004953571526629398
+Alibaba-iFashion,added,long tail q50,RPA Srank,-0.6033519121939726
+Alibaba-iFashion,added,long tail q50,abs diff Srank,-0.0045862380394741465
+Alibaba-iFashion,added,long tail q50,RPA pop_tail,-0.2956466150194743
+Alibaba-iFashion,added,long tail q50,abs diff pop_tail,-0.0022472883977670555
+Amazon_Books,main,noise detection,AUC SC pop_r20,0.6517768671485376
+Amazon_Books,main,noise detection,AUC S_rank - SC pop_r20,0.0030537603231326482
+Amazon_Books,main,noise detection,AUC SC pop_r10,0.6605691681888994
+Amazon_Books,main,noise detection,AUC S_rank - SC pop_r10,0.03358474542243117
+Amazon_Books,main,noise detection,AUC SC pop_r30,0.6048470847583581
+Amazon_Books,main,noise detection,AUC S_rank - SC pop_r30,0.002604513199489178
+Amazon_Books,main,noise detection,AUC SC uni_r20,0.7048981358659968
+Amazon_Books,main,noise detection,AUC S_rank - SC uni_r20,0.013466654027437186
+Amazon_Books,main,noise detection,H14: AUC S_rank - SC mean of 4,0.013177418243122546
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC SC pop_r20,0.5638730978699964
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC S_rank - SC pop_r20,-0.011021376748435285
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC SC pop_r10,0.5374638373136026
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC S_rank - SC pop_r10,0.03985948838164577
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC SC pop_r30,0.5349638255761421
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC S_rank - SC pop_r30,-0.0026901638363955316
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC SC uni_r20,0.6417018154509249
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,AUC S_rank - SC uni_r20,0.02000329803256984
+Amazon_Grocery_and_Gourmet_Food,main,noise detection,H14: AUC S_rank - SC mean of 4,0.011537811457346198
+Amazon_Movies_and_TV,main,noise detection,AUC SC pop_r20,0.5846742585458793
+Amazon_Movies_and_TV,main,noise detection,AUC S_rank - SC pop_r20,-0.011760032075047944
+Amazon_Movies_and_TV,main,noise detection,AUC SC pop_r10,0.5801923271142495
+Amazon_Movies_and_TV,main,noise detection,AUC S_rank - SC pop_r10,0.036544117615616045
+Amazon_Movies_and_TV,main,noise detection,AUC SC pop_r30,0.5459961529588815
+Amazon_Movies_and_TV,main,noise detection,AUC S_rank - SC pop_r30,-0.005902254826497866
+Amazon_Movies_and_TV,main,noise detection,AUC SC uni_r20,0.6694844946657621
+Amazon_Movies_and_TV,main,noise detection,AUC S_rank - SC uni_r20,0.0165530995618981
+Amazon_Movies_and_TV,main,noise detection,H14: AUC S_rank - SC mean of 4,0.008858732568992084
+BeerAdvocate,main,noise detection,AUC SC pop_r20,0.6938552325121357
+BeerAdvocate,main,noise detection,AUC S_rank - SC pop_r20,0.02006251461820363
+BeerAdvocate,main,noise detection,AUC SC pop_r10,0.720477770402267
+BeerAdvocate,main,noise detection,AUC S_rank - SC pop_r10,0.020625674382482084
+BeerAdvocate,main,noise detection,AUC SC pop_r30,0.6610077600973102
+BeerAdvocate,main,noise detection,AUC S_rank - SC pop_r30,0.018483596996239027
+BeerAdvocate,main,noise detection,AUC SC uni_r20,0.8163220678963712
+BeerAdvocate,main,noise detection,AUC S_rank - SC uni_r20,0.031029456837589287
+BeerAdvocate,main,noise detection,H14: AUC S_rank - SC mean of 4,0.022550310708628507
+Behance,main,noise detection,AUC SC pop_r20,0.6397183934492338
+Behance,main,noise detection,AUC S_rank - SC pop_r20,0.014094404114635584
+Behance,main,noise detection,AUC SC pop_r10,0.6619297775005655
+Behance,main,noise detection,AUC S_rank - SC pop_r10,0.021744271943125337
+Behance,main,noise detection,AUC SC pop_r30,0.6067730969256109
+Behance,main,noise detection,AUC S_rank - SC pop_r30,0.010634435281654753
+Behance,main,noise detection,AUC SC uni_r20,0.7373722732304847
+Behance,main,noise detection,AUC S_rank - SC uni_r20,0.023733090386904743
+Behance,main,noise detection,H14: AUC S_rank - SC mean of 4,0.017551550431580104
+DianPing,main,noise detection,AUC SC pop_r20,0.7169827355060572
+DianPing,main,noise detection,AUC S_rank - SC pop_r20,0.02903663054086536
+DianPing,main,noise detection,AUC SC pop_r10,0.7572337843006938
+DianPing,main,noise detection,AUC S_rank - SC pop_r10,0.03838715860162112
+DianPing,main,noise detection,AUC SC pop_r30,0.6567266857080172
+DianPing,main,noise detection,AUC S_rank - SC pop_r30,0.02912356060356025
+DianPing,main,noise detection,AUC SC uni_r20,0.7419007644255837
+DianPing,main,noise detection,AUC S_rank - SC uni_r20,0.03612136800811372
+DianPing,main,noise detection,H14: AUC S_rank - SC mean of 4,0.03316717943854011
+Food,main,noise detection,AUC SC pop_r20,0.5579021684501738
+Food,main,noise detection,AUC S_rank - SC pop_r20,0.0001565118941385668
+Food,main,noise detection,AUC SC pop_r10,0.5651070086545131
+Food,main,noise detection,AUC S_rank - SC pop_r10,0.010095205031039
+Food,main,noise detection,AUC SC pop_r30,0.5395199171881722
+Food,main,noise detection,AUC S_rank - SC pop_r30,0.0005176889701574705
+Food,main,noise detection,AUC SC uni_r20,0.6433912301539676
+Food,main,noise detection,AUC S_rank - SC uni_r20,0.02518336781850672
+Food,main,noise detection,H14: AUC S_rank - SC mean of 4,0.00898819342846044
+GoodReads,main,noise detection,AUC SC pop_r20,0.7162846886719507
+GoodReads,main,noise detection,AUC S_rank - SC pop_r20,0.007902273105347857
+GoodReads,main,noise detection,AUC SC pop_r10,0.7419050967605576
+GoodReads,main,noise detection,AUC S_rank - SC pop_r10,0.00842730269713221
+GoodReads,main,noise detection,AUC SC pop_r30,0.6868207631740276
+GoodReads,main,noise detection,AUC S_rank - SC pop_r30,0.007150883923983553
+GoodReads,main,noise detection,AUC SC uni_r20,0.8059626021852699
+GoodReads,main,noise detection,AUC S_rank - SC uni_r20,0.016231686001608514
+GoodReads,main,noise detection,H14: AUC S_rank - SC mean of 4,0.009928036432018034
+RateBeer,main,noise detection,AUC SC pop_r20,0.7193693639982316
+RateBeer,main,noise detection,AUC S_rank - SC pop_r20,0.014906408938271443
+RateBeer,main,noise detection,AUC SC pop_r10,0.7493768715630008
+RateBeer,main,noise detection,AUC S_rank - SC pop_r10,0.015829027737510826
+RateBeer,main,noise detection,AUC SC pop_r30,0.6833476690031871
+RateBeer,main,noise detection,AUC S_rank - SC pop_r30,0.01536657465822755
+RateBeer,main,noise detection,AUC SC uni_r20,0.82440327253042
+RateBeer,main,noise detection,AUC S_rank - SC uni_r20,0.02613250507513587
+RateBeer,main,noise detection,H14: AUC S_rank - SC mean of 4,0.018058629102286422
+RentTheRunway,main,noise detection,AUC SC pop_r20,0.551028584271898
+RentTheRunway,main,noise detection,AUC S_rank - SC pop_r20,-0.005929549114592314
+RentTheRunway,main,noise detection,AUC SC pop_r10,0.5304566608155332
+RentTheRunway,main,noise detection,AUC S_rank - SC pop_r10,0.025111067273585252
+RentTheRunway,main,noise detection,AUC SC pop_r30,0.5350372136096024
+RentTheRunway,main,noise detection,AUC S_rank - SC pop_r30,-0.002230159298550305
+RentTheRunway,main,noise detection,AUC SC uni_r20,0.5741522957135933
+RentTheRunway,main,noise detection,AUC S_rank - SC uni_r20,-0.007299636000766108
+RentTheRunway,main,noise detection,H14: AUC S_rank - SC mean of 4,0.0024129307149191315
+Twitch-100k,main,noise detection,AUC SC pop_r20,0.7745701436497541
+Twitch-100k,main,noise detection,AUC S_rank - SC pop_r20,0.020569096464687187
+Twitch-100k,main,noise detection,AUC SC pop_r10,0.802622381303838
+Twitch-100k,main,noise detection,AUC S_rank - SC pop_r10,0.025471249447092448
+Twitch-100k,main,noise detection,AUC SC pop_r30,0.7246408275293104
+Twitch-100k,main,noise detection,AUC S_rank - SC pop_r30,0.020439383665940336
+Twitch-100k,main,noise detection,AUC SC uni_r20,0.8337610348224853
+Twitch-100k,main,noise detection,AUC S_rank - SC uni_r20,0.02018541658190609
+Twitch-100k,main,noise detection,H14: AUC S_rank - SC mean of 4,0.021666286539906515
+anime,main,noise detection,AUC SC pop_r20,0.7442952443234114
+anime,main,noise detection,AUC S_rank - SC pop_r20,0.015004940950361645
+anime,main,noise detection,AUC SC pop_r10,0.7774203220266396
+anime,main,noise detection,AUC S_rank - SC pop_r10,0.014637322667439445
+anime,main,noise detection,AUC SC pop_r30,0.7071692154355812
+anime,main,noise detection,AUC S_rank - SC pop_r30,0.016796175516029965
+anime,main,noise detection,AUC SC uni_r20,0.8611356162065816
+anime,main,noise detection,AUC S_rank - SC uni_r20,0.012177227884346165
+anime,main,noise detection,H14: AUC S_rank - SC mean of 4,0.014653916754544305
+book-crossing,main,noise detection,AUC SC pop_r20,0.5874169224891659
+book-crossing,main,noise detection,AUC S_rank - SC pop_r20,0.01118266735614415
+book-crossing,main,noise detection,AUC SC pop_r10,0.6012460615416891
+book-crossing,main,noise detection,AUC S_rank - SC pop_r10,0.019508848727614825
+book-crossing,main,noise detection,AUC SC pop_r30,0.5673437968391196
+book-crossing,main,noise detection,AUC S_rank - SC pop_r30,0.008744844092832715
+book-crossing,main,noise detection,AUC SC uni_r20,0.6665350286447237
+book-crossing,main,noise detection,AUC S_rank - SC uni_r20,0.0337936414589618
+book-crossing,main,noise detection,H14: AUC S_rank - SC mean of 4,0.018307500408888372
+lastfm,main,noise detection,AUC SC pop_r20,0.7342183842914715
+lastfm,main,noise detection,AUC S_rank - SC pop_r20,0.009326507752666413
+lastfm,main,noise detection,AUC SC pop_r10,0.7705037240893944
+lastfm,main,noise detection,AUC S_rank - SC pop_r10,0.011011099192068552
+lastfm,main,noise detection,AUC SC pop_r30,0.6937234268984526
+lastfm,main,noise detection,AUC S_rank - SC pop_r30,0.007836743573433225
+lastfm,main,noise detection,AUC SC uni_r20,0.8198764807680731
+lastfm,main,noise detection,AUC S_rank - SC uni_r20,0.002671867471999101
+lastfm,main,noise detection,H14: AUC S_rank - SC mean of 4,0.007711554497541823
+ml-1m,main,noise detection,AUC SC pop_r20,0.7634044426095862
+ml-1m,main,noise detection,AUC S_rank - SC pop_r20,0.017668689678583926
+ml-1m,main,noise detection,AUC SC pop_r10,0.7939836542146115
+ml-1m,main,noise detection,AUC S_rank - SC pop_r10,0.016106412253878766
+ml-1m,main,noise detection,AUC SC pop_r30,0.7243393078156463
+ml-1m,main,noise detection,AUC S_rank - SC pop_r30,0.019244442187847044
+ml-1m,main,noise detection,AUC SC uni_r20,0.8577866661371658
+ml-1m,main,noise detection,AUC S_rank - SC uni_r20,0.015438548965834742
+ml-1m,main,noise detection,H14: AUC S_rank - SC mean of 4,0.01711452327153612
+netflix,main,noise detection,AUC SC pop_r20,0.7230343111562014
+netflix,main,noise detection,AUC S_rank - SC pop_r20,0.010482500225815428
+netflix,main,noise detection,AUC SC pop_r10,0.7492820400890837
+netflix,main,noise detection,AUC S_rank - SC pop_r10,0.010367120672166608
+netflix,main,noise detection,AUC SC pop_r30,0.6911106852255822
+netflix,main,noise detection,AUC S_rank - SC pop_r30,0.010463500258423242
+netflix,main,noise detection,AUC SC uni_r20,0.8547036534380317
+netflix,main,noise detection,AUC S_rank - SC uni_r20,0.013032971399678961
+netflix,main,noise detection,H14: AUC S_rank - SC mean of 4,0.01108652313902106
+pinterest,main,noise detection,AUC SC pop_r20,0.8624356969396755
+pinterest,main,noise detection,AUC S_rank - SC pop_r20,0.00750899380787684
+pinterest,main,noise detection,AUC SC pop_r10,0.8835368717732048
+pinterest,main,noise detection,AUC S_rank - SC pop_r10,0.002561007242426694
+pinterest,main,noise detection,AUC SC pop_r30,0.8239918787930695
+pinterest,main,noise detection,AUC S_rank - SC pop_r30,0.009710392456945605
+pinterest,main,noise detection,AUC SC uni_r20,0.9008438187181946
+pinterest,main,noise detection,AUC S_rank - SC uni_r20,0.0018447873533127268
+pinterest,main,noise detection,H14: AUC S_rank - SC mean of 4,0.005406295215140466
+steam,main,noise detection,AUC SC pop_r20,0.5153715077142649
+steam,main,noise detection,AUC S_rank - SC pop_r20,-0.010306323241881743
+steam,main,noise detection,AUC SC pop_r10,0.4699419100361486
+steam,main,noise detection,AUC S_rank - SC pop_r10,0.02862251597774229
+steam,main,noise detection,AUC SC pop_r30,0.5031018145661496
+steam,main,noise detection,AUC S_rank - SC pop_r30,-0.002493071878424291
+steam,main,noise detection,AUC SC uni_r20,0.6382526734612604
+steam,main,noise detection,AUC S_rank - SC uni_r20,0.039153200013061995
+steam,main,noise detection,H14: AUC S_rank - SC mean of 4,0.013744080217624563
+yahoo-music,main,noise detection,AUC SC pop_r20,0.7418399215490279
+yahoo-music,main,noise detection,AUC S_rank - SC pop_r20,0.009948894607829994
+yahoo-music,main,noise detection,AUC SC pop_r10,0.7708057583738809
+yahoo-music,main,noise detection,AUC S_rank - SC pop_r10,0.008635786085206987
+yahoo-music,main,noise detection,AUC SC pop_r30,0.701833862893644
+yahoo-music,main,noise detection,AUC S_rank - SC pop_r30,0.012968767835551231
+yahoo-music,main,noise detection,AUC SC uni_r20,0.8760172534368587
+yahoo-music,main,noise detection,AUC S_rank - SC uni_r20,0.00013877189938860113
+yahoo-music,main,noise detection,H14: AUC S_rank - SC mean of 4,0.007923055106994203
+yelp2022,main,noise detection,AUC SC pop_r20,0.7831303067268658
+yelp2022,main,noise detection,AUC S_rank - SC pop_r20,0.02804953112594566
+yelp2022,main,noise detection,AUC SC pop_r10,0.8089098279454012
+yelp2022,main,noise detection,AUC S_rank - SC pop_r10,0.04012300302690752
+yelp2022,main,noise detection,AUC SC pop_r30,0.7390904088303039
+yelp2022,main,noise detection,AUC S_rank - SC pop_r30,0.03010955137668847
+yelp2022,main,noise detection,AUC SC uni_r20,0.8283494115915255
+yelp2022,main,noise detection,AUC S_rank - SC uni_r20,0.026347939922755303
+yelp2022,main,noise detection,H14: AUC S_rank - SC mean of 4,0.03115750636307424
+gowalla,added,noise detection,AUC SC pop_r20,0.763054432975353
+gowalla,added,noise detection,AUC S_rank - SC pop_r20,0.0267461282301954
+gowalla,added,noise detection,AUC SC pop_r10,0.7975876154163969
+gowalla,added,noise detection,AUC S_rank - SC pop_r10,0.032172807055931396
+gowalla,added,noise detection,AUC SC pop_r30,0.7185000674888617
+gowalla,added,noise detection,AUC S_rank - SC pop_r30,0.022871496052617957
+gowalla,added,noise detection,AUC SC uni_r20,0.8091422582906391
+gowalla,added,noise detection,AUC S_rank - SC uni_r20,0.02965483386792056
+gowalla,added,noise detection,H14: AUC S_rank - SC mean of 4,0.027861316301666328
+foursquare_TKY,added,noise detection,AUC SC pop_r20,0.6122581334487396
+foursquare_TKY,added,noise detection,AUC S_rank - SC pop_r20,0.004732917533410541
+foursquare_TKY,added,noise detection,AUC SC pop_r10,0.6427600206010471
+foursquare_TKY,added,noise detection,AUC S_rank - SC pop_r10,0.006523788652133544
+foursquare_TKY,added,noise detection,AUC SC pop_r30,0.5823590309981657
+foursquare_TKY,added,noise detection,AUC S_rank - SC pop_r30,0.00235667907300674
+foursquare_TKY,added,noise detection,AUC SC uni_r20,0.7043948449747115
+foursquare_TKY,added,noise detection,AUC S_rank - SC uni_r20,0.004197193873938687
+foursquare_TKY,added,noise detection,H14: AUC S_rank - SC mean of 4,0.004452644783122378
+tmall-buy,added,noise detection,AUC SC pop_r20,0.5766792099470769
+tmall-buy,added,noise detection,AUC S_rank - SC pop_r20,-0.00790805891128643
+tmall-buy,added,noise detection,AUC SC pop_r10,0.5646772361384866
+tmall-buy,added,noise detection,AUC S_rank - SC pop_r10,0.024750988926906303
+tmall-buy,added,noise detection,AUC SC pop_r30,0.5569351127264031
+tmall-buy,added,noise detection,AUC S_rank - SC pop_r30,-0.002183719099504655
+tmall-buy,added,noise detection,AUC SC uni_r20,0.6481026801835307
+tmall-buy,added,noise detection,AUC S_rank - SC uni_r20,0.01896604555823711
+tmall-buy,added,noise detection,H14: AUC S_rank - SC mean of 4,0.008406314118588082
+retailrocket-view,added,noise detection,AUC SC pop_r20,0.6091441226540447
+retailrocket-view,added,noise detection,AUC S_rank - SC pop_r20,0.011403973996006678
+retailrocket-view,added,noise detection,AUC SC pop_r10,0.6167229638074265
+retailrocket-view,added,noise detection,AUC S_rank - SC pop_r10,0.046801307002864334
+retailrocket-view,added,noise detection,AUC SC pop_r30,0.5685881105428844
+retailrocket-view,added,noise detection,AUC S_rank - SC pop_r30,0.009966474093901945
+retailrocket-view,added,noise detection,AUC SC uni_r20,0.6376082714815922
+retailrocket-view,added,noise detection,AUC S_rank - SC uni_r20,0.015957570461830217
+retailrocket-view,added,noise detection,H14: AUC S_rank - SC mean of 4,0.021032331388650793
+ta-feng,added,noise detection,AUC SC pop_r20,0.5507647761864737
+ta-feng,added,noise detection,AUC S_rank - SC pop_r20,0.0014060199815050245
+ta-feng,added,noise detection,AUC SC pop_r10,0.56522431030506
+ta-feng,added,noise detection,AUC S_rank - SC pop_r10,0.004755899877086578
+ta-feng,added,noise detection,AUC SC pop_r30,0.5351208023072834
+ta-feng,added,noise detection,AUC S_rank - SC pop_r30,0.0008926579031338644
+ta-feng,added,noise detection,AUC SC uni_r20,0.6552018073317979
+ta-feng,added,noise detection,AUC S_rank - SC uni_r20,0.015241807573053268
+ta-feng,added,noise detection,H14: AUC S_rank - SC mean of 4,0.005574096333694684
+mind,added,noise detection,AUC SC pop_r20,0.5835538796579963
+mind,added,noise detection,AUC S_rank - SC pop_r20,-0.004723930109996499
+mind,added,noise detection,AUC SC pop_r10,0.5719246511473175
+mind,added,noise detection,AUC S_rank - SC pop_r10,0.03371132714127412
+mind,added,noise detection,AUC SC pop_r30,0.5539531586744297
+mind,added,noise detection,AUC S_rank - SC pop_r30,0.0012958256119965927
+mind,added,noise detection,AUC SC uni_r20,0.668158096282664
+mind,added,noise detection,AUC S_rank - SC uni_r20,0.026750637915191278
+mind,added,noise detection,H14: AUC S_rank - SC mean of 4,0.014258465139616372
+Amazon_Electronics,added,noise detection,AUC SC pop_r20,0.5342170673533853
+Amazon_Electronics,added,noise detection,AUC S_rank - SC pop_r20,-0.014706648289383395
+Amazon_Electronics,added,noise detection,AUC SC pop_r10,0.4954836404443642
+Amazon_Electronics,added,noise detection,AUC S_rank - SC pop_r10,0.03601555539136747
+Amazon_Electronics,added,noise detection,AUC SC pop_r30,0.5171750422514101
+Amazon_Electronics,added,noise detection,AUC S_rank - SC pop_r30,-0.005662952807338306
+Amazon_Electronics,added,noise detection,AUC SC uni_r20,0.6208883685103403
+Amazon_Electronics,added,noise detection,AUC S_rank - SC uni_r20,0.020850445028374853
+Amazon_Electronics,added,noise detection,H14: AUC S_rank - SC mean of 4,0.009124099830755156
+KGRec-music,added,noise detection,AUC SC pop_r20,0.806307800165792
+KGRec-music,added,noise detection,AUC S_rank - SC pop_r20,0.008814284780122583
+KGRec-music,added,noise detection,AUC SC pop_r10,0.8299162654968167
+KGRec-music,added,noise detection,AUC S_rank - SC pop_r10,0.006488512613436748
+KGRec-music,added,noise detection,AUC SC pop_r30,0.7774836149647735
+KGRec-music,added,noise detection,AUC S_rank - SC pop_r30,0.010199688908685944
+KGRec-music,added,noise detection,AUC SC uni_r20,0.8880375198812444
+KGRec-music,added,noise detection,AUC S_rank - SC uni_r20,0.0028719760287696516
+KGRec-music,added,noise detection,H14: AUC S_rank - SC mean of 4,0.007093615582753732
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC SC pop_r20,0.5332690197273849
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC S_rank - SC pop_r20,-0.021227545813666926
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC SC pop_r10,0.4728472474507755
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC S_rank - SC pop_r10,0.05435546696706989
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC SC pop_r30,0.5075235706427023
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC S_rank - SC pop_r30,-0.006805254926583126
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC SC uni_r20,0.6093026629691464
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,AUC S_rank - SC uni_r20,0.019598700393852808
+Amazon_Clothing_Shoes_and_Jewelry,added,noise detection,H14: AUC S_rank - SC mean of 4,0.01148034165516816
+Alibaba-iFashion,added,noise detection,AUC SC pop_r20,0.5848318027584883
+Alibaba-iFashion,added,noise detection,AUC S_rank - SC pop_r20,0.0065530445911590185
+Alibaba-iFashion,added,noise detection,AUC SC pop_r10,0.621636479663793
+Alibaba-iFashion,added,noise detection,AUC S_rank - SC pop_r10,0.013283414720624664
+Alibaba-iFashion,added,noise detection,AUC SC pop_r30,0.5481206671212653
+Alibaba-iFashion,added,noise detection,AUC S_rank - SC pop_r30,0.002239288065493783
+Alibaba-iFashion,added,noise detection,AUC SC uni_r20,0.6398326107081971
+Alibaba-iFashion,added,noise detection,AUC S_rank - SC uni_r20,0.020889120630978586
+Alibaba-iFashion,added,noise detection,H14: AUC S_rank - SC mean of 4,0.010741217002064013
+Amazon_Books,main,H11,n_beat,14.0
+Amazon_Books,main,H11,spread,0.57
+Amazon_Books,main,H11/H12,metric (stored seed 0),0.948
+Amazon_Grocery_and_Gourmet_Food,main,H11,n_beat,12.0
+Amazon_Grocery_and_Gourmet_Food,main,H11,spread,0.371
+Amazon_Grocery_and_Gourmet_Food,main,H11/H12,metric (stored seed 0),0.711
+Amazon_Movies_and_TV,main,H11,n_beat,14.0
+Amazon_Movies_and_TV,main,H11,spread,0.244
+Amazon_Movies_and_TV,main,H11/H12,metric (stored seed 0),0.55
+BeerAdvocate,main,H11,n_beat,12.667
+BeerAdvocate,main,H11,spread,0.154
+BeerAdvocate,main,H11/H12,metric (stored seed 0),0.443
+Behance,main,H11,n_beat,13.667
+Behance,main,H11,spread,0.306
+Behance,main,H11/H12,metric (stored seed 0),0.867
+DianPing,main,H11,n_beat,14.0
+DianPing,main,H11,spread,1.04
+DianPing,main,H11/H12,metric (stored seed 0),2.671
+Food,main,H11,n_beat,6.0
+Food,main,H11,spread,0.319
+Food,main,H11/H12,metric (stored seed 0),0.173
+GoodReads,main,H11,n_beat,13.333
+GoodReads,main,H11,spread,0.329
+GoodReads,main,H11/H12,metric (stored seed 0),0.691
+RateBeer,main,H11,n_beat,13.0
+RateBeer,main,H11,spread,0.287
+RateBeer,main,H11/H12,metric (stored seed 0),0.373
+RentTheRunway,main,H11,n_beat,12.0
+RentTheRunway,main,H11,spread,0.413
+RentTheRunway,main,H11/H12,metric (stored seed 0),-0.266
+Twitch-100k,main,H11,n_beat,14.0
+Twitch-100k,main,H11,spread,0.445
+Twitch-100k,main,H11/H12,metric (stored seed 0),1.358
+anime,main,H11,n_beat,14.667
+anime,main,H11,spread,0.238
+anime,main,H11/H12,metric (stored seed 0),0.707
+book-crossing,main,H11,n_beat,13.0
+book-crossing,main,H11,spread,0.419
+book-crossing,main,H11/H12,metric (stored seed 0),0.303
+lastfm,main,H11,n_beat,14.0
+lastfm,main,H11,spread,0.412
+lastfm,main,H11/H12,metric (stored seed 0),0.735
+ml-1m,main,H11,n_beat,13.667
+ml-1m,main,H11,spread,0.076
+ml-1m,main,H11/H12,metric (stored seed 0),0.677
+netflix,main,H11,n_beat,12.0
+netflix,main,H11,spread,0.252
+netflix,main,H11/H12,metric (stored seed 0),0.518
+pinterest,main,H11,n_beat,14.333
+pinterest,main,H11,spread,0.603
+pinterest,main,H11/H12,metric (stored seed 0),2.064
+steam,main,H11,n_beat,4.0
+steam,main,H11,spread,0.829
+steam,main,H11/H12,metric (stored seed 0),-1.768
+yahoo-music,main,H11,n_beat,14.333
+yahoo-music,main,H11,spread,0.25
+yahoo-music,main,H11/H12,metric (stored seed 0),0.643
+yelp2022,main,H11,n_beat,14.333
+yelp2022,main,H11,spread,0.48
+yelp2022,main,H11/H12,metric (stored seed 0),1.886
+gowalla,added,H11,n_beat,14.0
+gowalla,added,H11,spread,0.564
+gowalla,added,H11/H12,metric (stored seed 0),1.622
+foursquare_TKY,added,H11,n_beat,10.0
+foursquare_TKY,added,H11,spread,0.159
+foursquare_TKY,added,H11/H12,metric (stored seed 0),-0.203
+tmall-buy,added,H11,n_beat,1.333
+tmall-buy,added,H11,spread,0.421
+tmall-buy,added,H11/H12,metric (stored seed 0),-0.448
+retailrocket-view,added,H11,n_beat,13.0
+retailrocket-view,added,H11,spread,1.133
+retailrocket-view,added,H11/H12,metric (stored seed 0),1.135
+ta-feng,added,H11,n_beat,9.0
+ta-feng,added,H11,spread,0.143
+ta-feng,added,H11/H12,metric (stored seed 0),0.299
+mind,added,H11,n_beat,12.0
+mind,added,H11,spread,0.24
+mind,added,H11/H12,metric (stored seed 0),-0.661
+Amazon_Electronics,added,H11,n_beat,3.0
+Amazon_Electronics,added,H11,spread,0.424
+Amazon_Electronics,added,H11/H12,metric (stored seed 0),-0.361
+KGRec-music,added,H11,n_beat,13.333
+KGRec-music,added,H11,spread,0.626
+KGRec-music,added,H11/H12,metric (stored seed 0),1.643
+Amazon_Clothing_Shoes_and_Jewelry,added,H11,n_beat,0.0
+Amazon_Clothing_Shoes_and_Jewelry,added,H11,spread,0.891
+Amazon_Clothing_Shoes_and_Jewelry,added,H11/H12,metric (stored seed 0),-1.248
+Alibaba-iFashion,added,H11,n_beat,13.0
+Alibaba-iFashion,added,H11,spread,0.637
+Alibaba-iFashion,added,H11/H12,metric (stored seed 0),0.927
+Amazon_Books,main,H13,AUC SC (rating < 3),0.5221362345391752
+Amazon_Grocery_and_Gourmet_Food,main,H13,AUC SC (rating < 3),0.5420170426563853
+Amazon_Movies_and_TV,main,H13,AUC SC (rating < 3),0.5030138731801029
+DianPing,main,H13,AUC SC (rating < 3),0.5734486126655991
+ml-1m,main,H13,AUC SC (rating < 3),0.5821623120682824
+netflix,main,H13,AUC SC (rating < 3),0.5927221625833324
+yelp2022,main,H13,AUC SC (rating < 3),0.5907108572709696
+Amazon_Electronics,added,H13,AUC SC (rating < 3),0.5418573705027849
+Amazon_Clothing_Shoes_and_Jewelry,added,H13,AUC SC (rating < 3),0.5015402761729434
+Amazon_Books,main,H5,NDCG@10 SC removal - random removal,0.003766666666666668
+Amazon_Books,main,H6,RPA SC_low - Random q50,0.19586702605570533
+Amazon_Grocery_and_Gourmet_Food,main,H5,NDCG@10 SC removal - random removal,0.0011333333333333334
+Amazon_Grocery_and_Gourmet_Food,main,H6,RPA SC_low - Random q50,0.28823529411764703
+Amazon_Movies_and_TV,main,H5,NDCG@10 SC removal - random removal,0.0020999999999999994
+Amazon_Movies_and_TV,main,H6,RPA SC_low - Random q50,0.16067146282973616
+BeerAdvocate,main,H5,NDCG@10 SC removal - random removal,0.005733333333333337
+BeerAdvocate,main,H6,RPA SC_low - Random q50,0.35844748858447495
+Behance,main,H5,NDCG@10 SC removal - random removal,0.0019999999999999983
+Behance,main,H6,RPA SC_low - Random q50,0.17597292724196278
+DianPing,main,H5,NDCG@10 SC removal - random removal,0.0017000000000000001
+DianPing,main,H6,RPA SC_low - Random q50,0.16874999999999996
+Food,main,H5,NDCG@10 SC removal - random removal,0.0009333333333333329
+Food,main,H6,RPA SC_low - Random q50,0.21256038647342998
+GoodReads,main,H5,NDCG@10 SC removal - random removal,0.03346666666666667
+GoodReads,main,H6,RPA SC_low - Random q50,0.484181765890135
+RateBeer,main,H5,NDCG@10 SC removal - random removal,0.010499999999999995
+RateBeer,main,H6,RPA SC_low - Random q50,0.46794871794871784
+RentTheRunway,main,H5,NDCG@10 SC removal - random removal,0.00023333333333333366
+RentTheRunway,main,H6,RPA SC_low - Random q50,0.2650602409638555
+Twitch-100k,main,H5,NDCG@10 SC removal - random removal,0.0009999999999999992
+Twitch-100k,main,H6,RPA SC_low - Random q50,-0.06884057971014496
+anime,main,H5,NDCG@10 SC removal - random removal,0.05296666666666666
+anime,main,H6,RPA SC_low - Random q50,0.39749182115594317
+book-crossing,main,H5,NDCG@10 SC removal - random removal,0.0052666666666666695
+book-crossing,main,H6,RPA SC_low - Random q50,0.30868761552680224
+lastfm,main,H5,NDCG@10 SC removal - random removal,0.023299999999999987
+lastfm,main,H6,RPA SC_low - Random q50,0.24857518632178865
+ml-1m,main,H5,NDCG@10 SC removal - random removal,0.008633333333333333
+ml-1m,main,H6,RPA SC_low - Random q50,0.4799836601307189
+netflix,main,H5,NDCG@10 SC removal - random removal,0.01256666666666667
+netflix,main,H6,RPA SC_low - Random q50,0.5283018867924529
+pinterest,main,H5,NDCG@10 SC removal - random removal,0.006500000000000006
+pinterest,main,H6,RPA SC_low - Random q50,0.2851540616246499
+steam,main,H5,NDCG@10 SC removal - random removal,-0.0023666666666666697
+steam,main,H6,RPA SC_low - Random q50,-0.13390804597701153
+yahoo-music,main,H5,NDCG@10 SC removal - random removal,0.042833333333333334
+yahoo-music,main,H6,RPA SC_low - Random q50,0.3238587424633937
+yelp2022,main,H5,NDCG@10 SC removal - random removal,0.003000000000000001
+yelp2022,main,H6,RPA SC_low - Random q50,0.23346828609986509
+gowalla,added,H5,NDCG@10 SC removal - random removal,0.007033333333333336
+gowalla,added,H6,RPA SC_low - Random q50,0.15299246928260007
+foursquare_TKY,added,H5,NDCG@10 SC removal - random removal,-0.0003999999999999837
+foursquare_TKY,added,H6,RPA SC_low - Random q50,-0.008908685968819663
+tmall-buy,added,H5,NDCG@10 SC removal - random removal,-0.003066666666666662
+tmall-buy,added,H6,RPA SC_low - Random q50,0.07933042212518199
+retailrocket-view,added,H5,NDCG@10 SC removal - random removal,0.00983333333333334
+retailrocket-view,added,H6,RPA SC_low - Random q50,0.14729907773386036
+ta-feng,added,H5,NDCG@10 SC removal - random removal,0.0015999999999999903
+ta-feng,added,H6,RPA SC_low - Random q50,0.12577639751552805
+mind,added,H5,NDCG@10 SC removal - random removal,0.0017666666666666699
+mind,added,H6,RPA SC_low - Random q50,0.10699588477366259
+Amazon_Electronics,added,H5,NDCG@10 SC removal - random removal,-6.666666666666713e-05
+Amazon_Electronics,added,H6,RPA SC_low - Random q50,0.1900584795321637
+KGRec-music,added,H5,NDCG@10 SC removal - random removal,0.06963333333333335
+KGRec-music,added,H6,RPA SC_low - Random q50,0.6130529765155653
+Amazon_Clothing_Shoes_and_Jewelry,added,H5,NDCG@10 SC removal - random removal,-0.00033333333333333305
+Amazon_Clothing_Shoes_and_Jewelry,added,H6,RPA SC_low - Random q50,0.1766169154228856
+Alibaba-iFashion,added,H5,NDCG@10 SC removal - random removal,0.002333333333333334
+Alibaba-iFashion,added,H6,RPA SC_low - Random q50,0.43027210884353734
+gowalla,added,H15,long-tail RPA SC_low - pop_head q50,-0.0654515576165
+gowalla,added,H15,long-tail abs SC_low - pop_head q50,-0.0020774139333261
+foursquare_TKY,added,H15,long-tail RPA SC_low - pop_head q50,0.9370509099595644
+foursquare_TKY,added,H15,long-tail abs SC_low - pop_head q50,0.0032048766950608
+tmall-buy,added,H15,long-tail RPA SC_low - pop_head q50,0.1825317456830827
+tmall-buy,added,H15,long-tail abs SC_low - pop_head q50,0.0017971585284859
+retailrocket-view,added,H15,long-tail RPA SC_low - pop_head q50,0.0508751558166656
+retailrocket-view,added,H15,long-tail abs SC_low - pop_head q50,0.0041958511701129
+ta-feng,added,H15,long-tail RPA SC_low - pop_head q50,0.2043768258269235
+ta-feng,added,H15,long-tail abs SC_low - pop_head q50,0.0019852331838475
+mind,added,H15,long-tail RPA SC_low - pop_head q50,0.334617819848494
+mind,added,H15,long-tail abs SC_low - pop_head q50,0.0008898460204554
+Amazon_Electronics,added,H15,long-tail RPA SC_low - pop_head q50,0.0733308977885061
+Amazon_Electronics,added,H15,long-tail abs SC_low - pop_head q50,7.196853260506568e-05
+KGRec-music,added,H15,long-tail RPA SC_low - pop_head q50,0.4869053494570461
+KGRec-music,added,H15,long-tail abs SC_low - pop_head q50,0.0470475651658127
+Amazon_Clothing_Shoes_and_Jewelry,added,H15,long-tail RPA SC_low - pop_head q50,0.2560662474734742
+Amazon_Clothing_Shoes_and_Jewelry,added,H15,long-tail abs SC_low - pop_head q50,0.0001684809545941
+Alibaba-iFashion,added,H15,long-tail RPA SC_low - pop_head q50,0.1130007431515265
+Alibaba-iFashion,added,H15,long-tail abs SC_low - pop_head q50,0.0008589486438285
+Alibaba-iFashion,added,H12,metric_100k,0.3728370286909258
+Alibaba-iFashion,added,H12,metric_400k,0.902839782696502
+Alibaba-iFashion,added,H12,gain_100k,1.016989967223234
+Alibaba-iFashion,added,H12,gain_400k_15,2.1312389038348125
+Alibaba-iFashion,added,H12,gain_400k_9,1.7677295137454287
+Alibaba-iFashion,added,H12,d_metric,0.5300027540055763
+Alibaba-iFashion,added,H12,d_gain_15v9,1.1142489366115786
+Alibaba-iFashion,added,H12,d_gain_9v9,0.7507395465221949
+Amazon_Books,main,H12,metric_100k,0.2058737203153915
+Amazon_Books,main,H12,metric_400k,1.0185108783767547
+Amazon_Books,main,H12,gain_100k,0.8069317264546197
+Amazon_Books,main,H12,gain_400k_15,1.9053839827498649
+Amazon_Books,main,H12,gain_400k_9,1.75770848507892
+Amazon_Books,main,H12,d_metric,0.8126371580613632
+Amazon_Books,main,H12,d_gain_15v9,1.098452256295245
+Amazon_Books,main,H12,d_gain_9v9,0.9507767586243002
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,metric_100k,-2.2516414691498814
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,metric_400k,-1.2145380089510849
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,gain_100k,-0.0097326287789878
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,gain_400k_15,0.0062947431640091
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,gain_400k_9,0.0083088479826632
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,d_metric,1.0371034601987967
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,d_gain_15v9,0.0160273719429969
+Amazon_Clothing_Shoes_and_Jewelry,added,H12,d_gain_9v9,0.0180414767616511
+Amazon_Electronics,added,H12,metric_100k,-1.1532618901108866
+Amazon_Electronics,added,H12,metric_400k,-0.3259388140619081
+Amazon_Electronics,added,H12,gain_100k,0.0111615011468657
+Amazon_Electronics,added,H12,gain_400k_15,0.0710417071642964
+Amazon_Electronics,added,H12,gain_400k_9,0.0679694887959884
+Amazon_Electronics,added,H12,d_metric,0.8273230760489785
+Amazon_Electronics,added,H12,d_gain_15v9,0.0598802060174306
+Amazon_Electronics,added,H12,d_gain_9v9,0.0568079876491226
+Amazon_Grocery_and_Gourmet_Food,main,H12,metric_100k,-0.5025965752755689
+Amazon_Grocery_and_Gourmet_Food,main,H12,metric_400k,0.6734756388808133
+Amazon_Grocery_and_Gourmet_Food,main,H12,gain_100k,-0.0818712075195964
+Amazon_Grocery_and_Gourmet_Food,main,H12,gain_400k_15,0.9650414451577812
+Amazon_Grocery_and_Gourmet_Food,main,H12,gain_400k_9,0.8589449165229922
+Amazon_Grocery_and_Gourmet_Food,main,H12,d_metric,1.1760722141563822
+Amazon_Grocery_and_Gourmet_Food,main,H12,d_gain_15v9,1.0469126526773775
+Amazon_Grocery_and_Gourmet_Food,main,H12,d_gain_9v9,0.9408161240425889
+Amazon_Movies_and_TV,main,H12,metric_100k,-0.1039202621021351
+Amazon_Movies_and_TV,main,H12,metric_400k,0.5672577200492287
+Amazon_Movies_and_TV,main,H12,gain_100k,0.1755418824433827
+Amazon_Movies_and_TV,main,H12,gain_400k_15,0.9288512255469604
+Amazon_Movies_and_TV,main,H12,gain_400k_9,0.6049387993373597
+Amazon_Movies_and_TV,main,H12,d_metric,0.6711779821513638
+Amazon_Movies_and_TV,main,H12,d_gain_15v9,0.7533093431035777
+Amazon_Movies_and_TV,main,H12,d_gain_9v9,0.4293969168939769
+BeerAdvocate,main,H12,metric_100k,-0.0367849179262725
+BeerAdvocate,main,H12,metric_400k,0.4112373143967673
+BeerAdvocate,main,H12,gain_100k,0.2708319810600381
+BeerAdvocate,main,H12,gain_400k_15,0.4718912387135332
+BeerAdvocate,main,H12,gain_400k_9,0.3592049392768896
+BeerAdvocate,main,H12,d_metric,0.4480222323230398
+BeerAdvocate,main,H12,d_gain_15v9,0.2010592576534951
+BeerAdvocate,main,H12,d_gain_9v9,0.0883729582168515
+Behance,main,H12,metric_100k,0.2524315816060108
+Behance,main,H12,metric_400k,0.8358145216509829
+Behance,main,H12,gain_100k,0.3190460256684317
+Behance,main,H12,gain_400k_15,0.9549025980300996
+Behance,main,H12,gain_400k_9,0.868340167532473
+Behance,main,H12,d_metric,0.5833829400449722
+Behance,main,H12,d_gain_15v9,0.6358565723616678
+Behance,main,H12,d_gain_9v9,0.5492941418640414
+DianPing,main,H12,metric_100k,inf
+DianPing,main,H12,metric_400k,2.789673636245451
+DianPing,main,H12,gain_100k,3.906746089665588
+DianPing,main,H12,gain_400k_15,3.546547199639725
+DianPing,main,H12,gain_400k_9,3.424773650297366
+DianPing,main,H12,d_metric,-inf
+DianPing,main,H12,d_gain_15v9,-0.3601988900258623
+DianPing,main,H12,d_gain_9v9,-0.4819724393682216
+Food,main,H12,metric_100k,-0.134464658409675
+Food,main,H12,metric_400k,0.1574765556365581
+Food,main,H12,gain_100k,-0.0327476738684773
+Food,main,H12,gain_400k_15,0.1530181365067397
+Food,main,H12,gain_400k_9,0.1237978517789605
+Food,main,H12,d_metric,0.2919412140462332
+Food,main,H12,d_gain_15v9,0.185765810375217
+Food,main,H12,d_gain_9v9,0.1565455256474379
+GoodReads,main,H12,metric_100k,0.3799759154564219
+GoodReads,main,H12,metric_400k,0.6787311017840235
+GoodReads,main,H12,gain_100k,0.5225678442278753
+GoodReads,main,H12,gain_400k_15,1.1571806898566597
+GoodReads,main,H12,gain_400k_9,1.016668723702954
+GoodReads,main,H12,d_metric,0.2987551863276016
+GoodReads,main,H12,d_gain_15v9,0.6346128456287844
+GoodReads,main,H12,d_gain_9v9,0.4941008794750786
+KGRec-music,added,H12,metric_100k,1.015304570249386
+KGRec-music,added,H12,metric_400k,1.626356907822392
+KGRec-music,added,H12,gain_100k,1.0012307381065628
+KGRec-music,added,H12,gain_400k_15,2.2930888354591303
+KGRec-music,added,H12,gain_400k_9,2.0172372706795074
+KGRec-music,added,H12,d_metric,0.6110523375730061
+KGRec-music,added,H12,d_gain_15v9,1.2918580973525675
+KGRec-music,added,H12,d_gain_9v9,1.0160065325729446
+RateBeer,main,H12,metric_100k,0.0697925573892281
+RateBeer,main,H12,metric_400k,0.4099046468408908
+RateBeer,main,H12,gain_100k,0.1088808420311242
+RateBeer,main,H12,gain_400k_15,0.6840104768164927
+RateBeer,main,H12,gain_400k_9,0.4849174440672226
+RateBeer,main,H12,d_metric,0.3401120894516627
+RateBeer,main,H12,d_gain_15v9,0.5751296347853685
+RateBeer,main,H12,d_gain_9v9,0.3760366020360983
+RentTheRunway,main,H12,metric_100k,-0.3983635375956248
+RentTheRunway,main,H12,metric_400k,-0.265551539489021
+RentTheRunway,main,H12,gain_100k,0.5340249227870821
+RentTheRunway,main,H12,gain_400k_15,0.8085225842295809
+RentTheRunway,main,H12,gain_400k_9,0.2815022745436096
+RentTheRunway,main,H12,d_metric,0.1328119981066038
+RentTheRunway,main,H12,d_gain_15v9,0.2744976614424987
+RentTheRunway,main,H12,d_gain_9v9,-0.2525226482434725
+Twitch-100k,main,H12,metric_100k,1.174990100640253
+Twitch-100k,main,H12,metric_400k,1.4143170008129342
+Twitch-100k,main,H12,gain_100k,1.2046555985573713
+Twitch-100k,main,H12,gain_400k_15,1.4134484182516236
+Twitch-100k,main,H12,gain_400k_9,1.4134484182516236
+Twitch-100k,main,H12,d_metric,0.2393269001726812
+Twitch-100k,main,H12,d_gain_15v9,0.2087928196942523
+Twitch-100k,main,H12,d_gain_9v9,0.2087928196942523
+anime,main,H12,metric_100k,0.1736610422799775
+anime,main,H12,metric_400k,0.7081886733023642
+anime,main,H12,gain_100k,0.3901968336390362
+anime,main,H12,gain_400k_15,1.1975440893334417
+anime,main,H12,gain_400k_9,0.9713656549825546
+anime,main,H12,d_metric,0.5345276310223867
+anime,main,H12,d_gain_15v9,0.8073472556944055
+anime,main,H12,d_gain_9v9,0.5811688213435184
+book-crossing,main,H12,metric_100k,-0.0303722531478667
+book-crossing,main,H12,metric_400k,0.2913547581995528
+book-crossing,main,H12,gain_100k,0.0036443877196599
+book-crossing,main,H12,gain_400k_15,1.3485399881945543
+book-crossing,main,H12,gain_400k_9,1.1448722572995786
+book-crossing,main,H12,d_metric,0.3217270113474195
+book-crossing,main,H12,d_gain_15v9,1.3448956004748944
+book-crossing,main,H12,d_gain_9v9,1.1412278695799187
+foursquare_TKY,added,H12,metric_100k,-0.552588392135232
+foursquare_TKY,added,H12,metric_400k,-0.2025892175447192
+foursquare_TKY,added,H12,gain_100k,0.1505232449294132
+foursquare_TKY,added,H12,gain_400k_15,0.2196660910587908
+foursquare_TKY,added,H12,gain_400k_9,0.2196660910587908
+foursquare_TKY,added,H12,d_metric,0.3499991745905128
+foursquare_TKY,added,H12,d_gain_15v9,0.0691428461293776
+foursquare_TKY,added,H12,d_gain_9v9,0.0691428461293776
+gowalla,added,H12,metric_100k,1.2739473147295772
+gowalla,added,H12,metric_400k,1.6571810545436207
+gowalla,added,H12,gain_100k,1.534304696115439
+gowalla,added,H12,gain_400k_15,1.6843625945385166
+gowalla,added,H12,gain_400k_9,1.7282997849057489
+gowalla,added,H12,d_metric,0.3832337398140435
+gowalla,added,H12,d_gain_15v9,0.1500578984230776
+gowalla,added,H12,d_gain_9v9,0.1939950887903099
+lastfm,main,H12,metric_100k,0.7574037182606208
+lastfm,main,H12,metric_400k,0.7349720504832566
+lastfm,main,H12,gain_100k,1.1689704161428331
+lastfm,main,H12,gain_400k_15,1.2741015128261686
+lastfm,main,H12,gain_400k_9,1.2741015128261686
+lastfm,main,H12,d_metric,-0.0224316677773641
+lastfm,main,H12,d_gain_15v9,0.1051310966833354
+lastfm,main,H12,d_gain_9v9,0.1051310966833354
+mind,added,H12,metric_100k,-1.0980455799369409
+mind,added,H12,metric_400k,-0.6609554645546953
+mind,added,H12,gain_100k,0.0836688468926454
+mind,added,H12,gain_400k_15,0.5140815322290566
+mind,added,H12,gain_400k_9,0.5140815322290566
+mind,added,H12,d_metric,0.4370901153822455
+mind,added,H12,d_gain_15v9,0.4304126853364112
+mind,added,H12,d_gain_9v9,0.4304126853364112
+ml-1m,main,H12,metric_100k,0.1945305135482145
+ml-1m,main,H12,metric_400k,0.667993309391047
+ml-1m,main,H12,gain_100k,-0.0267232109061691
+ml-1m,main,H12,gain_400k_15,0.2792832733894584
+ml-1m,main,H12,gain_400k_9,0.2146478415982553
+ml-1m,main,H12,d_metric,0.4734627958428324
+ml-1m,main,H12,d_gain_15v9,0.3060064842956275
+ml-1m,main,H12,d_gain_9v9,0.2413710525044245
+netflix,main,H12,metric_100k,0.1350193066928888
+netflix,main,H12,metric_400k,0.5269438619361048
+netflix,main,H12,gain_100k,0.2402493849964246
+netflix,main,H12,gain_400k_15,0.6663990116687809
+netflix,main,H12,gain_400k_9,0.5556685959170302
+netflix,main,H12,d_metric,0.3919245552432159
+netflix,main,H12,d_gain_15v9,0.4261496266723562
+netflix,main,H12,d_gain_9v9,0.3154192109206055
+pinterest,main,H12,metric_100k,1.650158207486056
+pinterest,main,H12,metric_400k,2.1565341825327176
+pinterest,main,H12,gain_100k,2.3302052763432783
+pinterest,main,H12,gain_400k_15,2.4706492939974383
+pinterest,main,H12,gain_400k_9,2.4153138182635114
+pinterest,main,H12,d_metric,0.5063759750466617
+pinterest,main,H12,d_gain_15v9,0.1404440176541599
+pinterest,main,H12,d_gain_9v9,0.0851085419202331
+retailrocket-view,added,H12,metric_100k,0.2114083608037237
+retailrocket-view,added,H12,metric_400k,1.1353213438073166
+retailrocket-view,added,H12,gain_100k,2.49303706037362
+retailrocket-view,added,H12,gain_400k_15,3.1445054421051486
+retailrocket-view,added,H12,gain_400k_9,3.062154406943329
+retailrocket-view,added,H12,d_metric,0.9239129830035928
+retailrocket-view,added,H12,d_gain_15v9,0.6514683817315285
+retailrocket-view,added,H12,d_gain_9v9,0.5691173465697088
+steam,main,H12,metric_100k,-1.8606884454180517
+steam,main,H12,metric_400k,-1.768022414608367
+steam,main,H12,gain_100k,0.109577019749706
+steam,main,H12,gain_400k_15,0.0698594889672424
+steam,main,H12,gain_400k_9,0.0667197689625749
+steam,main,H12,d_metric,0.0926660308096845
+steam,main,H12,d_gain_15v9,-0.0397175307824635
+steam,main,H12,d_gain_9v9,-0.042857250787131
+ta-feng,added,H12,metric_100k,-0.2916095998997455
+ta-feng,added,H12,metric_400k,0.2917358685275331
+ta-feng,added,H12,gain_100k,0.0987520459140861
+ta-feng,added,H12,gain_400k_15,0.4035175942323949
+ta-feng,added,H12,gain_400k_9,0.2571609910862843
+ta-feng,added,H12,d_metric,0.5833454684272786
+ta-feng,added,H12,d_gain_15v9,0.3047655483183087
+ta-feng,added,H12,d_gain_9v9,0.1584089451721981
+tmall-buy,added,H12,metric_100k,-0.9752800614800642
+tmall-buy,added,H12,metric_400k,-0.4088125243037488
+tmall-buy,added,H12,gain_100k,0.0119824058232737
+tmall-buy,added,H12,gain_400k_15,0.1194583431442778
+tmall-buy,added,H12,gain_400k_9,-0.0291744743178135
+tmall-buy,added,H12,d_metric,0.5664675371763153
+tmall-buy,added,H12,d_gain_15v9,0.107475937321004
+tmall-buy,added,H12,d_gain_9v9,-0.0411568801410872
+yahoo-music,main,H12,metric_100k,0.2018005162886413
+yahoo-music,main,H12,metric_400k,0.6189269728628757
+yahoo-music,main,H12,gain_100k,0.7664774120490736
+yahoo-music,main,H12,gain_400k_15,1.203085036820993
+yahoo-music,main,H12,gain_400k_9,1.203085036820993
+yahoo-music,main,H12,d_metric,0.4171264565742344
+yahoo-music,main,H12,d_gain_15v9,0.4366076247719197
+yahoo-music,main,H12,d_gain_9v9,0.4366076247719197
+yelp2022,main,H12,metric_100k,1.201463484345899
+yelp2022,main,H12,metric_400k,1.853277235688833
+yelp2022,main,H12,gain_100k,1.1627963530436949
+yelp2022,main,H12,gain_400k_15,1.6886156796781246
+yelp2022,main,H12,gain_400k_9,1.6886156796781246
+yelp2022,main,H12,d_metric,0.6518137513429341
+yelp2022,main,H12,d_gain_15v9,0.5258193266344298
+yelp2022,main,H12,d_gain_9v9,0.5258193266344298
+Amazon_Books,main,long tail,full-data long-tail NDCG@10,0.024314341108572075
+Amazon_Grocery_and_Gourmet_Food,main,long tail,full-data long-tail NDCG@10,0.0023929352391578937
+Amazon_Movies_and_TV,main,long tail,full-data long-tail NDCG@10,0.013292482399947307
+BeerAdvocate,main,long tail,full-data long-tail NDCG@10,0.0016575626323740477
+Behance,main,long tail,full-data long-tail NDCG@10,0.00955083398479089
+DianPing,main,long tail,full-data long-tail NDCG@10,0.013086793677157647
+Food,main,long tail,full-data long-tail NDCG@10,0.0002676319201671458
+GoodReads,main,long tail,full-data long-tail NDCG@10,0.019930590471988585
+RateBeer,main,long tail,full-data long-tail NDCG@10,0.002932476824624565
+RentTheRunway,main,long tail,full-data long-tail NDCG@10,0.0013226124450016244
+Twitch-100k,main,long tail,full-data long-tail NDCG@10,0.00500872935392368
+anime,main,long tail,full-data long-tail NDCG@10,0.09712089381984766
+book-crossing,main,long tail,full-data long-tail NDCG@10,0.02101565339851482
+lastfm,main,long tail,full-data long-tail NDCG@10,0.04224947774508644
+ml-1m,main,long tail,full-data long-tail NDCG@10,0.008717607486370214
+netflix,main,long tail,full-data long-tail NDCG@10,0.0030194436077758922
+pinterest,main,long tail,full-data long-tail NDCG@10,0.02669294970071519
+steam,main,long tail,full-data long-tail NDCG@10,0.0
+yahoo-music,main,long tail,full-data long-tail NDCG@10,0.01283407532888751
+yelp2022,main,long tail,full-data long-tail NDCG@10,0.0037890121527642154
+gowalla,added,long tail,full-data long-tail NDCG@10,0.031739717265375667
+foursquare_TKY,added,long tail,full-data long-tail NDCG@10,0.0034201735049796873
+tmall-buy,added,long tail,full-data long-tail NDCG@10,0.009845731337091358
+retailrocket-view,added,long tail,full-data long-tail NDCG@10,0.08247348047902087
+ta-feng,added,long tail,full-data long-tail NDCG@10,0.009713592408606607
+mind,added,long tail,full-data long-tail NDCG@10,0.002659290592647866
+Amazon_Electronics,added,long tail,full-data long-tail NDCG@10,0.0009814216759302529
+KGRec-music,added,long tail,full-data long-tail NDCG@10,0.09662568960944057
+Amazon_Clothing_Shoes_and_Jewelry,added,long tail,full-data long-tail NDCG@10,0.0006579584629231017
+Alibaba-iFashion,added,long tail,full-data long-tail NDCG@10,0.0076012654419162756

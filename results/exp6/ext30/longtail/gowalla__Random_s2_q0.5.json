@@ -1,0 +1,1 @@
+{"dataset": "gowalla", "rule": "Random_s2", "q": 0.5, "ndcg_all": 0.04841720467040394, "ndcg_longtail": 0.015958702420336014, "users_longtail": 12313, "device": "cpu", "n_items": 36810}

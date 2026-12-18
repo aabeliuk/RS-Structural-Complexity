@@ -1,0 +1,1 @@
+{"dataset": "Amazon_Electronics", "rule": "pop_tail", "q": 0.5, "ndcg_all": 0.0017263022464923347, "ndcg_longtail": 0.0015004090183559843, "users_longtail": 30500, "device": "cpu", "n_items": 25655}

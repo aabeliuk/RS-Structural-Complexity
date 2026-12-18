@@ -1,0 +1,1 @@
+{"dataset": "Amazon_Clothing_Shoes_and_Jewelry", "rule": "Srel", "q": 0.5, "ndcg_all": 0.002196796801829446, "ndcg_longtail": 0.0007369439498991269, "users_longtail": 34572, "device": "cpu", "n_items": 30300}
