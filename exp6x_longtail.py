@@ -6,7 +6,7 @@ and validation items; NDCG@10 on all test items and on test items outside the to
 training counts). Training files: exp6_train.train_file (main), exp6x_train.condition (added).
 Existing values of the 12 main datasets with <= 25,000 items (results/exp6/longtail/) are reused, not recomputed.
 Order: H15 first (added: full, SC_low, pop_head), then the other rules and datasets.
-  python exp6x_longtail.py gpu | cpu      (gpu: catalogs <= 25,000 items; cpu: larger, 4 BLAS threads)
+  python exp6x_longtail.py gpu | cpu [rev]     (gpu: catalogs <= 25,000 items; cpu: larger, 4 BLAS threads)
 """
 import json
 import os
@@ -55,7 +55,10 @@ def jobs():
 def main(kind):
     os.makedirs(OUT, exist_ok=True)
     size = {d: n_items(d) for d in MAIN + ADDED}
-    for ds, rule, q in jobs():
+    J = jobs()
+    if len(sys.argv) > 2 and sys.argv[2] == 'rev':      # second process: same queue, reverse order
+        J = J[::-1]
+    for ds, rule, q in J:
         if (size[ds] > 25000) != (kind == 'cpu'):
             continue
         p = OUT + f'{ds}__{rule}_q{q}.json'
