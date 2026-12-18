@@ -75,8 +75,10 @@ def main():
     g400 = G.groupby('dataset')[['gain_15', 'gain_9']].mean()
     chk400 = (g400.gain_15 - stored400.loc[g400.index]).abs().max()
     # metric
-    m400 = pd.Series({d: exp5.stored_metric(d) for d in MAIN + ADDED})
+    # metric(400k) as in exp5.report: mean over the 400k instances (seeds 0-2) of exp5.metric_df
     J = pd.DataFrame([json.load(open(f)) for f in glob.glob('results/exp5/metric/*.json')])
+    J4 = pd.DataFrame([json.load(open(f)) for f in glob.glob(H + 'metric400/*.json')])
+    m400 = pd.concat([J[J.kind == '400k'].groupby('dataset').metric.mean().loc[MAIN], J4.groupby('dataset').metric.mean().loc[ADDED]])
     m100_main = J[J.kind == '100k'].groupby('dataset').metric.mean()
     Ja = pd.DataFrame([json.load(open(f)) for f in glob.glob(H + 'metric/*.json')])
     m100 = pd.concat([m100_main.loc[MAIN], Ja.groupby('dataset').metric.mean().loc[ADDED]])

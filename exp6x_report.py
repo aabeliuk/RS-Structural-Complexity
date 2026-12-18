@@ -181,5 +181,43 @@ def h56_table():
     return T
 
 
+def lt(ds, rule):
+    q = 'None' if rule == 'full' else '0.5'
+    for root in (OUT + 'longtail/', 'results/exp6/longtail/'):
+        p = root + f'{ds}__{rule}_q{q}.json'
+        try:
+            return json.load(open(p))['ndcg_longtail']
+        except FileNotFoundError:
+            continue
+    return np.nan
+
+
+def h15(p14=0.0009765625):
+    rows = [dict(dataset=d, full=lt(d, 'full'), SC_low=lt(d, 'SC_low'), pop_head=lt(d, 'pop_head')) for d in ADDED]
+    D = pd.DataFrame(rows).set_index('dataset')
+    D['rule_ii'] = D.full > 0
+    D['rpa_SC_low'] = (D.SC_low - D.full) / D.full
+    D['rpa_pop_head'] = (D.pop_head - D.full) / D.full
+    D['rpa_diff'] = D.rpa_SC_low - D.rpa_pop_head
+    D['abs_diff'] = D.SC_low - D.pop_head
+    E = D[D.rule_ii]
+    p15 = signflip(E.rpa_diff)
+    ps = np.array([p14, p15])
+    o = np.argsort(ps); adj = np.empty(2); run = 0
+    for r, i in enumerate(o):
+        run = max(run, min(1, (2 - r) * ps[i])); adj[i] = run
+    p_sec = signflip(D.abs_diff)
+    print('H15 (EXP6_DESIGN amendment 1): long tail = test items outside the top 10% most popular (clean training counts); '
+          'own EASE evaluation, 50% kept.\n')
+    print(f'Rule (ii), full-data long-tail NDCG@10 > 0: {int(D.rule_ii.sum())}/10 added pass; fail: {list(D.index[~D.rule_ii]) or "none"}\n')
+    print(f'H15 primary, {len(E)} added datasets: long-tail RPA(SC_low) - RPA(pop_head) = {fmt(E.rpa_diff)}; exact sign-flip p = {p15:.6f}; '
+          f'Holm with H14 (p = {p14:.6f}): adjusted p H14 = {adj[0]:.6f}, H15 = {adj[1]:.6f}; '
+          f'H15 supported: {adj[1] < 0.05 and E.rpa_diff.mean() > 0}; H14 supported: {adj[0] < 0.05}')
+    print(f'H15 secondary (not in the Holm family), 10 added: absolute long-tail NDCG@10 SC_low - pop_head = {fmt(D.abs_diff)}; '
+          f'exact sign-flip p = {p_sec:.6f}\n')
+    print(D.round(5).to_markdown())
+    D.to_csv(OUT + 'h15_added.csv')
+
+
 if __name__ == '__main__':
-    {'early': early, 'h56': h56_table}[sys.argv[1]]()
+    {'early': early, 'h56': h56_table, 'h15': h15}[sys.argv[1]]()

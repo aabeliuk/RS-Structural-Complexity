@@ -120,6 +120,18 @@ if __name__ == '__main__':
     elif cmd == 'train':
         E = rerun_module()
         E.train(names(dss), ['BPR', 'CDAE', 'DMF', 'ItemKNN', 'LightGCN', 'MultiDAE', 'NeuMF', 'RecVAE', 'SGL'])
+    elif cmd == 'metric400':     # as exp5.tasks/job for the 20 main: metric on every 400k instance (seeds 0-2)
+        import exp5
+        os.makedirs(OUT + 'metric400', exist_ok=True)
+        for d in dss:
+            for f in sorted(glob.glob(f'results/exp1_study/splits/{d}__b400k_s*.pkl')):
+                p = OUT + 'metric400/' + os.path.basename(f).replace('.pkl', '.json')
+                if os.path.exists(p):
+                    continue
+                tr = pickle.load(open(f, 'rb'))['train']
+                m, v, k = exp5.metric_df(tr)
+                json.dump(dict(kind='400k', dataset=d, file=f, metric=m, draws=v, k=k, n_train=len(tr)), open(p, 'w'))
+                print(os.path.basename(f), flush=True)
     elif cmd == 'metric':
         import exp5
         os.makedirs(OUT + 'metric', exist_ok=True)
