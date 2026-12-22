@@ -198,7 +198,11 @@ def report():
           f"{(ref50.SC_rank_tilde - ins50.SC_rank_tilde).abs().max():.1e}, SC_rank(M^) {(ref50.SC_rank_hat - ins50.SC_rank_hat).abs().max():.1e}, "
           f"delta {(ref50.delta - ins50.delta).abs().max():.1e}, c_bar {(ref50.c_bar - ins50.c_bar).abs().max():.1e}.\n")
     cols = ['k_eff', 'c_bar', 'delta', 'c_min', 'c_median', 'c_max', 'rec_tilde', 'rec_hat', 'ratio', 'SC_rank_tilde', 'SC_rank_hat', 'overlap']
-    M_ = P.groupby('k', observed=True).agg(n=('dataset', 'count'), **{c: (c, 'mean') for c in cols[1:]})
+    fin = lambda v: v[np.isfinite(v)].mean()
+    M_ = P.groupby('k', observed=True).agg(n=('dataset', 'count'), **{c: (c, fin) for c in cols[1:]})
+    bad = P[~np.isfinite(P.SC_rank_tilde) | ~np.isfinite(P.SC_rank_hat)]
+    print('Non-finite SC_rank (a draw with zero recovered interactions, log 0): ' + (', '.join(f'{d} k = {k}' for d, k in bad[['dataset', 'k']].values) or 'none')
+          + '; excluded from the means below, ranked lowest in the Spearman correlations.\n')
     print('Means by k over the datasets that have that k (k = 2000 is k = 1858 on lastfm; full: datasets with min(n, m) <= 6000)\n')
     print(M_.to_markdown(floatfmt='.4f'))
     # pooled (dataset, k) Spearman, cluster bootstrap over datasets
