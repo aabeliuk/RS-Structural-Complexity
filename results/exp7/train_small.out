@@ -1,0 +1,50 @@
+command line args [one mind 0.1] will not be used in RecBole
+mind q=0.1 EASE: success ndcg@10=0.0215 130s
+command line args [one mind 0.25] will not be used in RecBole
+mind q=0.25 EASE: success ndcg@10=0.019 115s
+command line args [one mind 0.5] will not be used in RecBole
+mind q=0.5 EASE: success ndcg@10=0.0162 117s
+command line args [one mind 0.75] will not be used in RecBole
+mind q=0.75 EASE: success ndcg@10=0.0131 126s
+command line args [one mind 1] will not be used in RecBole
+mind q=1 EASE: success ndcg@10=0.0131 121s
+command line args [one foursquare_TKY 0.1] will not be used in RecBole
+foursquare_TKY q=0.1 EASE: success ndcg@10=0.1667 29s
+command line args [one foursquare_TKY 0.25] will not be used in RecBole
+foursquare_TKY q=0.25 EASE: success ndcg@10=0.1441 31s
+command line args [one foursquare_TKY 0.5] will not be used in RecBole
+foursquare_TKY q=0.5 EASE: success ndcg@10=0.1302 33s
+command line args [one foursquare_TKY 0.75] will not be used in RecBole
+foursquare_TKY q=0.75 EASE: success ndcg@10=0.1259 37s
+command line args [one foursquare_TKY 1] will not be used in RecBole
+foursquare_TKY q=1 EASE: success ndcg@10=0.1208 39s
+command line args [one KGRec-music 0.1] will not be used in RecBole
+KGRec-music q=0.1 EASE: success ndcg@10=0.2568 69s
+command line args [one KGRec-music 0.25] will not be used in RecBole
+KGRec-music q=0.25 EASE: success ndcg@10=0.15 66s
+command line args [one KGRec-music 0.5] will not be used in RecBole
+KGRec-music q=0.5 EASE: success ndcg@10=0.0523 61s
+command line args [one KGRec-music 0.75] will not be used in RecBole
+KGRec-music q=0.75 EASE: success ndcg@10=0.0222 64s
+command line args [one KGRec-music 1] will not be used in RecBole
+KGRec-music q=1 EASE: success ndcg@10=0.0178 63s
+command line args [one ta-feng 0.1] will not be used in RecBole
+ta-feng q=0.1 EASE: success ndcg@10=0.0565 286s
+command line args [one ta-feng 0.25] will not be used in RecBole
+ta-feng q=0.25 EASE: success ndcg@10=0.0445 257s
+command line args [one ta-feng 0.5] will not be used in RecBole
+ta-feng q=0.5 EASE: success ndcg@10=0.0294 190s
+command line args [one ta-feng 0.75] will not be used in RecBole
+ta-feng q=0.75 EASE: success ndcg@10=0.0221 216s
+command line args [one ta-feng 1] will not be used in RecBole
+ta-feng q=1 EASE: success ndcg@10=0.0213 289s
+command line args [one retailrocket-view 0.1] will not be used in RecBole
+retailrocket-view q=0.1 EASE: success ndcg@10=0.1101 583s
+command line args [one retailrocket-view 0.25] will not be used in RecBole
+retailrocket-view q=0.25 EASE: success ndcg@10=0.0847 545s
+command line args [one retailrocket-view 0.5] will not be used in RecBole
+retailrocket-view q=0.5 EASE: success ndcg@10=0.039 584s
+command line args [one retailrocket-view 0.75] will not be used in RecBole
+retailrocket-view q=0.75 EASE: success ndcg@10=0.0055 562s
+command line args [one retailrocket-view 1] will not be used in RecBole
+retailrocket-view q=1 EASE: success ndcg@10=0.0015 555s

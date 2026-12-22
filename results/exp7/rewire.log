@@ -1,0 +1,70 @@
+foursquare_TKY rewired files written 17s {0: 1.0, 0.1: 0.9002, 0.25: 0.7516, 0.5: 0.5066, 0.75: 0.2683, 1: 0.0529}
+mind rewired files written 19s {0: 1.0, 0.1: 0.9002, 0.25: 0.751, 0.5: 0.5047, 0.75: 0.2621, 1: 0.0308}
+foursquare_TKY 0 retained 1.0000 38s + 34s
+mind 0 retained 1.0000 38s + 36s
+foursquare_TKY 0.1 retained 0.9002 56s + 26s
+mind 0.1 retained 0.9002 40s + 29s
+foursquare_TKY 0.25 retained 0.7516 22s + 24s
+mind 0.25 retained 0.7510 40s + 28s
+foursquare_TKY 0.5 retained 0.5066 42s + 28s
+mind 0.5 retained 0.5047 36s + 25s
+foursquare_TKY 0.75 retained 0.2683 25s + 27s
+foursquare_TKY 1 retained 0.0529 34s + 19s
+mind 0.75 retained 0.2621 31s + 39s
+mind 1 retained 0.0308 35s + 39s
+KGRec-music rewired files written 87s {0: 1.0, 0.1: 0.9002, 0.25: 0.7516, 0.5: 0.507, 0.75: 0.2684, 1: 0.0463}
+KGRec-music 0 retained 1.0000 77s + 46s
+ta-feng rewired files written 76s {0: 1.0, 0.1: 0.9001, 0.25: 0.7506, 0.5: 0.5028, 0.75: 0.2573, 1: 0.0181}
+KGRec-music 0.1 retained 0.9002 63s + 43s
+ta-feng 0 retained 1.0000 71s + 102s
+KGRec-music 0.25 retained 0.7516 69s + 56s
+KGRec-music 0.5 retained 0.5070 107s + 62s
+ta-feng 0.1 retained 0.9001 123s + 143s
+KGRec-music 0.75 retained 0.2684 120s + 69s
+ta-feng 0.25 retained 0.7506 109s + 144s
+KGRec-music 1 retained 0.0463 117s + 66s
+ta-feng 0.5 retained 0.5028 85s + 121s
+retailrocket-view rewired files written 53s {0: 1.0, 0.1: 0.9001, 0.25: 0.7504, 0.5: 0.5017, 0.75: 0.2546, 1: 0.0122}
+ta-feng 0.75 retained 0.2573 138s + 114s
+retailrocket-view 0 retained 1.0000 87s + 105s
+retailrocket-view 0.1 retained 0.9001 51s + 110s
+ta-feng 1 retained 0.0181 59s + 106s
+retailrocket-view 0.25 retained 0.7504 64s + 76s
+Amazon_Electronics rewired files written 74s {0: 1.0, 0.1: 0.9, 0.25: 0.7501, 0.5: 0.5003, 0.75: 0.2509, 1: 0.0023}
+retailrocket-view 0.5 retained 0.5017 71s + 119s
+retailrocket-view 0.75 retained 0.2546 63s + 131s
+Amazon_Electronics 0 retained 1.0000 114s + 345s
+retailrocket-view 1 retained 0.0122 116s + 150s
+tmall-buy rewired files written 112s {0: 1.0, 0.1: 0.9, 0.25: 0.7501, 0.5: 0.5006, 0.75: 0.2516, 1: 0.0044}
+Amazon_Electronics 0.1 retained 0.9000 141s + 252s
+Amazon_Electronics 0.25 retained 0.7501 130s + 297s
+tmall-buy 0 retained 1.0000 139s + 359s
+Amazon_Electronics 0.5 retained 0.5003 127s + 367s
+tmall-buy 0.1 retained 0.9000 151s + 370s
+Amazon_Electronics 0.75 retained 0.2509 137s + 345s
+tmall-buy 0.25 retained 0.7501 153s + 378s
+Amazon_Electronics 1 retained 0.0023 141s + 316s
+tmall-buy 0.5 retained 0.5006 156s + 330s
+Amazon_Clothing_Shoes_and_Jewelry rewired files written 91s {0: 1.0, 0.1: 0.9, 0.25: 0.75, 0.5: 0.5002, 0.75: 0.2505, 1: 0.0012}
+tmall-buy 0.75 retained 0.2516 150s + 318s
+Amazon_Clothing_Shoes_and_Jewelry 0 retained 1.0000 141s + 350s
+tmall-buy 1 retained 0.0044 132s + 308s
+gowalla rewired files written 71s {0: 1.0, 0.1: 0.9, 0.25: 0.7502, 0.5: 0.5007, 0.75: 0.2523, 1: 0.0059}
+Amazon_Clothing_Shoes_and_Jewelry 0.1 retained 0.9000 137s + 282s
+gowalla 0 retained 1.0000 97s + 241s
+Amazon_Clothing_Shoes_and_Jewelry 0.25 retained 0.7500 129s + 331s
+gowalla 0.1 retained 0.9000 110s + 249s
+Amazon_Clothing_Shoes_and_Jewelry 0.5 retained 0.5002 145s + 307s
+gowalla 0.25 retained 0.7502 105s + 221s
+gowalla 0.5 retained 0.5007 105s + 233s
+Amazon_Clothing_Shoes_and_Jewelry 0.75 retained 0.2505 118s + 322s
+gowalla 0.75 retained 0.2523 143s + 282s
+Amazon_Clothing_Shoes_and_Jewelry 1 retained 0.0012 134s + 354s
+Alibaba-iFashion rewired files written 77s {0: 1.0, 0.1: 0.9, 0.25: 0.7501, 0.5: 0.5002, 0.75: 0.2506, 1: 0.0015}
+gowalla 1 retained 0.0059 124s + 189s
+Alibaba-iFashion 0 retained 1.0000 86s + 176s
+Alibaba-iFashion 0.1 retained 0.9000 84s + 220s
+Alibaba-iFashion 0.25 retained 0.7501 88s + 213s
+Alibaba-iFashion 0.5 retained 0.5002 69s + 218s
+Alibaba-iFashion 0.75 retained 0.2506 79s + 183s
+Alibaba-iFashion 1 retained 0.0015 84s + 196s

@@ -1,0 +1,50 @@
+command line args [one Amazon_Electronics 0.1] will not be used in RecBole
+Amazon_Electronics q=0.1 EASE: success ndcg@10=0.0102 1463s
+command line args [one Amazon_Electronics 0.25] will not be used in RecBole
+Amazon_Electronics q=0.25 EASE: success ndcg@10=0.0092 1490s
+command line args [one Amazon_Electronics 0.5] will not be used in RecBole
+Amazon_Electronics q=0.5 EASE: success ndcg@10=0.0067 1218s
+command line args [one Amazon_Electronics 0.75] will not be used in RecBole
+Amazon_Electronics q=0.75 EASE: success ndcg@10=0.0054 1209s
+command line args [one Amazon_Electronics 1] will not be used in RecBole
+Amazon_Electronics q=1 EASE: success ndcg@10=0.0057 1150s
+command line args [one tmall-buy 0.1] will not be used in RecBole
+tmall-buy q=0.1 EASE: success ndcg@10=0.044 1255s
+command line args [one tmall-buy 0.25] will not be used in RecBole
+tmall-buy q=0.25 EASE: success ndcg@10=0.0421 937s
+command line args [one tmall-buy 0.5] will not be used in RecBole
+tmall-buy q=0.5 EASE: success ndcg@10=0.0386 956s
+command line args [one tmall-buy 0.75] will not be used in RecBole
+tmall-buy q=0.75 EASE: success ndcg@10=0.0362 958s
+command line args [one tmall-buy 1] will not be used in RecBole
+tmall-buy q=1 EASE: success ndcg@10=0.0362 999s
+command line args [one Amazon_Clothing_Shoes_and_Jewelry 0.1] will not be used in RecBole
+Amazon_Clothing_Shoes_and_Jewelry q=0.1 EASE: success ndcg@10=0.0128 1135s
+command line args [one Amazon_Clothing_Shoes_and_Jewelry 0.25] will not be used in RecBole
+Amazon_Clothing_Shoes_and_Jewelry q=0.25 EASE: success ndcg@10=0.0121 1138s
+command line args [one Amazon_Clothing_Shoes_and_Jewelry 0.5] will not be used in RecBole
+Amazon_Clothing_Shoes_and_Jewelry q=0.5 EASE: success ndcg@10=0.0112 1198s
+command line args [one Amazon_Clothing_Shoes_and_Jewelry 0.75] will not be used in RecBole
+Amazon_Clothing_Shoes_and_Jewelry q=0.75 EASE: success ndcg@10=0.0107 1213s
+command line args [one Amazon_Clothing_Shoes_and_Jewelry 1] will not be used in RecBole
+Amazon_Clothing_Shoes_and_Jewelry q=1 EASE: success ndcg@10=0.0107 1176s
+command line args [one gowalla 0.1] will not be used in RecBole
+gowalla q=0.1 EASE: success ndcg@10=0.0739 1655s
+command line args [one gowalla 0.25] will not be used in RecBole
+gowalla q=0.25 EASE: success ndcg@10=0.0603 1520s
+command line args [one gowalla 0.5] will not be used in RecBole
+gowalla q=0.5 EASE: success ndcg@10=0.0313 1617s
+command line args [one gowalla 0.75] will not be used in RecBole
+gowalla q=0.75 EASE: success ndcg@10=0.0098 1549s
+command line args [one gowalla 1] will not be used in RecBole
+gowalla q=1 EASE: success ndcg@10=0.0067 1525s
+command line args [one Alibaba-iFashion 0.1] will not be used in RecBole
+Alibaba-iFashion q=0.1 EASE: success ndcg@10=0.0154 2112s
+command line args [one Alibaba-iFashion 0.25] will not be used in RecBole
+Alibaba-iFashion q=0.25 EASE: success ndcg@10=0.0091 2044s
+command line args [one Alibaba-iFashion 0.5] will not be used in RecBole
+Alibaba-iFashion q=0.5 EASE: success ndcg@10=0.0026 2052s
+command line args [one Alibaba-iFashion 0.75] will not be used in RecBole
+Alibaba-iFashion q=0.75 EASE: success ndcg@10=0.0008 2023s
+command line args [one Alibaba-iFashion 1] will not be used in RecBole
+Alibaba-iFashion q=1 EASE: success ndcg@10=0.0005 2068s

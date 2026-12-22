@@ -1,0 +1,376 @@
+{
+ "dataset": "Alibaba-iFashion",
+ "n_train": 329594,
+ "rewire_seconds": 76.57169222831726,
+ "q1_equals_phase2_null": true,
+ "levels": {
+  "0": {
+   "accepted": 0,
+   "attempts": 0,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 1.0,
+   "mostpop_test_ndcg10_equal": true,
+   "mostpop_test_ndcg10": 0.002553222431191529,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.0186579222114498,
+   "d_spec": 0.13170678913593292,
+   "svd_rmse": 0.6920800461195137,
+   "sc_rmse_raw": 0.7049928217841082,
+   "effective_rank": 0.997638714286663,
+   "d_spec_rel": 0.00912301635292673,
+   "d_spec_norm": 0.010262605869174636,
+   "sd_sc_rmse_raw": 8.587027490138127e-05,
+   "sd_d_spec": 0.01063243392854929,
+   "sd_svd_rmse": 0.00028738604981394235,
+   "sd_sc_rmse_norm_approx": 0.00012407564035815669,
+   "sd_d_spec_rel": 0.0008766869501261881,
+   "sd_d_spec_norm": 0.0008146968657693109,
+   "readout_draws": [
+    {
+     "plain": 0.004217360963621469,
+     "corrected": 0.004369064595406414,
+     "correction_only": 0.0037015686155526563,
+     "pop": 0.0017294214023483722
+    },
+    {
+     "plain": 0.0050669013016171605,
+     "corrected": 0.005188264207045117,
+     "correction_only": 0.0032464577201978214,
+     "pop": 0.0018204435814193393
+    },
+    {
+     "plain": 0.004429746048120392,
+     "corrected": 0.00449042750083437,
+     "correction_only": 0.0040049758791225465,
+     "pop": 0.00209351011863224
+    },
+    {
+     "plain": 0.004338723869049425,
+     "corrected": 0.004308383142692436,
+     "correction_only": 0.0030340726356988985,
+     "pop": 0.0017294214023483722
+    },
+    {
+     "plain": 0.00449042750083437,
+     "corrected": 0.004551108953548348,
+     "correction_only": 0.0034588428046967443,
+     "pop": 0.0016990806759913833
+    }
+   ],
+   "predictor_seconds": 86.00836181640625,
+   "readout_seconds": 175.70804405212402
+  },
+  "0.1": {
+   "accepted": 17347,
+   "attempts": 17410,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 0.9000012136143255,
+   "mostpop_test_ndcg10_equal": false,
+   "mostpop_test_ndcg10": 0.002552262092676282,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.018597162796019,
+   "d_spec": 0.11939768493175507,
+   "svd_rmse": 0.6927966728308663,
+   "sc_rmse_raw": 0.7056807253400423,
+   "effective_rank": 0.997758544423257,
+   "d_spec_rel": 0.008537580975938803,
+   "d_spec_norm": 0.009379461185338639,
+   "sd_sc_rmse_raw": 7.324322440306224e-05,
+   "sd_d_spec": 0.010420727543532848,
+   "sd_svd_rmse": 0.0003001330439467143,
+   "sd_sc_rmse_norm_approx": 0.00010572109722146897,
+   "sd_d_spec_rel": 0.0008254430911490007,
+   "sd_d_spec_norm": 0.0008090578435383428,
+   "readout_draws": [
+    {
+     "plain": 0.0032161169938408327,
+     "corrected": 0.0032464577201978214,
+     "correction_only": 0.002639643193058042,
+     "pop": 0.0014563548651354713
+    },
+    {
+     "plain": 0.0035802057101247003,
+     "corrected": 0.0037015686155526563,
+     "correction_only": 0.002336235929488152,
+     "pop": 0.0016990806759913833
+    },
+    {
+     "plain": 0.0036105464364816894,
+     "corrected": 0.0036105464364816894,
+     "correction_only": 0.0027003246457720197,
+     "pop": 0.001941806486847295
+    },
+    {
+     "plain": 0.0030947540884128768,
+     "corrected": 0.0030947540884128768,
+     "correction_only": 0.002518280287630086,
+     "pop": 0.0015473770442064384
+    },
+    {
+     "plain": 0.0035802057101247003,
+     "corrected": 0.0036408871628386785,
+     "correction_only": 0.0029127097302709425,
+     "pop": 0.0016080584969204164
+    }
+   ],
+   "predictor_seconds": 84.08663487434387,
+   "readout_seconds": 220.33271837234497
+  },
+  "0.25": {
+   "accepted": 47367,
+   "attempts": 47533,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 0.7500652317699958,
+   "mostpop_test_ndcg10_equal": false,
+   "mostpop_test_ndcg10": 0.0025512744903588686,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.0186458214450098,
+   "d_spec": 0.10658624023199081,
+   "svd_rmse": 0.6934476425617833,
+   "sc_rmse_raw": 0.7063775434864533,
+   "effective_rank": 0.9978772238146935,
+   "d_spec_rel": 0.007895997508014143,
+   "d_spec_norm": 0.008456366720236318,
+   "sd_sc_rmse_raw": 7.109535526305228e-05,
+   "sd_d_spec": 0.008401459082961082,
+   "sd_svd_rmse": 0.0003702371593791503,
+   "sd_sc_rmse_norm_approx": 0.00010252447466748432,
+   "sd_d_spec_rel": 0.0006912485798591006,
+   "sd_d_spec_norm": 0.0006544671259773313,
+   "readout_draws": [
+    {
+     "plain": 0.0021238508449892292,
+     "corrected": 0.0021238508449892292,
+     "correction_only": 0.0018204435814193393,
+     "pop": 0.001972147213204284
+    },
+    {
+     "plain": 0.002487939561273097,
+     "corrected": 0.002548621013987075,
+     "correction_only": 0.002214873024060196,
+     "pop": 0.001941806486847295
+    },
+    {
+     "plain": 0.002275554476774174,
+     "corrected": 0.002305895203131163,
+     "correction_only": 0.0020024879395612732,
+     "pop": 0.0018204435814193393
+    },
+    {
+     "plain": 0.002487939561273097,
+     "corrected": 0.0024575988349161077,
+     "correction_only": 0.0019114657604903061,
+     "pop": 0.0016383992232774053
+    },
+    {
+     "plain": 0.0020024879395612732,
+     "corrected": 0.002032828665918262,
+     "correction_only": 0.0017294214023483722,
+     "pop": 0.0017597621287053613
+    }
+   ],
+   "predictor_seconds": 87.91803860664368,
+   "readout_seconds": 212.99555444717407
+  },
+  "0.5": {
+   "accepted": 114349,
+   "attempts": 114729,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 0.5002123825069631,
+   "mostpop_test_ndcg10_equal": false,
+   "mostpop_test_ndcg10": 0.002539001649446228,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.0186074056419863,
+   "d_spec": 0.1198262944817543,
+   "svd_rmse": 0.6939945281638129,
+   "sc_rmse_raw": 0.7069079658626759,
+   "effective_rank": 0.9979198478339922,
+   "d_spec_rel": 0.00913310322110586,
+   "d_spec_norm": 0.009580971927064951,
+   "sd_sc_rmse_raw": 4.992805476493257e-05,
+   "sd_d_spec": 0.008267921395599842,
+   "sd_svd_rmse": 0.0002578596849423958,
+   "sd_sc_rmse_norm_approx": 7.194300925834877e-05,
+   "sd_d_spec_rel": 0.0006840124745500836,
+   "sd_d_spec_norm": 0.0006569053974518839,
+   "readout_draws": [
+    {
+     "plain": 0.0012743105069935375,
+     "corrected": 0.0012743105069935375,
+     "correction_only": 0.0013349919597075155,
+     "pop": 0.0018811250341333173
+    },
+    {
+     "plain": 0.0016687399496343942,
+     "corrected": 0.0016990806759913833,
+     "correction_only": 0.0013349919597075155,
+     "pop": 0.0020024879395612732
+    },
+    {
+     "plain": 0.0011226068752085924,
+     "corrected": 0.0011226068752085924,
+     "correction_only": 0.0014260141387784824,
+     "pop": 0.0014866955914924604
+    },
+    {
+     "plain": 0.0013349919597075155,
+     "corrected": 0.0013349919597075155,
+     "correction_only": 0.0014260141387784824,
+     "pop": 0.0017294214023483722
+    },
+    {
+     "plain": 0.0013956734124214933,
+     "corrected": 0.0013956734124214933,
+     "correction_only": 0.0016687399496343942,
+     "pop": 0.0017294214023483722
+    }
+   ],
+   "predictor_seconds": 68.8928918838501,
+   "readout_seconds": 218.0284924507141
+  },
+  "0.75": {
+   "accepted": 228638,
+   "attempts": 229389,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 0.2505749497867073,
+   "mostpop_test_ndcg10_equal": false,
+   "mostpop_test_ndcg10": 0.002537112490876442,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.0183828800249355,
+   "d_spec": 0.11607173830270767,
+   "svd_rmse": 0.6942232446179821,
+   "sc_rmse_raw": 0.7069850672343159,
+   "effective_rank": 0.9979603168875594,
+   "d_spec_rel": 0.008828543717983599,
+   "d_spec_norm": 0.009298045054926377,
+   "sd_sc_rmse_raw": 1.8314925241327928e-05,
+   "sd_d_spec": 0.003864590311422944,
+   "sd_svd_rmse": 0.00025734658682068106,
+   "sd_sc_rmse_norm_approx": 2.638189571339733e-05,
+   "sd_d_spec_rel": 0.0003175305830743149,
+   "sd_d_spec_norm": 0.00030450439672110224,
+   "readout_draws": [
+    {
+     "plain": 0.0011226068752085924,
+     "corrected": 0.0011226068752085924,
+     "correction_only": 0.0018204435814193393,
+     "pop": 0.001972147213204284
+    },
+    {
+     "plain": 0.0009405625170666586,
+     "corrected": 0.0010012439697806366,
+     "correction_only": 0.0016990806759913833,
+     "pop": 0.0013956734124214933
+    },
+    {
+     "plain": 0.0008798810643526806,
+     "corrected": 0.0009405625170666586,
+     "correction_only": 0.0017901028550623501,
+     "pop": 0.0020024879395612732
+    },
+    {
+     "plain": 0.0010315846961376255,
+     "corrected": 0.0010315846961376255,
+     "correction_only": 0.0018507843077763281,
+     "pop": 0.002063169392275251
+    },
+    {
+     "plain": 0.0015777177705634273,
+     "corrected": 0.0015777177705634273,
+     "correction_only": 0.001972147213204284,
+     "pop": 0.0018811250341333173
+    }
+   ],
+   "predictor_seconds": 79.49634218215942,
+   "readout_seconds": 182.59010434150696
+  },
+  "1": {
+   "accepted": 3295940,
+   "attempts": 3306254,
+   "swapped_share": 1.0,
+   "users_counts_equal": true,
+   "item_counts_equal": true,
+   "no_duplicates": true,
+   "no_overlap_valid_test": true,
+   "same_rows_index": true,
+   "retained_share": 0.001489711584555544,
+   "mostpop_test_ndcg10_equal": false,
+   "mostpop_test_ndcg10": 0.0025492830506732714,
+   "mostpop_test_ndcg10_q0": 0.002553222431191529,
+   "item_popularity_ranking_equal": true,
+   "sc_rmse_norm": 1.0184115799499487,
+   "d_spec": 0.12033864110708237,
+   "svd_rmse": 0.6942271690534014,
+   "sc_rmse_raw": 0.7070089880798547,
+   "effective_rank": 0.9979677816616491,
+   "d_spec_rel": 0.009246537002292107,
+   "d_spec_norm": 0.009678106763568452,
+   "sd_sc_rmse_raw": 4.514373274215202e-05,
+   "sd_d_spec": 0.0038949938025325537,
+   "sd_svd_rmse": 0.00015324674656843918,
+   "sd_sc_rmse_norm_approx": 6.50273206732989e-05,
+   "sd_d_spec_rel": 0.00030113993323801184,
+   "sd_d_spec_norm": 0.0003178006212315527,
+   "readout_draws": [
+    {
+     "plain": 0.0008495403379956916,
+     "corrected": 0.0008798810643526806,
+     "correction_only": 0.002063169392275251,
+     "pop": 0.002032828665918262
+    },
+    {
+     "plain": 0.0008798810643526806,
+     "corrected": 0.0008798810643526806,
+     "correction_only": 0.0015473770442064384,
+     "pop": 0.0016687399496343942
+    },
+    {
+     "plain": 0.0011529476015655815,
+     "corrected": 0.0011226068752085924,
+     "correction_only": 0.001972147213204284,
+     "pop": 0.0021238508449892292
+    },
+    {
+     "plain": 0.0008798810643526806,
+     "corrected": 0.0008495403379956916,
+     "correction_only": 0.0014866955914924604,
+     "pop": 0.0017597621287053613
+    },
+    {
+     "plain": 0.0007281774325677356,
+     "corrected": 0.0007281774325677356,
+     "correction_only": 0.0015170363178494493,
+     "pop": 0.0016080584969204164
+    }
+   ],
+   "predictor_seconds": 84.45340061187744,
+   "readout_seconds": 196.2740602493286
+  }
+ },
+ "seconds": 1852.4102535247803
+}
