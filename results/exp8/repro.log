@@ -1,0 +1,10 @@
+lastfm 27s
+ml-1m 74s
+lastfm 104s
+ml-1m 179s
+| check                                      |   numbers |   max_abs_diff | at                              |
+|:-------------------------------------------|----------:|---------------:|:--------------------------------|
+| stability lastfm vs results/exp4/stability |      5120 |        3.4e-05 | /p/0.5[0]/plain                 |
+| readouts lastfm vs results/exp4/readouts   |       274 |        7.8e-07 | /reloc_off/draws[6]/plain/R2    |
+| stability ml-1m vs results/exp4/stability  |      6258 |        7.5e-05 | /c200[3][197]                   |
+| readouts ml-1m vs results/exp4/readouts    |       274 |        1.5e-04 | /reloc_on/draws[6]/corrected/R1 |
