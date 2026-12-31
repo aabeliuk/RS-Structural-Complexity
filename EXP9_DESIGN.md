@@ -97,3 +97,15 @@ sigma, sigma~), so none can be reused; its per-draw recoveries serve as the Step
 Per-dataset test NDCG@10 at best k and largest k for (a)-(e) next to EASE, ItemKNN, best of 15, most-popular; mean test
 NDCG@10 against k per method (20, 10, 30); H17-H19; descriptive ratios; by-product; run time per instance next to the
 stored EASE run time.
+
+## Amendment 1 (2026-12-31, after Step 1, before Stage 1; study owner's decision)
+Step 1 showed that at full rank U S V' reproduces the matrix to 1e-13, so PureSVD (a) and uncorrected (b) at full rank
+rank the candidates on rounding noise (EXP9_DEVIATIONS.md, 2026-12-31 00:40). Changes:
+- Largest k = min(2000, min(n, m) - 1) for every method and dataset, in H17-H19, the descriptive ratios and the
+  by-product. On the 10 Stage 2 datasets this is k = 2000 throughout (smallest min(n, m) = 2,287). In Stage 1 it is one
+  below full rank on lastfm (1,858) and netflix (1,957).
+- Full rank (min(n, m) <= 6000) stays in the curves for (c), (d), (e) only; (a) and (b) at full rank are reported as
+  undefined. Best k is chosen over the finite grid plus full rank for (c), (d), (e), over the finite grid for (a), (b).
+- Step 1 criterion: (b) at full rank is excluded (not reproducible by construction); every other comparison is exact.
+- Stage 1 freeze rule unchanged, with "largest k" as amended.
+Nothing else changes; no Stage 1 or Stage 2 value had been computed (lastfm and ml-1m, run for Step 1, are reused).

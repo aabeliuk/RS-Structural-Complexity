@@ -18,3 +18,5 @@ The same holds for PureSVD (a) at full rank (U S V' = M). (c), (d) and (e) at fu
 available", (a) and (b) at the largest k would rank on noise on the 13 datasets with min(n, m) <= 6000 (3 of the 10
 Stage 2 datasets: foursquare_TKY, mind, KGRec-music), which would make H19 hold mechanically there.
 Status: Stage 1 not started; decision requested from the study owner.
+Decision (2026-12-31): Amendment 1 to EXP9_DESIGN.md (largest k = min(2000, min(n, m) - 1) for all methods; full rank
+only for (c)-(e); Step 1 passes on the remaining 41 comparisons, all exact). Stage 1 started.
