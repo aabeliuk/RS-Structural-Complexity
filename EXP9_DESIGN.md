@@ -127,3 +127,14 @@ Nothing else changes; no Stage 1 or Stage 2 value had been computed (lastfm and 
    evaluated users are tied for a method, rank and split, the cell is reported as undefined (stated in the report).
 5. Best k is chosen over the grid values below min(n, m), plus full rank for (c)-(e) where computed.
 Step 1: the six failures ((b) at full rank) are expected and are not failures of the code; the 41 other checks stand.
+
+## Amendment 3 (2026-12-31 19:45 -03): variant frozen after Stage 1, before any computation on the 10 added datasets
+Freeze rule applied as fixed in this file (mean validation NDCG@10 at k_max over the 20 main datasets;
+results/exp9/stage1_report.md):
+  relocation off, (d) correction-only   0.06164  (primary)
+  relocation off, (e) hold-out bilinear 0.06591
+  relocation on,  (d) correction-only   0.07537  (highest; +22.3% over the primary, beyond the 1% margin)
+  relocation on,  (e) hold-out bilinear 0.07354
+FROZEN for Stage 2: correction-only (d), U (S~ - S) V', perturbations WITH relocation (the paper's variant; draws 0-2 of
+the SC_rank draws), 3 perturbations, scores averaged. Stage 2 computes PureSVD (a) and this variant (with (b), (c), (e)
+of the same perturbations reported descriptively). H17-H19 as specified, at k_max = 2000 on all 10 added datasets.
