@@ -1,0 +1,20 @@
+# Experiment 9, deviations from EXP9_DESIGN.md (7bbf06f)
+
+Each entry: time, what, why.
+
+## 2026-12-31 00:40 -03: Step 1 check fails on one quantity; run stopped pending the study owner's decision
+Evaluator check: on item-popularity scores the evaluator reproduces the stored most-popular values (validation and
+test; NDCG@10, Recall@10, NDCG@20) on all 30 instances, max |difference| <= 1.0e-16.
+PureSVD sanity (k = 50, test NDCG@10): lastfm 0.1649 (most-popular 0.0653, ItemKNN 0.2173, EASE 0.2281, best of 15
+0.2336); ml-1m 0.0723 (most-popular 0.0626, ItemKNN 0.0713, EASE 0.0816 = best of 15). Validation picks k = 20 on both.
+Recovery check (47 comparisons, results/exp9/step1_recovery_check.csv): 41 are exact (difference 0): (b), (c), (d) at
+k = 50, (c) and (d) at full rank, relocation-off in-stream readouts. The 6 failures are all (b) uncorrected at full rank
+(lastfm and ml-1m, draws 0-2): |difference| 2.1e-03 to 1.3e-02 > 1e-3.
+Diagnosis: at full rank U S V' reproduces M^P to 1e-13 (checked), so every candidate cell (zero in M^P) scores zero up to
+rounding and the ranking is decided by floating-point noise. Recomputing in float64 (as the stored sweep did) does not
+reproduce the stored values either (differences 5e-04 to 5e-03): the quantity is not reproducible by construction.
+The same holds for PureSVD (a) at full rank (U S V' = M). (c), (d) and (e) at full rank are well defined
+(sigma~ - sigma carries signal) and reproduce exactly. Consequence for the design: with "largest k = full rank where
+available", (a) and (b) at the largest k would rank on noise on the 13 datasets with min(n, m) <= 6000 (3 of the 10
+Stage 2 datasets: foursquare_TKY, mind, KGRec-music), which would make H19 hold mechanically there.
+Status: Stage 1 not started; decision requested from the study owner.
