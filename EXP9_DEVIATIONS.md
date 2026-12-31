@@ -2,7 +2,7 @@
 
 Each entry: time, what, why.
 
-## 2026-12-31 00:40 -03: Step 1 check fails on one quantity; run stopped pending the study owner's decision
+## 2026-12-31 00:00 -03: Step 1 check fails on one quantity; run stopped pending the study owner's decision
 Evaluator check: on item-popularity scores the evaluator reproduces the stored most-popular values (validation and
 test; NDCG@10, Recall@10, NDCG@20) on all 30 instances, max |difference| <= 1.0e-16.
 PureSVD sanity (k = 50, test NDCG@10): lastfm 0.1649 (most-popular 0.0653, ItemKNN 0.2173, EASE 0.2281, best of 15
@@ -21,15 +21,15 @@ Status: Stage 1 not started; decision requested from the study owner.
 Decision (2026-12-31): Amendment 1 to EXP9_DESIGN.md (largest k = min(2000, min(n, m) - 1) for all methods; full rank
 only for (c)-(e); Step 1 passes on the remaining 41 comparisons, all exact). Stage 1 started.
 
-## 2026-12-31 00:20 -03: recovery at the amended largest k added before Stage 1 (implementation)
+## 2026-12-31 00:07 -03: recovery at the amended largest k added before Stage 1 (implementation)
 Amendment 1 moves the by-product to k = min(2000, min(n, m) - 1), but exp9.py computed the hidden-interaction recovery
 only at k = 50 and at the top decomposed rank (full rank on the 13 dense datasets). Stage 1, started at 00:07, was stopped
-after 7 minutes (no output written), the recovery is now also computed at the amended largest k, and Stage 1 was
+within minutes (no output written), the recovery is now also computed at the amended largest k, and Stage 1 was
 restarted. The Step 1 files of lastfm and ml-1m (variants off/on) were moved to results/exp9/step1_runs/ (the Step 1
 check reads them there) and both are re-run with the rest of Stage 1; their PureSVD files are unaffected and kept.
 
-## 2026-12-31 00:45 -03: amendment 2 (study owner); stored full-rank uncorrected values are rounding noise
-- Stage 1 (restarted at 00:20 under amendment 1) was stopped again at 00:40 before any output, for amendment 2
+## 2026-12-31 00:10 -03: amendment 2 (study owner); stored full-rank uncorrected values are rounding noise
+- Stage 1 (restarted at about 00:08 under amendment 1) was stopped again at about 00:09 before any output, for amendment 2
   (EXP9_DESIGN.md): k_max = largest grid value below min(n, m) for all methods; (a), (b) not computed at full rank;
   full rank for (c)-(e) descriptive only; tie safeguard (> 1% tied users -> undefined). exp9.py changed accordingly;
   the Step 1 PureSVD files of lastfm and ml-1m (which include (a) at full rank and the capped grid value 1,858) were
@@ -39,7 +39,7 @@ check reads them there) and both are re-run with the rest of Stage 1; their Pure
   per-draw rows of results/exp4/csweep/<ds>.json (rec_plain, overlap at k = "full") are rounding noise and must not be
   used. (The same applies to "plain" at k = "full" in results/exp4/ksweep/ and ksweep2/.) The 41 other checks stand.
 
-## 2026-12-31 01:05 -03: amendment 2, point 3 holds for relocation off only (fact found on the first Stage 1 dataset)
+## 2026-12-31 00:13 -03: amendment 2, point 3 holds for relocation off only (fact found on the first Stage 1 dataset)
 At full rank U S V' = M^P. Without relocation M^P is zero on every candidate, so (c) corrected and (d) correction-only
 rank the candidates identically (lastfm: 0.17935 and 0.17935, test NDCG@10). With relocation on, M^P = 1 on the
 relocated cells, which are empty in M and therefore candidates, so (c) = (d) + 1 there and the relocated (random) cells
@@ -47,3 +47,8 @@ are pushed to the top (lastfm: (c) 0.03595, (d) 0.21544). The full-rank table th
 relocation off and as separate rows for relocation on, with this explanation. For the same reason (a) is undefined at
 full rank in both settings, while (b) with relocation on would rank the relocated cells first rather than tie all
 candidates; (b) is not computed at full rank either way (amendment 2, point 2). No result is changed.
+
+## 2026-12-31 01:10 -03: timestamps corrected
+The times in the four entries above were first written as estimates and were wrong; they are corrected from the commit
+and file times (Step 1 commit 00:00; amendment 1 00:07; amendment 2 00:10; lastfm run 00:10-00:11 under amendment 2;
+the other 19 Stage 1 datasets started at about 00:12). No content changed.
