@@ -20,3 +20,10 @@ Stage 2 datasets: foursquare_TKY, mind, KGRec-music), which would make H19 hold 
 Status: Stage 1 not started; decision requested from the study owner.
 Decision (2026-12-31): Amendment 1 to EXP9_DESIGN.md (largest k = min(2000, min(n, m) - 1) for all methods; full rank
 only for (c)-(e); Step 1 passes on the remaining 41 comparisons, all exact). Stage 1 started.
+
+## 2026-12-31 00:20 -03: recovery at the amended largest k added before Stage 1 (implementation)
+Amendment 1 moves the by-product to k = min(2000, min(n, m) - 1), but exp9.py computed the hidden-interaction recovery
+only at k = 50 and at the top decomposed rank (full rank on the 13 dense datasets). Stage 1, started at 00:07, was stopped
+after 7 minutes (no output written), the recovery is now also computed at the amended largest k, and Stage 1 was
+restarted. The Step 1 files of lastfm and ml-1m (variants off/on) were moved to results/exp9/step1_runs/ (the Step 1
+check reads them there) and both are re-run with the rest of Stage 1; their PureSVD files are unaffected and kept.

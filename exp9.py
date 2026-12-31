@@ -243,7 +243,7 @@ def job(arg):
         kmax = ks[-1]
         for d in pert:
             row = {'instream_k50': d['instream']}
-            for k in sorted({min(50, kmax), kmax}):
+            for k in sorted({min(50, kmax), min(2000, min(inst.M.shape) - 1), kmax}):   # 50, largest k (amendment 1), top rank
                 row[lab[k]] = recovery(d, k)
             rec.append(row)
         t2 = time.time()
@@ -270,8 +270,8 @@ def step1():
         print(f"{ds}: PureSVD k = 50 test NDCG@10 {ps['puresvd|50']['test']['ndcg@10']:.4f}; best k (valid) "
               f"{max((v['valid']['ndcg@10'], k) for k, v in ps.items())[1]}; stored: EASE {st('EASE'):.4f}, ItemKNN {st('ItemKNN'):.4f}, "
               f"best of 15 {t.loc[inst, 'best_test_ndcg@10']:.4f} ({t.loc[inst, 'best_model']}), most-popular {t.loc[inst, 'mostpop_test_ndcg@10']:.4f}")
-        on = json.load(open(RUNS + f'{ds}__on.json'))['recovery']
-        off = json.load(open(RUNS + f'{ds}__off.json'))['recovery']
+        on = json.load(open(OUT + f'step1_runs/{ds}__on.json'))['recovery']
+        off = json.load(open(OUT + f'step1_runs/{ds}__off.json'))['recovery']
         cs = pd.DataFrame(json.load(open(f'results/exp4/csweep/{ds}.json'))['rows'])
         ksw = json.load(open('results/exp4/ksweep/lastfm.json' if ds == 'lastfm' else 'results/exp4/ksweep2/ml-1m.json'))['draws']
         ro = json.load(open(f'results/exp4/readouts/{ds}.json'))['reloc_off']['draws']
