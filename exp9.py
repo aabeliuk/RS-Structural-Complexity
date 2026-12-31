@@ -80,13 +80,19 @@ def topk(S, K=20):
 
 
 def metrics_block(inst, C, rows, split):
-    """Sums over the users of `rows` that have positives in `split`: ndcg10, recall10, ndcg20, count."""
+    """Sums over the users of `rows` that have positives in `split`: ndcg10, recall10, ndcg20, count, tied users.
+    Tied user (amendment 2 safeguard): max - min of the candidate scores <= 1e-9 x the range of the user's scores over
+    the whole catalog (or that range is 0)."""
     pos, hist = inst.splits[split]
     Pb = pos[rows].toarray(); Hb = hist[rows].toarray()
     keep = Pb.any(1)
     if not keep.any():
-        return np.zeros(4)
+        return np.zeros(5)
     C, Pb, Hb = C[keep], Pb[keep], Hb[keep]
+    cand = ~(Hb & ~Pb)
+    spread = np.where(cand, C, -np.inf).max(1) - np.where(cand, C, np.inf).min(1)
+    rng = C.max(1) - C.min(1)
+    tied = int(((spread <= 1e-9 * rng) | (rng == 0)).sum())
     S = np.where(Hb & ~Pb, -np.inf, C)
     top = topk(S, 20)
     hit = np.take_along_axis(Pb, top, 1).astype(float)
@@ -95,12 +101,12 @@ def metrics_block(inst, C, rows, split):
     nd10 = (hit[:, :10] * DISC[:10]).sum(1) / idcg10
     nd20 = (hit * DISC[:20]).sum(1) / idcg20
     rc10 = hit[:, :10].sum(1) / npos
-    return np.array([nd10.sum(), rc10.sum(), nd20.sum(), len(npos)])
+    return np.array([nd10.sum(), rc10.sum(), nd20.sum(), len(npos), tied])
 
 
 def evaluate_scores(inst, score_fn, labels):
     """score_fn(rows) yields (label, matrix-column scores) for every label; returns {label: {split: metrics}}."""
-    acc = {l: {s: np.zeros(4) for s in inst.splits} for l in labels}
+    acc = {l: {s: np.zeros(5) for s in inst.splits} for l in labels}
     users = np.union1d(inst.users['valid'], inst.users['test'])
     for b0 in range(0, len(users), BLOCK):
         rows = users[b0:b0 + BLOCK]
@@ -113,7 +119,8 @@ def evaluate_scores(inst, score_fn, labels):
         out[l] = {}
         for s in inst.splits:
             a = acc[l][s]
-            out[l][s] = {'ndcg@10': a[0] / a[3], 'recall@10': a[1] / a[3], 'ndcg@20': a[2] / a[3], 'n_users': int(a[3])}
+            out[l][s] = {'ndcg@10': a[0] / a[3], 'recall@10': a[1] / a[3], 'ndcg@20': a[2] / a[3], 'n_users': int(a[3]),
+                         'tied_share': a[4] / a[3], 'undefined': bool(a[4] / a[3] > 0.01)}
     return out
 
 
@@ -132,14 +139,20 @@ def evalcheck(names):
 
 
 # ------------------------------------------------------------------ decompositions
+NO_FULL = ('puresvd', 'uncorrected')       # amendment 2: undefined at full rank (all candidates tied); not computed
+
+
 def ranks(mn):
-    ks = sorted({min(k, mn - 1) for k in KS})
+    """Amendment 2: grid values strictly below min(n, m); full rank (dense datasets) for (c)-(e) only."""
+    ks = [k for k in KS if k < mn]
+    labels = {k: str(k) for k in ks}
     if mn <= DENSE_MAX:
-        ks.append(mn)
-    labels = {}
-    for k in ks:
-        labels[k] = 'full' if (mn <= DENSE_MAX and k == mn) else str([x for x in KS if min(x, mn - 1) == k][0])
+        ks.append(mn); labels[mn] = 'full'
     return ks, labels
+
+
+def k_max(mn):
+    return max(k for k in KS if k < mn)
 
 
 def decompose(Mx, mn):
@@ -191,26 +204,28 @@ def perturbations(inst, relocate):
     return out
 
 
-def recovery(pert, k):
-    """Pooled recovery (exp4_partB.pooled) of the hidden interactions at rank k, every weighting, one perturbation."""
-    w = {n: v[:k] for n, v in pert['w'].items()}
+def recovery(pert, k, full=False):
+    """Pooled recovery (exp4_partB.pooled) of the hidden interactions at rank k, one perturbation (no (b) at full rank)."""
+    w = {n: v[:k] for n, v in pert['w'].items() if not (full and n in NO_FULL)}
     return B.pooled(pert['M_P'], pert['R_nz'], pert['U'][:, :k].astype(float), pert['Vt'][:k].astype(float), w, pert['pop'])
 
 
-def scorer(dec, ks):
-    """dec: list of (U, Vt, {method: w}); yields (f'{method}|{k}', sum over decompositions of U_k diag(w) V_k') per rank."""
+def scorer(dec, ks, full_k=None):
+    """dec: list of (U, Vt, {method: w}); yields (f'{method}|{k}', sum over decompositions of U_k diag(w) V_k') per rank;
+    (a) and (b) are not scored at full rank (amendment 2)."""
     methods = list(dec[0][2])
+    use = lambda m, k: not (k == full_k and m in NO_FULL)
 
     def fn(rows):
         acc = {m: None for m in methods}
         prev = 0
         for k in ks:
-            for m in methods:
+            for m in [m for m in methods if use(m, k)]:
                 add = sum((U[rows, prev:k] * w[m][prev:k].astype(np.float32)) @ Vt[prev:k] for U, Vt, w in dec)
                 acc[m] = add if acc[m] is None else acc[m] + add
                 yield f'{m}|{k}', acc[m]
             prev = k
-    return fn, [f'{m}|{k}' for k in ks for m in methods]
+    return fn, [f'{m}|{k}' for k in ks for m in methods if use(m, k)]
 
 
 def job(arg):
@@ -220,14 +235,16 @@ def job(arg):
     inst = Instance(ds)
     mn = min(inst.M.shape)
     ks, lab = ranks(mn)
+    full_k = mn if mn <= DENSE_MAX else None
+    km = k_max(mn)
     p = RUNS + f'{ds}__puresvd.json'
     if not os.path.exists(p):
         t0 = time.time()
         U, s, Vt = decompose(inst.M, mn)
         t1 = time.time()
-        fn, labels = scorer([(U.astype(np.float32), Vt.astype(np.float32), {'puresvd': s})], ks)
+        fn, labels = scorer([(U.astype(np.float32), Vt.astype(np.float32), {'puresvd': s})], ks, full_k)
         r = evaluate_scores(inst, fn, labels)
-        json.dump(dict(dataset=ds, shape=list(inst.M.shape), ks={str(k): lab[k] for k in ks},
+        json.dump(dict(dataset=ds, shape=list(inst.M.shape), ks={str(k): lab[k] for k in ks}, k_max=km,
                        metrics={l.split('|')[0] + '|' + lab[int(l.split('|')[1])]: v for l, v in r.items()},
                        sec_decomp=t1 - t0, sec_eval=time.time() - t1), open(p, 'w'), indent=1)
         print(ds, 'puresvd', f'{time.time() - t0:.0f}s', flush=True)
@@ -240,16 +257,17 @@ def job(arg):
         pert = perturbations(inst, v == 'on')
         t1 = time.time()
         rec = []
-        kmax = ks[-1]
         for d in pert:
             row = {'instream_k50': d['instream']}
-            for k in sorted({min(50, kmax), min(2000, min(inst.M.shape) - 1), kmax}):   # 50, largest k (amendment 1), top rank
+            for k in sorted({50, km}):                      # k = 50 and k_max (amendment 2)
                 row[lab[k]] = recovery(d, k)
+            if full_k:
+                row['full'] = recovery(d, full_k, full=True)
             rec.append(row)
         t2 = time.time()
-        fn, labels = scorer([(d['U'], d['Vt'], d['w']) for d in pert], ks)
+        fn, labels = scorer([(d['U'], d['Vt'], d['w']) for d in pert], ks, full_k)
         r = evaluate_scores(inst, fn, labels)
-        json.dump(dict(dataset=ds, variant=v, shape=list(inst.M.shape), ks={str(k): lab[k] for k in ks},
+        json.dump(dict(dataset=ds, variant=v, shape=list(inst.M.shape), ks={str(k): lab[k] for k in ks}, k_max=km,
                        metrics={l.split('|')[0] + '|' + lab[int(l.split('|')[1])]: x for l, x in r.items()}, recovery=rec,
                        sec_perturb_decomp=t1 - t0, sec_decomp=[d['sec_decomp'] for d in pert], sec_recovery=t2 - t1,
                        sec_eval=time.time() - t2), open(p, 'w'), indent=1)
@@ -264,7 +282,7 @@ def step1():
     out = []
     t = pd.read_csv(A.OUT + 'instance_table_followup.csv').set_index('instance')
     for ds in ['lastfm', 'ml-1m']:
-        ps = json.load(open(RUNS + f'{ds}__puresvd.json'))['metrics']
+        ps = json.load(open(OUT + f'step1_runs/{ds}__puresvd.json'))['metrics']
         inst = f'{ds}__b400k_s0'
         st = lambda m: json.load(open(f'results/exp1_study/runs/{inst}__{m}.json'))['test_ndcg@10']
         print(f"{ds}: PureSVD k = 50 test NDCG@10 {ps['puresvd|50']['test']['ndcg@10']:.4f}; best k (valid) "

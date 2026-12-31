@@ -109,3 +109,21 @@ rank the candidates on rounding noise (EXP9_DEVIATIONS.md, 2026-12-31 00:40). Ch
 - Step 1 criterion: (b) at full rank is excluded (not reproducible by construction); every other comparison is exact.
 - Stage 1 freeze rule unchanged, with "largest k" as amended.
 Nothing else changes; no Stage 1 or Stage 2 value had been computed (lastfm and ml-1m, run for Step 1, are reused).
+
+## Amendment 2 (2026-12-31, study owner; supersedes amendment 1 where they differ; committed before Stage 1)
+1. Largest k is the same for every method and never full rank: k_max = the largest grid value in
+   {10, 20, 50, 100, 200, 500, 1000, 2000} strictly below min(users, items) of the training matrix. H17, H18, H19, the
+   descriptive ratios and the by-product use k_max. The grid contains no capped values (no k = min(n, m) - 1).
+   k_max = 2000 on all 10 Stage 2 datasets (smallest min(n, m) = 2,287); in Stage 1, k_max = 1000 on lastfm (1,859)
+   and netflix (1,958), 2000 elsewhere.
+2. Full rank is removed from the hypotheses and from the grid of (a) PureSVD and (b) uncorrected: at full rank both
+   equal the matrix they were computed from and are zero on every candidate, so they define no ranking. No metric is
+   computed or reported for them there; tables say "undefined (all candidates tied)".
+3. Full rank is kept, descriptively only, for (c), (d), (e) on the datasets with min(users, items) <= 6000, in a
+   separate table. At full rank (c) and (d) rank the candidates identically (U S V' = M^P is zero on every candidate, so
+   U S~ V' = U (S~ - S) V' there); they are reported as one row.
+4. Safeguard for every method and rank: a user is "tied" if the range (max - min) of the candidate scores is at most
+   1e-9 times the range of the user's scores over the whole catalog (or that range is 0). If more than 1% of the
+   evaluated users are tied for a method, rank and split, the cell is reported as undefined (stated in the report).
+5. Best k is chosen over the grid values below min(n, m), plus full rank for (c)-(e) where computed.
+Step 1: the six failures ((b) at full rank) are expected and are not failures of the code; the 41 other checks stand.

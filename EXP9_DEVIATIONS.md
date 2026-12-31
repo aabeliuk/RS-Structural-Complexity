@@ -27,3 +27,14 @@ only at k = 50 and at the top decomposed rank (full rank on the 13 dense dataset
 after 7 minutes (no output written), the recovery is now also computed at the amended largest k, and Stage 1 was
 restarted. The Step 1 files of lastfm and ml-1m (variants off/on) were moved to results/exp9/step1_runs/ (the Step 1
 check reads them there) and both are re-run with the rest of Stage 1; their PureSVD files are unaffected and kept.
+
+## 2026-12-31 00:45 -03: amendment 2 (study owner); stored full-rank uncorrected values are rounding noise
+- Stage 1 (restarted at 00:20 under amendment 1) was stopped again at 00:40 before any output, for amendment 2
+  (EXP9_DESIGN.md): k_max = largest grid value below min(n, m) for all methods; (a), (b) not computed at full rank;
+  full rank for (c)-(e) descriptive only; tie safeguard (> 1% tied users -> undefined). exp9.py changed accordingly;
+  the Step 1 PureSVD files of lastfm and ml-1m (which include (a) at full rank and the capped grid value 1,858) were
+  moved to results/exp9/step1_runs/; both datasets are re-run in Stage 1.
+- The six Step 1 failures are expected, not code failures: the stored values for the uncorrected reconstruction at
+  full rank in results/exp4/csweep_values.csv (rec_hat, SC_rank_hat and overlap at k = "full") and the corresponding
+  per-draw rows of results/exp4/csweep/<ds>.json (rec_plain, overlap at k = "full") are rounding noise and must not be
+  used. (The same applies to "plain" at k = "full" in results/exp4/ksweep/ and ksweep2/.) The 41 other checks stand.
