@@ -38,3 +38,12 @@ check reads them there) and both are re-run with the rest of Stage 1; their Pure
   full rank in results/exp4/csweep_values.csv (rec_hat, SC_rank_hat and overlap at k = "full") and the corresponding
   per-draw rows of results/exp4/csweep/<ds>.json (rec_plain, overlap at k = "full") are rounding noise and must not be
   used. (The same applies to "plain" at k = "full" in results/exp4/ksweep/ and ksweep2/.) The 41 other checks stand.
+
+## 2026-12-31 01:05 -03: amendment 2, point 3 holds for relocation off only (fact found on the first Stage 1 dataset)
+At full rank U S V' = M^P. Without relocation M^P is zero on every candidate, so (c) corrected and (d) correction-only
+rank the candidates identically (lastfm: 0.17935 and 0.17935, test NDCG@10). With relocation on, M^P = 1 on the
+relocated cells, which are empty in M and therefore candidates, so (c) = (d) + 1 there and the relocated (random) cells
+are pushed to the top (lastfm: (c) 0.03595, (d) 0.21544). The full-rank table therefore shows (c) = (d) as one row for
+relocation off and as separate rows for relocation on, with this explanation. For the same reason (a) is undefined at
+full rank in both settings, while (b) with relocation on would rank the relocated cells first rather than tie all
+candidates; (b) is not computed at full rank either way (amendment 2, point 2). No result is changed.

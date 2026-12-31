@@ -1,5 +1,5 @@
 """
-Experiment 9 report (EXP9_DESIGN.md 7bbf06f + amendment 1 8b31be7).
+Experiment 9 report (EXP9_DESIGN.md 7bbf06f, amendments 1 8b31be7 and 2 6dbe915).
   python exp9_report.py stage1           Stage 1 (20 main): variant comparison and the freeze rule
   python exp9_report.py final <variant> <method>   full report with the frozen variant (e.g. off correction_only)
 """
@@ -18,10 +18,11 @@ import exp5
 RUNS = 'results/exp9/runs/'
 MAIN, ADDED = list(exp5.MAIN), list(exp5.ADDED)
 ORDER = ['10', '20', '50', '100', '200', '500', '1000', '2000', 'full']
-LARGEST = '2000'                      # amendment 1: min(2000, min(n, m) - 1); labelled '2000' for every dataset
+UNDEF = 'undefined (all candidates tied)'
 NAMES = {'puresvd': '(a) PureSVD', 'uncorrected': '(b) uncorrected', 'corrected': '(c) corrected',
          'correction_only': '(d) correction-only', 'holdout_bilinear': '(e) hold-out bilinear'}
-NO_FULL = {'puresvd', 'uncorrected'}  # amendment 1: undefined at full rank
+NO_FULL = {'puresvd', 'uncorrected'}  # amendment 2: not computed at full rank (all candidates tied)
+KMAX = {}                             # dataset -> label of k_max (amendment 2)
 
 
 def load():
@@ -32,27 +33,31 @@ def load():
             if not os.path.exists(p):
                 continue
             j = json.load(open(p))
+            KMAX[ds] = str(j['k_max'])
             for key, x in j['metrics'].items():
                 m, k = key.split('|')
-                if m in NO_FULL and k == 'full':
-                    continue
+                assert not (m in NO_FULL and k == 'full')
                 for split, vals in x.items():
+                    und = bool(vals['undefined'])
                     rows.append(dict(dataset=ds, variant='none' if v == 'puresvd' else v, method=m, k=k, split=split,
-                                     **{q: vals[q] for q in ('ndcg@10', 'recall@10', 'ndcg@20')}))
+                                     undefined=und, tied_share=vals['tied_share'],
+                                     **{q: (np.nan if und else vals[q]) for q in ('ndcg@10', 'recall@10', 'ndcg@20')}))
     L = pd.DataFrame(rows)
     L['k'] = pd.Categorical(L.k, ORDER, ordered=True)
     return L
 
 
 def picks(L):
-    """Per (dataset, variant, method): best k (validation NDCG@10, ties -> smaller k) and largest k; test values."""
+    """Per (dataset, variant, method): best k (validation NDCG@10 over the defined cells incl. full rank for (c)-(e),
+    ties -> smaller k) and k_max; test values."""
     out = []
     for (ds, v, m), g in L.groupby(['dataset', 'variant', 'method'], observed=True):
-        va = g[g.split == 'valid'].sort_values('k')
+        LARGEST = KMAX[ds]
+        va = g[(g.split == 'valid') & g['ndcg@10'].notna()].sort_values('k')
         te = g[g.split == 'test'].set_index('k')
         kb = va.loc[va['ndcg@10'].idxmax(), 'k'] if len(va) else None
-        r = dict(dataset=ds, variant=v, method=m, best_k=kb, valid_best=va['ndcg@10'].max(),
-                 test_best=te.loc[kb, 'ndcg@10'], valid_largest=va.set_index('k').loc[LARGEST, 'ndcg@10'],
+        r = dict(dataset=ds, variant=v, method=m, best_k=kb, k_max=LARGEST, valid_best=va['ndcg@10'].max(),
+                 test_best=te.loc[kb, 'ndcg@10'], valid_largest=g[g.split == 'valid'].set_index('k').loc[LARGEST, 'ndcg@10'],
                  test_largest=te.loc[LARGEST, 'ndcg@10'])
         for q in ('recall@10', 'ndcg@20'):
             r[f'test_best_{q}'] = te.loc[kb, q]; r[f'test_largest_{q}'] = te.loc[LARGEST, q]
@@ -98,16 +103,43 @@ def holm(ps):
 def curves(L, ds_sets, variants):
     rows = []
     for sl, ds in ds_sets:
-        x = L[(L.split == 'test') & L.dataset.isin(ds)]
+        x = L[(L.split == 'test') & L.dataset.isin(ds) & (L.k != 'full')]
         for (v, m), g in x.groupby(['variant', 'method'], observed=True):
             if v not in variants:
                 continue
             c = g.groupby('k', observed=True)['ndcg@10'].agg(['mean', 'count'])
             row = {'datasets': sl, 'method': NAMES[m] + ('' if v == 'none' else f' [reloc {v}]')}
-            for k in ORDER:
-                row[k] = f"{c.loc[k, 'mean']:.4f}" + ('' if k != 'full' else f" (n={int(c.loc[k, 'count'])})") if k in c.index else ''
+            for k in ORDER[:-1]:
+                row[k] = f"{c.loc[k, 'mean']:.4f} (n={int(c.loc[k, 'count'])})" if k in c.index and c.loc[k, 'count'] else ''
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+def full_table(L, variants):
+    """Amendment 2: full rank, descriptive, datasets with min(n, m) <= 6000; methods as rows, datasets as columns.
+    Relocation off: U S V' = M^P is zero on every candidate, so (c) and (d) rank identically -> one row (asserted).
+    Relocation on: M^P = 1 on the relocated cells, which are candidates, so (c) = (d) + 1 there -> separate rows."""
+    x = L[(L.k == 'full') & (L.split == 'test') & L.variant.isin(variants)]
+    W = x.pivot_table(index=['variant', 'method'], columns='dataset', values='ndcg@10', dropna=False)
+    rows = []
+    for v in variants:
+        if v not in W.index.get_level_values(0):
+            continue
+        c, d, e = W.loc[(v, 'corrected')], W.loc[(v, 'correction_only')], W.loc[(v, 'holdout_bilinear')]
+        if v == 'off':
+            assert ((c - d).abs() < 1e-12).all(), 'relocation off: (c) and (d) differ at full rank'
+            rows.append({'row': '(c) = (d) corrected / correction-only, relocation off', **d.round(4).to_dict()})
+        else:
+            rows.append({'row': f'(c) corrected, relocation {v} (relocated cells score +1)', **c.round(4).to_dict()})
+            rows.append({'row': f'(d) correction-only, relocation {v}', **d.round(4).to_dict()})
+        rows.append({'row': f'(e) hold-out bilinear, relocation {v}', **e.round(4).to_dict()})
+    rows.append({'row': '(a) PureSVD, (b) uncorrected', **{ds: UNDEF for ds in W.columns}})
+    return pd.DataFrame(rows)
+
+
+def undefined_cells(L):
+    u = L[L.undefined]
+    return 'none' if u.empty else ', '.join(sorted({f'{r.dataset} {r.variant} {r.method} k={r.k} {r.split} ({r.tied_share:.1%})' for r in u.itertuples()}))
 
 
 def stage1():
@@ -131,19 +163,25 @@ def stage1():
     frozen = prim.candidate if rel <= 0.01 else best.candidate
     print(f'\nHighest: {best.candidate} ({best.valid_largest:.5f}); relative to relocation-off (d) ({prim.valid_largest:.5f}): '
           f'{rel:+.2%}. Rule: within 1% -> primary. FROZEN: {frozen}\n')
-    print('## Mean test NDCG@10 against k (20 main)\n')
+    print('## Mean test NDCG@10 against k (20 main; grid values below min(n, m); n = datasets with that k)\n')
     print(curves(L, [('20 main', MAIN)], ['none', 'off', 'on']).to_markdown(index=False))
+    print('\n## Full rank (descriptive; datasets with min(n, m) <= 6000), test NDCG@10\n')
+    print('Relocation off: U S V\' = M^P is zero on every candidate, so (c) and (d) rank the candidates identically (one row). '
+          'Relocation on: M^P = 1 on the relocated cells, which are candidates, so (c) = (d) + 1 there (separate rows).\n')
+    print(full_table(L, ['off', 'on']).to_markdown(index=False, floatfmt='.4f'))
+    print('\nUndefined cells (> 1% of users with all candidate scores tied): ' + undefined_cells(L))
     S = stored()
-    print('\n## Per dataset (test NDCG@10; best k by validation | largest k)\n')
+    print('\n## Per dataset (test NDCG@10 at the best k by validation, @k | at k_max)\n')
     rows = []
     for ds in done:
         r = {'dataset': ds}
         for v, m in [('none', 'puresvd'), ('off', 'uncorrected'), ('off', 'corrected'), ('off', 'correction_only'),
-                     ('off', 'holdout_bilinear'), ('on', 'correction_only'), ('on', 'holdout_bilinear')]:
+                     ('off', 'holdout_bilinear'), ('on', 'uncorrected'), ('on', 'corrected'), ('on', 'correction_only'),
+                     ('on', 'holdout_bilinear')]:
             x = P[(P.dataset == ds) & (P.variant == v) & (P.method == m)]
             if len(x):
                 x = x.iloc[0]
-                r[f"{m.split('_')[0][:5]}{'' if v == 'none' else '-' + v}"] = f'{x.test_best:.4f}@{x.best_k} | {x.test_largest:.4f}'
+                r[f"{NAMES[m][:3]}{'' if v == 'none' else ' reloc ' + v}"] = f'{x.test_best:.4f}@{x.best_k} | {x.test_largest:.4f}'
         r.update(EASE=S.loc[ds, 'EASE'], ItemKNN=S.loc[ds, 'ItemKNN'], best15=S.loc[ds, 'best15'], MostPop=S.loc[ds, 'MostPop'])
         rows.append(r)
     print(pd.DataFrame(rows).to_markdown(index=False, floatfmt='.4f'))
@@ -157,7 +195,8 @@ def final(variant, method):
     sets = [('20 main', MAIN), ('10 added', ADDED), ('30', MAIN + ADDED)]
     lab = f'{NAMES[method]}, relocation {variant}'
     print(f'# Experiment 9: correction-only as a recommender (frozen variant: {lab})\n')
-    print('Design: EXP9_DESIGN.md (7bbf06f), amendment 1 (8b31be7): largest k = min(2000, min(n, m) - 1). Test NDCG@10 unless '
+    print('Design: EXP9_DESIGN.md (7bbf06f), amendments 1 (8b31be7) and 2 (6dbe915): k_max = largest grid value below '
+          'min(n, m) for every method; (a), (b) undefined at full rank. Test NDCG@10 unless '
           'stated. Bootstrap 95% CI over datasets, 2,000 resamples, seed 0.\n')
     # 3. hypotheses
     print('## H17-H19 (confirmatory on the 10 added; exploratory on 20 and 30)\n')
@@ -187,17 +226,22 @@ def final(variant, method):
             x = P[(P.dataset == ds) & (P.variant == v) & (P.method == m)]
             if len(x):
                 x = x.iloc[0]
-                r[NAMES[m]] = f'{x.test_best:.4f} (k={x.best_k}) | {x.test_largest:.4f}'
+                r[NAMES[m]] = f'{x.test_best:.4f} (k={x.best_k}) | {x.test_largest:.4f} (k={x.k_max})'
         r.update({c: S.loc[ds, c] for c in ['EASE', 'ItemKNN', 'best15', 'MostPop']})
         rows.append(r)
     T1 = pd.DataFrame(rows)
     print(T1.to_markdown(index=False, floatfmt='.4f'))
     T1.to_csv('results/exp9/per_dataset.csv', index=False)
     # 2. curves
-    print('\n## 2. Mean test NDCG@10 against k\n')
+    print('\n## 2. Mean test NDCG@10 against k (grid values below min(n, m); n = datasets with that k)\n')
     Cv = curves(L, sets, ['none', variant])
     print(Cv.to_markdown(index=False))
     Cv.to_csv('results/exp9/curves.csv', index=False)
+    print('\n### Full rank (descriptive; datasets with min(n, m) <= 6000), test NDCG@10\n')
+    print('Relocation off: U S V\' = M^P is zero on every candidate, so (c) and (d) rank the candidates identically (one row). '
+          'Relocation on: M^P = 1 on the relocated cells, which are candidates, so (c) = (d) + 1 there (separate rows).\n')
+    print(full_table(L, [variant]).to_markdown(index=False, floatfmt='.4f'))
+    print('\nUndefined cells (> 1% of users with all candidate scores tied): ' + undefined_cells(L))
     # 4. ratios
     print('\n## 4. Ratio of CO at the largest k to stored models (descriptive; >= 0.9 "competitive", < 0.75 "not competitive")\n')
     rows = []
@@ -219,11 +263,11 @@ def final(variant, method):
     key = {'correction_only': 'correction_only', 'holdout_bilinear': 'holdout_bilinear'}[method]
     for ds in MAIN + ADDED:
         rec = json.load(open(RUNS + f'{ds}__{variant}.json'))['recovery']
-        rows[ds] = {f'SC_rank_CO_k{k}': np.mean([np.log(d[k][key] / d[k]['pop']) for d in rec]) for k in ['50', LARGEST]}
+        rows[ds] = {f'SC_rank_CO_{t}': np.mean([np.log(d[k][key] / d[k]['pop']) for d in rec]) for t, k in [('k50', '50'), ('kmax', KMAX[ds])]}
     BP = pd.DataFrame(rows).T.join(fu[[A.PRIMARY]])
     BP['SC_rank_stored'] = [exp5.stored_metric(d) for d in BP.index]
     out = []
-    for c in ['SC_rank_CO_k' + LARGEST, 'SC_rank_CO_k50', 'SC_rank_stored']:
+    for c in ['SC_rank_CO_kmax', 'SC_rank_CO_k50', 'SC_rank_stored']:
         for sl, ds in sets:
             r = A.corr(BP.loc[ds], c, A.PRIMARY)[0]
             out.append({'score': c, 'set': sl, 'Spearman with the gain [95% CI]': f"{r['rho']:+.3f} [{r['lo']:+.2f}, {r['hi']:+.2f}]"})
