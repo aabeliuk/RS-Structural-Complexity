@@ -52,3 +52,13 @@ candidates; (b) is not computed at full rank either way (amendment 2, point 2). 
 The times in the four entries above were first written as estimates and were wrong; they are corrected from the commit
 and file times (Step 1 commit 00:00; amendment 1 00:07; amendment 2 00:10; lastfm run 00:10-00:11 under amendment 2;
 the other 19 Stage 1 datasets started at about 00:12). No content changed.
+
+## 2027-01-01 01:30 -03: completion, cost, report fix
+- Stage 1 (20 main, both variants): 2026-12-31 00:12 to 17:20 (17.1 h wall-clock, 3 processes, 2 BLAS threads each;
+  machine load from other users' jobs 5-22). Stage 2 (10 added, frozen variant): 19:41 to 01:17 (5.6 h). Total about
+  22.7 h wall-clock, in line with the design estimate (22 h); runs were slower than estimated per decomposition while the
+  load was high and faster after it fell. No run failed; no undefined cell (tie safeguard) anywhere.
+- Report fix (no result changed): the per-dataset tables printed "best | k_max" inside a Markdown cell, which shifted the
+  columns; the separator is now "/". stage1_report.md was regenerated with the fix after commit 42d5b1a.
+- Run-time comparison with EASE: the stored EASE times come from the main study (different machine load; some EASE
+  runs used the GPU path of EXP3_DEVIATIONS 2026-12-09); the comparison is indicative only.

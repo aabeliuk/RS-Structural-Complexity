@@ -171,7 +171,7 @@ def stage1():
     print(full_table(L, ['off', 'on']).to_markdown(index=False, floatfmt='.4f'))
     print('\nUndefined cells (> 1% of users with all candidate scores tied): ' + undefined_cells(L))
     S = stored()
-    print('\n## Per dataset (test NDCG@10 at the best k by validation, @k | at k_max)\n')
+    print('\n## Per dataset (test NDCG@10 at the best k by validation, @k / at k_max)\n')
     rows = []
     for ds in done:
         r = {'dataset': ds}
@@ -181,7 +181,7 @@ def stage1():
             x = P[(P.dataset == ds) & (P.variant == v) & (P.method == m)]
             if len(x):
                 x = x.iloc[0]
-                r[f"{NAMES[m][:3]}{'' if v == 'none' else ' reloc ' + v}"] = f'{x.test_best:.4f}@{x.best_k} | {x.test_largest:.4f}'
+                r[f"{NAMES[m][:3]}{'' if v == 'none' else ' reloc ' + v}"] = f'{x.test_best:.4f}@{x.best_k} / {x.test_largest:.4f}'
         r.update(EASE=S.loc[ds, 'EASE'], ItemKNN=S.loc[ds, 'ItemKNN'], best15=S.loc[ds, 'best15'], MostPop=S.loc[ds, 'MostPop'])
         rows.append(r)
     print(pd.DataFrame(rows).to_markdown(index=False, floatfmt='.4f'))
@@ -218,7 +218,7 @@ def final(variant, method):
     print(H.to_markdown(index=False, floatfmt='.4g'))
     H.to_csv('results/exp9/hypotheses.csv', index=False)
     # 1. per dataset
-    print('\n## 1. Per dataset: test NDCG@10 at the best k (validation) | at the largest k\n')
+    print('\n## 1. Per dataset: test NDCG@10 at the best k (validation) / at k_max\n')
     rows = []
     for ds in MAIN + ADDED:
         r = {'dataset': ds, 'group': 'main' if ds in MAIN else 'added'}
@@ -226,7 +226,7 @@ def final(variant, method):
             x = P[(P.dataset == ds) & (P.variant == v) & (P.method == m)]
             if len(x):
                 x = x.iloc[0]
-                r[NAMES[m]] = f'{x.test_best:.4f} (k={x.best_k}) | {x.test_largest:.4f} (k={x.k_max})'
+                r[NAMES[m]] = f'{x.test_best:.4f} (k={x.best_k}) / {x.test_largest:.4f} (k={x.k_max})'
         r.update({c: S.loc[ds, c] for c in ['EASE', 'ItemKNN', 'best15', 'MostPop']})
         rows.append(r)
     T1 = pd.DataFrame(rows)
